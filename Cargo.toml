@@ -31,7 +31,7 @@ thiserror = "2.0.21"
 # Truststores and keystores: jks reads JKS (keycloak-rs's JKS crate too), p12-keystore PKCS12 (jks's own PKCS12
 # feature does not build against p12-keystore 0.3.2).
 jks = { version = "0.3.3", default-features = false, features = ["rand"] }
-p12-keystore = "0.3.2"
+p12-keystore = "0.4.0"
 ring = "0.17.14"
 rustls = { version = "0.23.45", default-features = false, features = ["ring", "std", "tls12"] }
 # The JVM's default trust (cacerts) when no truststore is given: the platform's roots.
