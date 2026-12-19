@@ -1,0 +1,373 @@
+command kcadm.sh (KcAdmCmd)
+  option --help arity=0 type=boolean aux=boolean label=<help> required=false group=false default=null longest=--help
+  option -x arity=0 type=boolean aux=boolean label=<dumpTrace> required=false group=false default=null longest=-x
+  optionsMap --help -x
+  subcommands help config new-object create get update delete add-roles remove-roles get-roles set-password
+command kcadm.sh help (HelpCmd)
+  positional index=0..* arity=0..1 type=List label=<args>
+  optionsMap 
+  subcommands 
+command kcadm.sh config (ConfigCmd)
+  option --help arity=0 type=boolean aux=boolean label=<help> required=false group=false default=null longest=--help
+  option -x arity=0 type=boolean aux=boolean label=<dumpTrace> required=false group=false default=null longest=-x
+  option --config arity=1 type=String aux=String label=<config> required=false group=false default=null longest=--config
+  option --no-config arity=0 type=boolean aux=boolean label=<noconfig> required=false group=false default=null longest=--no-config
+  option --server arity=1 type=String aux=String label=<server> required=false group=false default=null longest=--server
+  option --realm arity=1 type=String aux=String label=<realm> required=false group=false default=null longest=--realm
+  option --client arity=1 type=String aux=String label=<clientId> required=false group=false default=null longest=--client
+  option --user arity=1 type=String aux=String label=<user> required=false group=false default=null longest=--user
+  option --password arity=1 type=String aux=String label=<password> required=false group=false default=null longest=--password
+  option --secret arity=1 type=String aux=String label=<secret> required=false group=false default=null longest=--secret
+  option --keystore arity=1 type=String aux=String label=<keystore> required=false group=false default=null longest=--keystore
+  option --storepass arity=1 type=String aux=String label=<storePass> required=false group=false default=null longest=--storepass
+  option --keypass arity=1 type=String aux=String label=<keyPass> required=false group=false default=null longest=--keypass
+  option --alias arity=1 type=String aux=String label=<alias> required=false group=false default=null longest=--alias
+  option --truststore arity=1 type=String aux=String label=<trustStore> required=false group=false default=null longest=--truststore
+  option --trustpass arity=1 type=String aux=String label=<trustPass> required=false group=false default=null longest=--trustpass
+  option --insecure arity=0 type=boolean aux=boolean label=<insecure> required=false group=false default=null longest=--insecure
+  option -a,--admin-root arity=1 type=String aux=String label=<adminRestRoot> required=false group=false default=null longest=--admin-root
+  option -r,--target-realm arity=1 type=String aux=String label=<targetRealm> required=false group=false default=null longest=--target-realm
+  option --token arity=1 type=String aux=String label=<token> required=false group=false default=null longest=--token
+  optionsMap --help -x --config --no-config --server --realm --client --user --password --secret --keystore --storepass --keypass --alias --truststore --trustpass --insecure -a --admin-root -r --target-realm --token
+  subcommands credentials truststore
+command kcadm.sh config credentials (ConfigCredentialsCmd)
+  option --help arity=0 type=boolean aux=boolean label=<help> required=false group=false default=null longest=--help
+  option -x arity=0 type=boolean aux=boolean label=<dumpTrace> required=false group=false default=null longest=-x
+  option --config arity=1 type=String aux=String label=<config> required=false group=false default=null longest=--config
+  option --no-config arity=0 type=boolean aux=boolean label=<noconfig> required=false group=false default=null longest=--no-config
+  option --server arity=1 type=String aux=String label=<server> required=false group=false default=null longest=--server
+  option --realm arity=1 type=String aux=String label=<realm> required=false group=false default=null longest=--realm
+  option --client arity=1 type=String aux=String label=<clientId> required=false group=false default=null longest=--client
+  option --user arity=1 type=String aux=String label=<user> required=false group=false default=null longest=--user
+  option --password arity=1 type=String aux=String label=<password> required=false group=false default=null longest=--password
+  option --secret arity=1 type=String aux=String label=<secret> required=false group=false default=null longest=--secret
+  option --keystore arity=1 type=String aux=String label=<keystore> required=false group=false default=null longest=--keystore
+  option --storepass arity=1 type=String aux=String label=<storePass> required=false group=false default=null longest=--storepass
+  option --keypass arity=1 type=String aux=String label=<keyPass> required=false group=false default=null longest=--keypass
+  option --alias arity=1 type=String aux=String label=<alias> required=false group=false default=null longest=--alias
+  option --truststore arity=1 type=String aux=String label=<trustStore> required=false group=false default=null longest=--truststore
+  option --trustpass arity=1 type=String aux=String label=<trustPass> required=false group=false default=null longest=--trustpass
+  option --insecure arity=0 type=boolean aux=boolean label=<insecure> required=false group=false default=null longest=--insecure
+  option --status arity=0 type=boolean aux=boolean label=<status> required=false group=false default=null longest=--status
+  optionsMap --help -x --config --no-config --server --realm --client --user --password --secret --keystore --storepass --keypass --alias --truststore --trustpass --insecure --status
+  subcommands 
+command kcadm.sh config truststore (ConfigTruststoreCmd)
+  option --help arity=0 type=boolean aux=boolean label=<help> required=false group=false default=null longest=--help
+  option -x arity=0 type=boolean aux=boolean label=<dumpTrace> required=false group=false default=null longest=-x
+  option --config arity=1 type=String aux=String label=<config> required=false group=false default=null longest=--config
+  option --no-config arity=0 type=boolean aux=boolean label=<noconfig> required=false group=false default=null longest=--no-config
+  option --server arity=1 type=String aux=String label=<server> required=false group=false default=null longest=--server
+  option --realm arity=1 type=String aux=String label=<realm> required=false group=false default=null longest=--realm
+  option --client arity=1 type=String aux=String label=<clientId> required=false group=false default=null longest=--client
+  option --user arity=1 type=String aux=String label=<user> required=false group=false default=null longest=--user
+  option --password arity=1 type=String aux=String label=<password> required=false group=false default=null longest=--password
+  option --secret arity=1 type=String aux=String label=<secret> required=false group=false default=null longest=--secret
+  option --keystore arity=1 type=String aux=String label=<keystore> required=false group=false default=null longest=--keystore
+  option --storepass arity=1 type=String aux=String label=<storePass> required=false group=false default=null longest=--storepass
+  option --keypass arity=1 type=String aux=String label=<keyPass> required=false group=false default=null longest=--keypass
+  option --alias arity=1 type=String aux=String label=<alias> required=false group=false default=null longest=--alias
+  option --truststore arity=1 type=String aux=String label=<trustStore> required=false group=false default=null longest=--truststore
+  option --trustpass arity=1 type=String aux=String label=<trustPass> required=false group=false default=null longest=--trustpass
+  option --insecure arity=0 type=boolean aux=boolean label=<insecure> required=false group=false default=null longest=--insecure
+  option -d,--delete arity=0 type=boolean aux=boolean label=<delete> required=false group=false default=null longest=--delete
+  positional index=0 arity=0..1 type=String label=<store>
+  optionsMap --help -x --config --no-config --server --realm --client --user --password --secret --keystore --storepass --keypass --alias --truststore --trustpass --insecure -d --delete
+  subcommands 
+command kcadm.sh new-object (NewObjectCmd)
+  option --help arity=0 type=boolean aux=boolean label=<help> required=false group=false default=null longest=--help
+  option -x arity=0 type=boolean aux=boolean label=<dumpTrace> required=false group=false default=null longest=-x
+  option -f,--file arity=1 type=String aux=String label=<file> required=false group=false default=null longest=--file
+  option -c,--compressed arity=0 type=boolean aux=boolean label=<compressed> required=false group=false default=null longest=--compressed
+  option -s,--set arity=1 type=List aux=String label=<values> required=false group=false default=null longest=--set
+  optionsMap --help -x -f --file -c --compressed -s --set
+  subcommands 
+command kcadm.sh create (CreateCmd)
+  option --help arity=0 type=boolean aux=boolean label=<help> required=false group=false default=null longest=--help
+  option -x arity=0 type=boolean aux=boolean label=<dumpTrace> required=false group=false default=null longest=-x
+  option --config arity=1 type=String aux=String label=<config> required=false group=false default=null longest=--config
+  option --no-config arity=0 type=boolean aux=boolean label=<noconfig> required=false group=false default=null longest=--no-config
+  option --server arity=1 type=String aux=String label=<server> required=false group=false default=null longest=--server
+  option --realm arity=1 type=String aux=String label=<realm> required=false group=false default=null longest=--realm
+  option --client arity=1 type=String aux=String label=<clientId> required=false group=false default=null longest=--client
+  option --user arity=1 type=String aux=String label=<user> required=false group=false default=null longest=--user
+  option --password arity=1 type=String aux=String label=<password> required=false group=false default=null longest=--password
+  option --secret arity=1 type=String aux=String label=<secret> required=false group=false default=null longest=--secret
+  option --keystore arity=1 type=String aux=String label=<keystore> required=false group=false default=null longest=--keystore
+  option --storepass arity=1 type=String aux=String label=<storePass> required=false group=false default=null longest=--storepass
+  option --keypass arity=1 type=String aux=String label=<keyPass> required=false group=false default=null longest=--keypass
+  option --alias arity=1 type=String aux=String label=<alias> required=false group=false default=null longest=--alias
+  option --truststore arity=1 type=String aux=String label=<trustStore> required=false group=false default=null longest=--truststore
+  option --trustpass arity=1 type=String aux=String label=<trustPass> required=false group=false default=null longest=--trustpass
+  option --insecure arity=0 type=boolean aux=boolean label=<insecure> required=false group=false default=null longest=--insecure
+  option -a,--admin-root arity=1 type=String aux=String label=<adminRestRoot> required=false group=false default=null longest=--admin-root
+  option -r,--target-realm arity=1 type=String aux=String label=<targetRealm> required=false group=false default=null longest=--target-realm
+  option --token arity=1 type=String aux=String label=<token> required=false group=false default=null longest=--token
+  option -h,--header arity=1 type=List aux=String label=<rawHeaders> required=false group=false default=null longest=--header
+  option -s,--set arity=1 type=String aux=String label=<set> required=true group=true default=null longest=--set
+  option -d,--delete arity=1 type=String aux=String label=<delete> required=true group=true default=null longest=--delete
+  option -q,--query arity=1 type=List aux=String label=<rawFilters> required=false group=false default=null longest=--query
+  option -F,--fields arity=1 type=String aux=String label=<fields> required=false group=false default=null longest=--fields
+  option -f,--file arity=1 type=String aux=String label=<file> required=false group=false default=null longest=--file
+  option -b,--body arity=1 type=String aux=String label=<body> required=false group=false default=null longest=--body
+  option -H,--print-headers arity=0 type=boolean aux=boolean label=<printHeaders> required=false group=false default=null longest=--print-headers
+  option -i,--id arity=0 type=boolean aux=boolean label=<returnId> required=false group=false default=null longest=--id
+  option -o,--output arity=0 type=boolean aux=boolean label=<outputResult> required=false group=false default=null longest=--output
+  option -c,--compressed arity=0 type=boolean aux=boolean label=<compressed> required=false group=false default=null longest=--compressed
+  positional index=0 arity=0..1 type=String label=<uri>
+  group exclusive=true multiplicity=0..* synopsis=[-s=<set> | -d=<delete>]...
+  optionsMap --help -x --config --no-config --server --realm --client --user --password --secret --keystore --storepass --keypass --alias --truststore --trustpass --insecure -a --admin-root -r --target-realm --token -h --header -s --set -d --delete -q --query -F --fields -f --file -b --body -H --print-headers -i --id -o --output -c --compressed
+  subcommands 
+command kcadm.sh get (GetCmd)
+  option --help arity=0 type=boolean aux=boolean label=<help> required=false group=false default=null longest=--help
+  option -x arity=0 type=boolean aux=boolean label=<dumpTrace> required=false group=false default=null longest=-x
+  option --config arity=1 type=String aux=String label=<config> required=false group=false default=null longest=--config
+  option --no-config arity=0 type=boolean aux=boolean label=<noconfig> required=false group=false default=null longest=--no-config
+  option --server arity=1 type=String aux=String label=<server> required=false group=false default=null longest=--server
+  option --realm arity=1 type=String aux=String label=<realm> required=false group=false default=null longest=--realm
+  option --client arity=1 type=String aux=String label=<clientId> required=false group=false default=null longest=--client
+  option --user arity=1 type=String aux=String label=<user> required=false group=false default=null longest=--user
+  option --password arity=1 type=String aux=String label=<password> required=false group=false default=null longest=--password
+  option --secret arity=1 type=String aux=String label=<secret> required=false group=false default=null longest=--secret
+  option --keystore arity=1 type=String aux=String label=<keystore> required=false group=false default=null longest=--keystore
+  option --storepass arity=1 type=String aux=String label=<storePass> required=false group=false default=null longest=--storepass
+  option --keypass arity=1 type=String aux=String label=<keyPass> required=false group=false default=null longest=--keypass
+  option --alias arity=1 type=String aux=String label=<alias> required=false group=false default=null longest=--alias
+  option --truststore arity=1 type=String aux=String label=<trustStore> required=false group=false default=null longest=--truststore
+  option --trustpass arity=1 type=String aux=String label=<trustPass> required=false group=false default=null longest=--trustpass
+  option --insecure arity=0 type=boolean aux=boolean label=<insecure> required=false group=false default=null longest=--insecure
+  option -a,--admin-root arity=1 type=String aux=String label=<adminRestRoot> required=false group=false default=null longest=--admin-root
+  option -r,--target-realm arity=1 type=String aux=String label=<targetRealm> required=false group=false default=null longest=--target-realm
+  option --token arity=1 type=String aux=String label=<token> required=false group=false default=null longest=--token
+  option -h,--header arity=1 type=List aux=String label=<rawHeaders> required=false group=false default=null longest=--header
+  option -s,--set arity=1 type=String aux=String label=<set> required=true group=true default=null longest=--set
+  option -d,--delete arity=1 type=String aux=String label=<delete> required=true group=true default=null longest=--delete
+  option -q,--query arity=1 type=List aux=String label=<rawFilters> required=false group=false default=null longest=--query
+  option -o,--offset arity=1 type=Integer aux=Integer label=<offset> required=false group=false default=null longest=--offset
+  option -F,--fields arity=1 type=String aux=String label=<fields> required=false group=false default=null longest=--fields
+  option --format arity=1 type=String aux=String label=<format> required=false group=false default=json longest=--format
+  option -H,--print-headers arity=0 type=boolean aux=boolean label=<printHeaders> required=false group=false default=null longest=--print-headers
+  option -c,--compressed arity=0 type=boolean aux=boolean label=<compressed> required=false group=false default=null longest=--compressed
+  option --noquotes arity=0 type=boolean aux=boolean label=<unquoted> required=false group=false default=null longest=--noquotes
+  option -l,--limit arity=1 type=Integer aux=Integer label=<limit> required=false group=false default=null longest=--limit
+  positional index=0 arity=0..1 type=String label=<uri>
+  group exclusive=true multiplicity=0..* synopsis=[-s=<set> | -d=<delete>]...
+  optionsMap --help -x --config --no-config --server --realm --client --user --password --secret --keystore --storepass --keypass --alias --truststore --trustpass --insecure -a --admin-root -r --target-realm --token -h --header -s --set -d --delete -q --query -o --offset -F --fields --format -H --print-headers -c --compressed --noquotes -l --limit
+  subcommands 
+command kcadm.sh update (UpdateCmd)
+  option --help arity=0 type=boolean aux=boolean label=<help> required=false group=false default=null longest=--help
+  option -x arity=0 type=boolean aux=boolean label=<dumpTrace> required=false group=false default=null longest=-x
+  option --config arity=1 type=String aux=String label=<config> required=false group=false default=null longest=--config
+  option --no-config arity=0 type=boolean aux=boolean label=<noconfig> required=false group=false default=null longest=--no-config
+  option --server arity=1 type=String aux=String label=<server> required=false group=false default=null longest=--server
+  option --realm arity=1 type=String aux=String label=<realm> required=false group=false default=null longest=--realm
+  option --client arity=1 type=String aux=String label=<clientId> required=false group=false default=null longest=--client
+  option --user arity=1 type=String aux=String label=<user> required=false group=false default=null longest=--user
+  option --password arity=1 type=String aux=String label=<password> required=false group=false default=null longest=--password
+  option --secret arity=1 type=String aux=String label=<secret> required=false group=false default=null longest=--secret
+  option --keystore arity=1 type=String aux=String label=<keystore> required=false group=false default=null longest=--keystore
+  option --storepass arity=1 type=String aux=String label=<storePass> required=false group=false default=null longest=--storepass
+  option --keypass arity=1 type=String aux=String label=<keyPass> required=false group=false default=null longest=--keypass
+  option --alias arity=1 type=String aux=String label=<alias> required=false group=false default=null longest=--alias
+  option --truststore arity=1 type=String aux=String label=<trustStore> required=false group=false default=null longest=--truststore
+  option --trustpass arity=1 type=String aux=String label=<trustPass> required=false group=false default=null longest=--trustpass
+  option --insecure arity=0 type=boolean aux=boolean label=<insecure> required=false group=false default=null longest=--insecure
+  option -a,--admin-root arity=1 type=String aux=String label=<adminRestRoot> required=false group=false default=null longest=--admin-root
+  option -r,--target-realm arity=1 type=String aux=String label=<targetRealm> required=false group=false default=null longest=--target-realm
+  option --token arity=1 type=String aux=String label=<token> required=false group=false default=null longest=--token
+  option -h,--header arity=1 type=List aux=String label=<rawHeaders> required=false group=false default=null longest=--header
+  option -s,--set arity=1 type=String aux=String label=<set> required=true group=true default=null longest=--set
+  option -d,--delete arity=1 type=String aux=String label=<delete> required=true group=true default=null longest=--delete
+  option -q,--query arity=1 type=List aux=String label=<rawFilters> required=false group=false default=null longest=--query
+  option -F,--fields arity=1 type=String aux=String label=<fields> required=false group=false default=null longest=--fields
+  option -f,--file arity=1 type=String aux=String label=<file> required=false group=false default=null longest=--file
+  option -b,--body arity=1 type=String aux=String label=<body> required=false group=false default=null longest=--body
+  option -H,--print-headers arity=0 type=boolean aux=boolean label=<printHeaders> required=false group=false default=null longest=--print-headers
+  option -o,--output arity=0 type=boolean aux=boolean label=<outputResult> required=false group=false default=null longest=--output
+  option -m,--merge arity=0 type=boolean aux=boolean label=<mergeMode> required=false group=false default=null longest=--merge
+  option -n,--no-merge arity=0 type=boolean aux=boolean label=<noMerge> required=false group=false default=null longest=--no-merge
+  option -c,--compressed arity=0 type=boolean aux=boolean label=<compressed> required=false group=false default=null longest=--compressed
+  positional index=0 arity=0..1 type=String label=<uri>
+  group exclusive=true multiplicity=0..* synopsis=[-s=<set> | -d=<delete>]...
+  optionsMap --help -x --config --no-config --server --realm --client --user --password --secret --keystore --storepass --keypass --alias --truststore --trustpass --insecure -a --admin-root -r --target-realm --token -h --header -s --set -d --delete -q --query -F --fields -f --file -b --body -H --print-headers -o --output -m --merge -n --no-merge -c --compressed
+  subcommands 
+command kcadm.sh delete (DeleteCmd)
+  option --help arity=0 type=boolean aux=boolean label=<help> required=false group=false default=null longest=--help
+  option -x arity=0 type=boolean aux=boolean label=<dumpTrace> required=false group=false default=null longest=-x
+  option --config arity=1 type=String aux=String label=<config> required=false group=false default=null longest=--config
+  option --no-config arity=0 type=boolean aux=boolean label=<noconfig> required=false group=false default=null longest=--no-config
+  option --server arity=1 type=String aux=String label=<server> required=false group=false default=null longest=--server
+  option --realm arity=1 type=String aux=String label=<realm> required=false group=false default=null longest=--realm
+  option --client arity=1 type=String aux=String label=<clientId> required=false group=false default=null longest=--client
+  option --user arity=1 type=String aux=String label=<user> required=false group=false default=null longest=--user
+  option --password arity=1 type=String aux=String label=<password> required=false group=false default=null longest=--password
+  option --secret arity=1 type=String aux=String label=<secret> required=false group=false default=null longest=--secret
+  option --keystore arity=1 type=String aux=String label=<keystore> required=false group=false default=null longest=--keystore
+  option --storepass arity=1 type=String aux=String label=<storePass> required=false group=false default=null longest=--storepass
+  option --keypass arity=1 type=String aux=String label=<keyPass> required=false group=false default=null longest=--keypass
+  option --alias arity=1 type=String aux=String label=<alias> required=false group=false default=null longest=--alias
+  option --truststore arity=1 type=String aux=String label=<trustStore> required=false group=false default=null longest=--truststore
+  option --trustpass arity=1 type=String aux=String label=<trustPass> required=false group=false default=null longest=--trustpass
+  option --insecure arity=0 type=boolean aux=boolean label=<insecure> required=false group=false default=null longest=--insecure
+  option -a,--admin-root arity=1 type=String aux=String label=<adminRestRoot> required=false group=false default=null longest=--admin-root
+  option -r,--target-realm arity=1 type=String aux=String label=<targetRealm> required=false group=false default=null longest=--target-realm
+  option --token arity=1 type=String aux=String label=<token> required=false group=false default=null longest=--token
+  option -h,--header arity=1 type=List aux=String label=<rawHeaders> required=false group=false default=null longest=--header
+  option -s,--set arity=1 type=String aux=String label=<set> required=true group=true default=null longest=--set
+  option -d,--delete arity=1 type=String aux=String label=<delete> required=true group=true default=null longest=--delete
+  option -q,--query arity=1 type=List aux=String label=<rawFilters> required=false group=false default=null longest=--query
+  option -F,--fields arity=1 type=String aux=String label=<fields> required=false group=false default=null longest=--fields
+  option -f,--file arity=1 type=String aux=String label=<file> required=false group=false default=null longest=--file
+  option -b,--body arity=1 type=String aux=String label=<body> required=false group=false default=null longest=--body
+  option -H,--print-headers arity=0 type=boolean aux=boolean label=<printHeaders> required=false group=false default=null longest=--print-headers
+  option -i,--id arity=0 type=boolean aux=boolean label=<returnId> required=false group=false default=null longest=--id
+  option -o,--output arity=0 type=boolean aux=boolean label=<outputResult> required=false group=false default=null longest=--output
+  option -c,--compressed arity=0 type=boolean aux=boolean label=<compressed> required=false group=false default=null longest=--compressed
+  positional index=0 arity=0..1 type=String label=<uri>
+  group exclusive=true multiplicity=0..* synopsis=[-s=<set> | -d=<delete>]...
+  optionsMap --help -x --config --no-config --server --realm --client --user --password --secret --keystore --storepass --keypass --alias --truststore --trustpass --insecure -a --admin-root -r --target-realm --token -h --header -s --set -d --delete -q --query -F --fields -f --file -b --body -H --print-headers -i --id -o --output -c --compressed
+  subcommands 
+command kcadm.sh add-roles (AddRolesCmd)
+  option --help arity=0 type=boolean aux=boolean label=<help> required=false group=false default=null longest=--help
+  option -x arity=0 type=boolean aux=boolean label=<dumpTrace> required=false group=false default=null longest=-x
+  option --config arity=1 type=String aux=String label=<config> required=false group=false default=null longest=--config
+  option --no-config arity=0 type=boolean aux=boolean label=<noconfig> required=false group=false default=null longest=--no-config
+  option --server arity=1 type=String aux=String label=<server> required=false group=false default=null longest=--server
+  option --realm arity=1 type=String aux=String label=<realm> required=false group=false default=null longest=--realm
+  option --client arity=1 type=String aux=String label=<clientId> required=false group=false default=null longest=--client
+  option --user arity=1 type=String aux=String label=<user> required=false group=false default=null longest=--user
+  option --password arity=1 type=String aux=String label=<password> required=false group=false default=null longest=--password
+  option --secret arity=1 type=String aux=String label=<secret> required=false group=false default=null longest=--secret
+  option --keystore arity=1 type=String aux=String label=<keystore> required=false group=false default=null longest=--keystore
+  option --storepass arity=1 type=String aux=String label=<storePass> required=false group=false default=null longest=--storepass
+  option --keypass arity=1 type=String aux=String label=<keyPass> required=false group=false default=null longest=--keypass
+  option --alias arity=1 type=String aux=String label=<alias> required=false group=false default=null longest=--alias
+  option --truststore arity=1 type=String aux=String label=<trustStore> required=false group=false default=null longest=--truststore
+  option --trustpass arity=1 type=String aux=String label=<trustPass> required=false group=false default=null longest=--trustpass
+  option --insecure arity=0 type=boolean aux=boolean label=<insecure> required=false group=false default=null longest=--insecure
+  option -a,--admin-root arity=1 type=String aux=String label=<adminRestRoot> required=false group=false default=null longest=--admin-root
+  option -r,--target-realm arity=1 type=String aux=String label=<targetRealm> required=false group=false default=null longest=--target-realm
+  option --token arity=1 type=String aux=String label=<token> required=false group=false default=null longest=--token
+  option --uusername arity=1 type=String aux=String label=<uusername> required=false group=false default=null longest=--uusername
+  option --uid arity=1 type=String aux=String label=<uid> required=false group=false default=null longest=--uid
+  option --gname arity=1 type=String aux=String label=<gname> required=false group=false default=null longest=--gname
+  option --gpath arity=1 type=String aux=String label=<gpath> required=false group=false default=null longest=--gpath
+  option --gid arity=1 type=String aux=String label=<gid> required=false group=false default=null longest=--gid
+  option --rname arity=1 type=String aux=String label=<rname> required=false group=false default=null longest=--rname
+  option --rid arity=1 type=String aux=String label=<rid> required=false group=false default=null longest=--rid
+  option --cclientid arity=1 type=String aux=String label=<cclientid> required=false group=false default=null longest=--cclientid
+  option --cid arity=1 type=String aux=String label=<cid> required=false group=false default=null longest=--cid
+  option --rolename arity=1 type=List aux=String label=<roleNames> required=false group=false default=null longest=--rolename
+  option --roleid arity=1 type=List aux=String label=<roleIds> required=false group=false default=null longest=--roleid
+  optionsMap --help -x --config --no-config --server --realm --client --user --password --secret --keystore --storepass --keypass --alias --truststore --trustpass --insecure -a --admin-root -r --target-realm --token --uusername --uid --gname --gpath --gid --rname --rid --cclientid --cid --rolename --roleid
+  subcommands 
+command kcadm.sh remove-roles (RemoveRolesCmd)
+  option --help arity=0 type=boolean aux=boolean label=<help> required=false group=false default=null longest=--help
+  option -x arity=0 type=boolean aux=boolean label=<dumpTrace> required=false group=false default=null longest=-x
+  option --config arity=1 type=String aux=String label=<config> required=false group=false default=null longest=--config
+  option --no-config arity=0 type=boolean aux=boolean label=<noconfig> required=false group=false default=null longest=--no-config
+  option --server arity=1 type=String aux=String label=<server> required=false group=false default=null longest=--server
+  option --realm arity=1 type=String aux=String label=<realm> required=false group=false default=null longest=--realm
+  option --client arity=1 type=String aux=String label=<clientId> required=false group=false default=null longest=--client
+  option --user arity=1 type=String aux=String label=<user> required=false group=false default=null longest=--user
+  option --password arity=1 type=String aux=String label=<password> required=false group=false default=null longest=--password
+  option --secret arity=1 type=String aux=String label=<secret> required=false group=false default=null longest=--secret
+  option --keystore arity=1 type=String aux=String label=<keystore> required=false group=false default=null longest=--keystore
+  option --storepass arity=1 type=String aux=String label=<storePass> required=false group=false default=null longest=--storepass
+  option --keypass arity=1 type=String aux=String label=<keyPass> required=false group=false default=null longest=--keypass
+  option --alias arity=1 type=String aux=String label=<alias> required=false group=false default=null longest=--alias
+  option --truststore arity=1 type=String aux=String label=<trustStore> required=false group=false default=null longest=--truststore
+  option --trustpass arity=1 type=String aux=String label=<trustPass> required=false group=false default=null longest=--trustpass
+  option --insecure arity=0 type=boolean aux=boolean label=<insecure> required=false group=false default=null longest=--insecure
+  option -a,--admin-root arity=1 type=String aux=String label=<adminRestRoot> required=false group=false default=null longest=--admin-root
+  option -r,--target-realm arity=1 type=String aux=String label=<targetRealm> required=false group=false default=null longest=--target-realm
+  option --token arity=1 type=String aux=String label=<token> required=false group=false default=null longest=--token
+  option --uusername arity=1 type=String aux=String label=<uusername> required=false group=false default=null longest=--uusername
+  option --uid arity=1 type=String aux=String label=<uid> required=false group=false default=null longest=--uid
+  option --gname arity=1 type=String aux=String label=<gname> required=false group=false default=null longest=--gname
+  option --gpath arity=1 type=String aux=String label=<gpath> required=false group=false default=null longest=--gpath
+  option --gid arity=1 type=String aux=String label=<gid> required=false group=false default=null longest=--gid
+  option --rname arity=1 type=String aux=String label=<rname> required=false group=false default=null longest=--rname
+  option --rid arity=1 type=String aux=String label=<rid> required=false group=false default=null longest=--rid
+  option --cclientid arity=1 type=String aux=String label=<cclientid> required=false group=false default=null longest=--cclientid
+  option --cid arity=1 type=String aux=String label=<cid> required=false group=false default=null longest=--cid
+  option --rolename arity=1 type=List aux=String label=<roleNames> required=false group=false default=null longest=--rolename
+  option --roleid arity=1 type=List aux=String label=<roleIds> required=false group=false default=null longest=--roleid
+  optionsMap --help -x --config --no-config --server --realm --client --user --password --secret --keystore --storepass --keypass --alias --truststore --trustpass --insecure -a --admin-root -r --target-realm --token --uusername --uid --gname --gpath --gid --rname --rid --cclientid --cid --rolename --roleid
+  subcommands 
+command kcadm.sh get-roles (GetRolesCmd)
+  option --help arity=0 type=boolean aux=boolean label=<help> required=false group=false default=null longest=--help
+  option -x arity=0 type=boolean aux=boolean label=<dumpTrace> required=false group=false default=null longest=-x
+  option --config arity=1 type=String aux=String label=<config> required=false group=false default=null longest=--config
+  option --no-config arity=0 type=boolean aux=boolean label=<noconfig> required=false group=false default=null longest=--no-config
+  option --server arity=1 type=String aux=String label=<server> required=false group=false default=null longest=--server
+  option --realm arity=1 type=String aux=String label=<realm> required=false group=false default=null longest=--realm
+  option --client arity=1 type=String aux=String label=<clientId> required=false group=false default=null longest=--client
+  option --user arity=1 type=String aux=String label=<user> required=false group=false default=null longest=--user
+  option --password arity=1 type=String aux=String label=<password> required=false group=false default=null longest=--password
+  option --secret arity=1 type=String aux=String label=<secret> required=false group=false default=null longest=--secret
+  option --keystore arity=1 type=String aux=String label=<keystore> required=false group=false default=null longest=--keystore
+  option --storepass arity=1 type=String aux=String label=<storePass> required=false group=false default=null longest=--storepass
+  option --keypass arity=1 type=String aux=String label=<keyPass> required=false group=false default=null longest=--keypass
+  option --alias arity=1 type=String aux=String label=<alias> required=false group=false default=null longest=--alias
+  option --truststore arity=1 type=String aux=String label=<trustStore> required=false group=false default=null longest=--truststore
+  option --trustpass arity=1 type=String aux=String label=<trustPass> required=false group=false default=null longest=--trustpass
+  option --insecure arity=0 type=boolean aux=boolean label=<insecure> required=false group=false default=null longest=--insecure
+  option -a,--admin-root arity=1 type=String aux=String label=<adminRestRoot> required=false group=false default=null longest=--admin-root
+  option -r,--target-realm arity=1 type=String aux=String label=<targetRealm> required=false group=false default=null longest=--target-realm
+  option --token arity=1 type=String aux=String label=<token> required=false group=false default=null longest=--token
+  option -h,--header arity=1 type=List aux=String label=<rawHeaders> required=false group=false default=null longest=--header
+  option -s,--set arity=1 type=String aux=String label=<set> required=true group=true default=null longest=--set
+  option -d,--delete arity=1 type=String aux=String label=<delete> required=true group=true default=null longest=--delete
+  option -q,--query arity=1 type=List aux=String label=<rawFilters> required=false group=false default=null longest=--query
+  option -o,--offset arity=1 type=Integer aux=Integer label=<offset> required=false group=false default=null longest=--offset
+  option -F,--fields arity=1 type=String aux=String label=<fields> required=false group=false default=null longest=--fields
+  option --format arity=1 type=String aux=String label=<format> required=false group=false default=json longest=--format
+  option -H,--print-headers arity=0 type=boolean aux=boolean label=<printHeaders> required=false group=false default=null longest=--print-headers
+  option -c,--compressed arity=0 type=boolean aux=boolean label=<compressed> required=false group=false default=null longest=--compressed
+  option --noquotes arity=0 type=boolean aux=boolean label=<unquoted> required=false group=false default=null longest=--noquotes
+  option -l,--limit arity=1 type=Integer aux=Integer label=<limit> required=false group=false default=null longest=--limit
+  option --uusername arity=1 type=String aux=String label=<uusername> required=false group=false default=null longest=--uusername
+  option --uid arity=1 type=String aux=String label=<uid> required=false group=false default=null longest=--uid
+  option --cclientid arity=1 type=String aux=String label=<cclientid> required=false group=false default=null longest=--cclientid
+  option --cid arity=1 type=String aux=String label=<cid> required=false group=false default=null longest=--cid
+  option --rname arity=1 type=String aux=String label=<rname> required=false group=false default=null longest=--rname
+  option --rid arity=1 type=String aux=String label=<rid> required=false group=false default=null longest=--rid
+  option --gname arity=1 type=String aux=String label=<gname> required=false group=false default=null longest=--gname
+  option --gpath arity=1 type=String aux=String label=<gpath> required=false group=false default=null longest=--gpath
+  option --gid arity=1 type=String aux=String label=<gid> required=false group=false default=null longest=--gid
+  option --rolename arity=1 type=String aux=String label=<rolename> required=false group=false default=null longest=--rolename
+  option --roleid arity=1 type=String aux=String label=<roleid> required=false group=false default=null longest=--roleid
+  option --available arity=0 type=boolean aux=boolean label=<available> required=false group=false default=null longest=--available
+  option --effective arity=0 type=boolean aux=boolean label=<effective> required=false group=false default=null longest=--effective
+  option --all arity=0 type=boolean aux=boolean label=<all> required=false group=false default=null longest=--all
+  positional index=0 arity=0..1 type=String label=<uri>
+  group exclusive=true multiplicity=0..* synopsis=[-s=<set> | -d=<delete>]...
+  optionsMap --help -x --config --no-config --server --realm --client --user --password --secret --keystore --storepass --keypass --alias --truststore --trustpass --insecure -a --admin-root -r --target-realm --token -h --header -s --set -d --delete -q --query -o --offset -F --fields --format -H --print-headers -c --compressed --noquotes -l --limit --uusername --uid --cclientid --cid --rname --rid --gname --gpath --gid --rolename --roleid --available --effective --all
+  subcommands 
+command kcadm.sh set-password (SetPasswordCmd)
+  option --help arity=0 type=boolean aux=boolean label=<help> required=false group=false default=null longest=--help
+  option -x arity=0 type=boolean aux=boolean label=<dumpTrace> required=false group=false default=null longest=-x
+  option --config arity=1 type=String aux=String label=<config> required=false group=false default=null longest=--config
+  option --no-config arity=0 type=boolean aux=boolean label=<noconfig> required=false group=false default=null longest=--no-config
+  option --server arity=1 type=String aux=String label=<server> required=false group=false default=null longest=--server
+  option --realm arity=1 type=String aux=String label=<realm> required=false group=false default=null longest=--realm
+  option --client arity=1 type=String aux=String label=<clientId> required=false group=false default=null longest=--client
+  option --user arity=1 type=String aux=String label=<user> required=false group=false default=null longest=--user
+  option --password arity=1 type=String aux=String label=<password> required=false group=false default=null longest=--password
+  option --secret arity=1 type=String aux=String label=<secret> required=false group=false default=null longest=--secret
+  option --keystore arity=1 type=String aux=String label=<keystore> required=false group=false default=null longest=--keystore
+  option --storepass arity=1 type=String aux=String label=<storePass> required=false group=false default=null longest=--storepass
+  option --keypass arity=1 type=String aux=String label=<keyPass> required=false group=false default=null longest=--keypass
+  option --alias arity=1 type=String aux=String label=<alias> required=false group=false default=null longest=--alias
+  option --truststore arity=1 type=String aux=String label=<trustStore> required=false group=false default=null longest=--truststore
+  option --trustpass arity=1 type=String aux=String label=<trustPass> required=false group=false default=null longest=--trustpass
+  option --insecure arity=0 type=boolean aux=boolean label=<insecure> required=false group=false default=null longest=--insecure
+  option -a,--admin-root arity=1 type=String aux=String label=<adminRestRoot> required=false group=false default=null longest=--admin-root
+  option -r,--target-realm arity=1 type=String aux=String label=<targetRealm> required=false group=false default=null longest=--target-realm
+  option --token arity=1 type=String aux=String label=<token> required=false group=false default=null longest=--token
+  option --username arity=1 type=String aux=String label=<username> required=false group=false default=null longest=--username
+  option --userid arity=1 type=String aux=String label=<userid> required=false group=false default=null longest=--userid
+  option -p,--new-password arity=1 type=String aux=String label=<pass> required=false group=false default=null longest=--new-password
+  option -t,--temporary arity=0 type=boolean aux=boolean label=<temporary> required=false group=false default=null longest=--temporary
+  optionsMap --help -x --config --no-config --server --realm --client --user --password --secret --keystore --storepass --keypass --alias --truststore --trustpass --insecure -a --admin-root -r --target-realm --token --username --userid -p --new-password -t --temporary
+  subcommands 

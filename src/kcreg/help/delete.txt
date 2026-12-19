@@ -1,0 +1,27 @@
+Usage: kcreg.sh delete CLIENT [ARGUMENTS]
+
+Command to delete a specific client configuration. If registration access token is specified or is available in 
+configuration file, then it is used. Otherwise, current active session is used.
+
+Arguments:
+
+  Global options:
+    -x                    Print full stack trace when exiting with error
+    --config              Path to the config file ({DEFAULT_CONFIG} by default)
+    --no-config           Don't use config file - no authentication info is loaded or saved
+    --truststore PATH     Path to a truststore containing trusted certificates
+    --trustpass PASSWORD  Truststore password (prompted for if not specified, --truststore is used, and the KC_CLI_TRUSTSTORE_PASSWORD env property is not defined)
+    CREDENTIALS OPTIONS   Same set of options as accepted by 'kcreg.sh config credentials' in order to establish
+                          an authenticated sessions. In combination with --no-config option this allows transient
+                          (on-the-fly) authentication to be performed which leaves no tokens in config file.
+
+    CLIENT                ClientId of the client to delete
+    -t, --token TOKEN     Use the specified Registration Access Token for authorization
+
+Examples:
+
+Delete a client:
+  $ kcreg.sh delete my_client
+
+
+Use 'kcreg.sh help' for general information and a list of commands

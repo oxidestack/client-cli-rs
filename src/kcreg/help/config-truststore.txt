@@ -1,0 +1,29 @@
+Usage: kcreg.sh config truststore [TRUSTSTORE | --delete] [--trustpass PASSWORD] [ARGUMENTS]
+
+Command to configure a global truststore to use when using https to connect to Keycloak server.
+
+Arguments:
+
+  Global options:
+    -x                      Print full stack trace when exiting with error
+    --config                Path to the config file ({DEFAULT_CONFIG} by default)
+
+  Command specific options:
+    TRUSTSTORE              Path to truststore file
+    --trustpass PASSWORD    Truststore password to unlock truststore (prompted for if set to '-'), defaults to the env variable KC_CLI_TRUSTSTORE_PASSWORD
+    -d, --delete            Remove truststore configuration
+
+
+Examples:
+
+Specify a truststore - you will be prompted for truststore password every time it is used:
+  $ kcreg.sh config truststore ~/.keycloak/truststore.jks
+
+Specify a truststore, and password - truststore will automatically be used without prompting for password:
+  $ kcreg.sh config truststore --trustpass $PASSWORD ~/.keycloak/truststore.jks
+
+Remove truststore configuration:
+  $ kcreg.sh config truststore --delete
+
+
+Use 'kcreg.sh help' for general information and a list of commands

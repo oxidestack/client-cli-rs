@@ -1,0 +1,7 @@
+Usage: kcadm.sh config SUB_COMMAND [ARGUMENTS]
+
+Where SUB_COMMAND is one of: 'credentials', 'truststore'
+
+
+Use 'kcadm.sh help config SUB_COMMAND' for more info.
+Use 'kcadm.sh help' for general information and a list of commands.

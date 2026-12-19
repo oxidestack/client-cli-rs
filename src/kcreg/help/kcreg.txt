@@ -1,0 +1,48 @@
+Keycloak Client Registration CLI
+
+Use 'kcreg.sh config credentials' command with username and password to start a session against a specific
+server and realm.
+
+For example:
+
+  $ kcreg.sh config credentials --server http://localhost:8080 --realm master --user admin
+  Enter password: 
+  Logging into http://localhost:8080 as user admin of realm master
+
+Any configured username can be used for login, but to perform client registration operations the user
+needs proper roles, otherwise attempts to create, update, read, or delete clients will fail.
+Alternatively, the user without the necessary roles can use an Initial Access Token provided by realm
+administrator when creating a new client with 'create' command. For example:
+
+  $ kcreg.sh create -f my_client.json -t -
+  Enter Initial Access Token: 
+  Registered new client with client_id 'my_client'
+
+When Initial Access Token is used the server issues a Registration Access Token which is automatically
+handled by kcreg.sh, saved into a local config file, and automatically used for any follow-up operations
+on the same client. For example:
+
+  $ kcreg.sh get my_client
+  $ kcreg.sh update my_client -s enabled=false
+  $ kcreg.sh delete my_client
+
+
+Usage: kcreg.sh COMMAND [ARGUMENTS]
+
+Global options:
+  -x            Print full stack trace when exiting with error
+  --help        Print help for specific command
+  --config      Path to the config file (~/.keycloak/kcreg.config by default)
+  --no-config   Don't use config file - no authentication info is loaded or saved
+
+Commands: 
+  config        Set up credentials, and other configuration settings using the config file
+  create        Register a new client
+  get           Get configuration of existing client in Keycloak or OIDC format, or adapter install configuration
+  update        Update a client configuration
+  delete        Delete a client
+  attrs         List available attributes
+  update-token  Update Registration Access Token for a client
+  help          This help
+
+Use 'kcreg.sh help <command>' for more information about a given command.

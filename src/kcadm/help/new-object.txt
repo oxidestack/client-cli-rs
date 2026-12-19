@@ -1,0 +1,31 @@
+Usage: kcadm.sh new-object [ARGUMENTS]
+
+Command to compose JSON objects from attributes, and merge changes into existing JSON documents.
+
+This is a local command that does not perform any server requests. Its functionality is fully 
+integrated into 'create', 'update' and 'delete' commands. It's supposed to be a helper tool only.
+
+Arguments:
+
+  Global options:
+    -x                    Print full stack trace when exiting with error
+
+  Command specific options:
+    -s, --set NAME=VALUE  Set a specific attribute NAME to a specified value VALUE
+    -f, --file FILENAME   Read object from file or standard input if FILENAME is set to '-'
+    -c, --compressed      Don't pretty print the output
+
+Examples:
+
+Create a new JSON document with two top level attributes:
+  $ kcadm.sh new-object -s realm=demorealm -s enabled=true
+
+Read a JSON document and apply changes on top of it:
+  $ kcadm.sh new-object -s enabled=true -f - << EOF
+  {
+    "clientId": "my_client"
+  }
+  EOF
+
+
+Use 'kcadm.sh help' for general information and a list of commands

@@ -1,0 +1,55 @@
+# OpenSSF Security Insights (https://github.com/ossf/security-insights), schema 2.2.0.
+header:
+  schema-version: 2.2.0
+  last-updated: "2026-11-09"
+  last-reviewed: "2026-11-09"
+  url: https://raw.githubusercontent.com/oxidestack/client-cli-rs/main/security-insights.yml
+
+project:
+  name: client-cli-rs
+  homepage: https://github.com/oxidestack/client-cli-rs
+  roadmap: https://github.com/oxidestack/client-cli-rs/blob/main/ROADMAP.md
+  administrators:
+    - name: Vitaly Kustov
+      email: kustov.vitalik@gmail.com
+      social: https://github.com/kustov-vitalik
+      primary: true
+  repositories:
+    - name: client-cli-rs
+      url: https://github.com/oxidestack/client-cli-rs
+      comment: The kcadm and kcreg ports.
+  vulnerability-reporting:
+    reports-accepted: true
+    bug-bounty-available: false
+    policy: https://github.com/oxidestack/client-cli-rs/blob/main/SECURITY.md
+    contact:
+      name: Vitaly Kustov
+      email: kustov.vitalik@gmail.com
+      social: https://github.com/kustov-vitalik
+      primary: true
+    comment: Report through GitHub's private vulnerability reporting, never in a public issue.
+  documentation:
+    quickstart-guide: https://github.com/oxidestack/client-cli-rs#build-and-test
+    detailed-guide: https://github.com/oxidestack/client-cli-rs#readme
+    code-of-conduct: https://github.com/oxidestack/client-cli-rs/blob/main/CODE_OF_CONDUCT.md
+    support-policy: https://github.com/oxidestack/client-cli-rs/blob/main/SECURITY.md#supported-versions
+
+repository:
+  url: https://github.com/oxidestack/client-cli-rs
+  status: wip
+  accepts-change-request: true
+  accepts-automated-change-request: false
+  bug-fixes-only: false
+  no-third-party-packages: false
+  core-team:
+    - name: Vitaly Kustov
+      email: kustov.vitalik@gmail.com
+      social: https://github.com/kustov-vitalik
+      primary: true
+  license:
+    url: https://github.com/oxidestack/client-cli-rs/blob/main/LICENSE
+    expression: Apache-2.0
+  security:
+    assessments:
+      self:
+        comment: None yet; the repository is a skeleton.

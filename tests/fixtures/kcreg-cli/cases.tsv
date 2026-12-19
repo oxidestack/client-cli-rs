@@ -1,0 +1,160 @@
+noargs
+root-help	--help
+root-x	-x
+root-unknown-long	--foo
+root-unknown-cmd	foo
+root-similar-crate	crate
+root-similar-attr	atrs
+root-similar-update	updat-token
+root-color	env:CLICOLOR_FORCE=1	--foo
+root-help-create	--help	create
+help	help
+help-config	help	config
+help-config-credentials	help	config	credentials
+help-config-truststore	help	config	truststore
+help-config-initial-token	help	config	initial-token
+help-config-registration-token	help	config	registration-token
+help-config-foo	help	config	foo
+help-create	help	create
+help-get	help	get
+help-update	help	update
+help-delete	help	delete
+help-attrs	help	attrs
+help-update-token	help	update-token
+help-foo	help	foo
+help-help	help	help
+help-option	help	--help
+config	config
+config-help	config	--help
+config-token	config	-t	x
+config-unknown	config	foo
+credentials	config	credentials
+credentials-help	config	credentials	--help
+credentials-status	config	credentials	--status
+credentials-no-server	config	credentials	--config	c.config	--realm	master
+credentials-no-realm	config	credentials	--config	c.config	--server	http://localhost:1
+credentials-bad-url	config	credentials	--config	c.config	--server	foo	--realm	master
+credentials-no-config	config	credentials	--no-config	--server	http://localhost:1	--realm	master
+credentials-config-and-no-config	config	credentials	--config	c.config	--no-config
+credentials-server-realm	config	credentials	--config	c.config	--server	http://localhost:1	--realm	master
+credentials-token	config	credentials	-t	x
+credentials-user-noconsole	config	credentials	--config	c.config	--server	http://localhost:1	--realm	master	--user	admin
+credentials-user-refused	config	credentials	--config	c.config	--server	http://localhost:1	--realm	master	--user	admin	--password	p
+credentials-keystore-missing	config	credentials	--config	c.config	--server	http://localhost:1	--realm	master	--client	c	--keystore	none.jks
+credentials-keystore-secret	config	credentials	--config	c.config	--server	http://localhost:1	--realm	master	--client	c	--keystore	ts.jks	--secret	s
+truststore	config	truststore
+truststore-help	config	truststore	--help
+truststore-set	config	truststore	--config	c.config	ts.jks
+truststore-set-pass	config	truststore	--config	c.config	--trustpass	secret	ts.jks
+truststore-missing	config	truststore	--config	c.config	none.jks
+truststore-delete	config	truststore	--config	c.config	--delete
+truststore-delete-after	pre:truststore-set-pass	config	truststore	--config	c.config	--delete
+truststore-delete-store	config	truststore	--config	c.config	--delete	ts.jks
+truststore-delete-pass	config	truststore	--config	c.config	--delete	--trustpass	x
+truststore-server	config	truststore	--config	c.config	--server	http://x	ts.jks
+truststore-no-config	config	truststore	--no-config	ts.jks
+truststore-prompt	config	truststore	--config	c.config	--trustpass	-	ts.jks
+it	config	initial-token
+it-help	config	initial-token	--help
+it-no-realm	config	initial-token	--config	c.config	tok
+it-no-realm-server	config	initial-token	--config	c.config	--server	http://localhost:1	tok
+it-set	config	initial-token	--config	c.config	--server	http://localhost:1	--realm	master	tok
+it-set-no-server	config	initial-token	--config	c.config	--realm	master	tok
+it-set-twice	pre:it-set	config	initial-token	--config	c.config	--server	http://localhost:1	--realm	other	tok2
+it-keep-domain	pre:it-set	config	initial-token	--config	c.config	--server	http://localhost:2	--realm	other	-k	tok3
+it-keep-domain-only	config	initial-token	-k
+it-delete	pre:it-set	config	initial-token	--config	c.config	--server	http://localhost:1	--realm	master	--delete
+it-delete-none	config	initial-token	--config	c.config	--server	http://localhost:1	--realm	master	-d
+it-delete-other	pre:it-set	config	initial-token	--config	c.config	--server	http://localhost:1	--realm	foo	-d
+it-delete-and-token	config	initial-token	--config	c.config	--server	http://localhost:1	--realm	master	-d	tok
+it-option-token	config	initial-token	--config	c.config	--server	http://localhost:1	--realm	master	--	-tok
+it-prompt	config	initial-token	--config	c.config	--server	http://localhost:1	--realm	master
+it-user	config	initial-token	--config	c.config	--realm	master	--user	u	tok
+it-client	config	initial-token	--config	c.config	--realm	master	--client	c	tok
+it-trustpass	config	initial-token	--config	c.config	--realm	master	--trustpass	p	tok
+it-keypass	config	initial-token	--config	c.config	--realm	master	--keypass	p	tok
+it-no-config	config	initial-token	--no-config	--realm	master	tok
+it-token-option	config	initial-token	--config	c.config	--realm	master	-t	x
+it-two-tokens	config	initial-token	--config	c.config	--realm	master	a	b
+it-insecure	config	initial-token	--config	c.config	--realm	master	--insecure	tok
+rt	config	registration-token
+rt-help	config	registration-token	--help
+rt-no-server	config	registration-token	--config	c.config	--realm	master	--client	c	tok
+rt-no-realm	config	registration-token	--config	c.config	--server	http://localhost:1	--client	c	tok
+rt-no-client	config	registration-token	--config	c.config	--server	http://localhost:1	--realm	master	tok
+rt-set	config	registration-token	--config	c.config	--server	http://localhost:1	--realm	master	--client	c	tok
+rt-set-second	pre:rt-set	config	registration-token	--config	c.config	--server	http://localhost:1	--realm	master	--client	b	tok2
+rt-after-it	pre:it-set	config	registration-token	--config	c.config	--server	http://localhost:1	--realm	master	--client	c	tok
+rt-delete	pre:rt-set-second	config	registration-token	--config	c.config	--server	http://localhost:1	--realm	master	--client	c	--delete
+rt-delete-none	config	registration-token	--config	c.config	--server	http://localhost:1	--realm	master	--client	c	-d
+rt-option-token	config	registration-token	--config	c.config	--server	http://localhost:1	--realm	master	--client	c	--	-tok
+rt-prompt	config	registration-token	--config	c.config	--server	http://localhost:1	--realm	master	--client	c
+rt-user	config	registration-token	--config	c.config	--server	http://localhost:1	--realm	master	--client	c	--user	u	tok
+rt-trustpass	config	registration-token	--config	c.config	--server	http://localhost:1	--realm	master	--client	c	--trustpass	p	tok
+rt-keypass	config	registration-token	--config	c.config	--server	http://localhost:1	--realm	master	--client	c	--keypass	p	tok
+rt-no-config	config	registration-token	--no-config	--server	http://localhost:1	--realm	master	--client	c	tok
+rt-token-option	config	registration-token	--config	c.config	--server	http://localhost:1	--realm	master	--client	c	-t	x
+rt-only-token	config	registration-token	-t	x
+rt-only-delete	config	registration-token	-d
+create	create
+create-help	create	--help
+create-bad-endpoint	create	-e	foo
+create-bad-endpoint-eq	create	--endpoint=foo
+create-endpoint-missing	create	-e
+create-positional	create	x
+get	get
+get-help	get	--help
+update	update
+update-help	update	--help
+update-bad-endpoint	update	x	-e	bar
+update-set-delete	update	x	-s	a=b	-d	c
+delete	delete
+delete-help	delete	--help
+delete-two	delete	a	b
+update-token	update-token
+update-token-help	update-token	--help
+attrs	attrs
+attrs-help	attrs	--help
+attrs-default	attrs	-e	default
+attrs-oidc	attrs	-e	oidc
+attrs-oidc-long	attrs	--endpoint	openid-connect
+attrs-install	attrs	-e	install
+attrs-saml2	attrs	-e	saml2
+attrs-bad-endpoint	attrs	-e	foo
+attrs-clientid	attrs	clientId
+attrs-redirect	attrs	redirectUris
+attrs-attributes	attrs	attributes
+attrs-protocol-mappers	attrs	protocolMappers
+attrs-protocol-mapper-config	attrs	protocolMappers.config
+attrs-protocol-mapper-name	attrs	protocolMappers.name
+attrs-auth-flow	attrs	authenticationFlowBindingOverrides
+attrs-unknown	attrs	foo
+attrs-unknown-nested	attrs	foo.bar
+attrs-nested-list	attrs	redirectUris.foo
+attrs-oidc-attr	attrs	-e	oidc	redirect_uris
+attrs-oidc-jwks	attrs	-e	oidc	jwks
+attrs-index	attrs	protocolMappers[0]
+attrs-two	attrs	a	b
+attrs-x	attrs	-x	-e	foo
+attrs-authz	attrs	authorizationSettings
+attrs-authz-resources	attrs	authorizationSettings.resources
+attrs-authz-policies	attrs	authorizationSettings.policies
+attrs-authz-scopes	attrs	authorizationSettings.scopes
+attrs-authz-schema	attrs	authorizationSettings.authorizationSchema
+attrs-authz-schema-types	attrs	authorizationSettings.authorizationSchema.resourceTypes
+attrs-authz-mode	attrs	authorizationSettings.policyEnforcementMode
+attrs-authz-strategy	attrs	authorizationSettings.decisionStrategy
+attrs-authz-resource-owner	attrs	authorizationSettings.resources.owner
+attrs-authz-resource-uris	attrs	authorizationSettings.resources.uris
+attrs-authz-resource-attributes	attrs	authorizationSettings.resources.attributes
+attrs-authz-resource-scopes	attrs	authorizationSettings.resources.scopes
+attrs-authz-policy-config	attrs	authorizationSettings.policies.config
+attrs-authz-policy-logic	attrs	authorizationSettings.policies.logic
+attrs-authz-scope-policies	attrs	authorizationSettings.scopes.policies
+attrs-authz-unknown	attrs	authorizationSettings.foo
+attrs-oidc-jwks-keys	attrs	-e	oidc	jwks.keys
+attrs-oidc-jwks-keys-kid	attrs	-e	oidc	jwks.keys.kid
+attrs-default-roles	attrs	defaultRoles
+attrs-access	attrs	access
+attrs-registered-nodes	attrs	registeredNodes
+attrs-mapper-consent	attrs	protocolMappers.consentRequired

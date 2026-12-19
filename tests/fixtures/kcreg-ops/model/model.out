@@ -1,0 +1,649 @@
+class org.keycloak.representations.idm.ClientRepresentation
+  field id [string] java.lang.String
+  field clientId [string] java.lang.String
+  field name [string] java.lang.String
+  field description [string] java.lang.String
+  field type [string] java.lang.String
+  field rootUrl [string] java.lang.String
+  field adminUrl [string] java.lang.String
+  field baseUrl [string] java.lang.String
+  field surrogateAuthRequired [boolean] java.lang.Boolean
+  field enabled [boolean] java.lang.Boolean
+  field alwaysDisplayInConsole [boolean] java.lang.Boolean
+  field clientAuthenticatorType [string] java.lang.String
+  field secret [string] java.lang.String
+  field registrationAccessToken [string] java.lang.String
+  field defaultRoles [array (string)] java.lang.String[]
+  field redirectUris [array (string)] java.util.List<java.lang.String>
+  field webOrigins [array (string)] java.util.List<java.lang.String>
+  field notBefore [int] java.lang.Integer
+  field bearerOnly [boolean] java.lang.Boolean
+  field consentRequired [boolean] java.lang.Boolean
+  field standardFlowEnabled [boolean] java.lang.Boolean
+  field implicitFlowEnabled [boolean] java.lang.Boolean
+  field directAccessGrantsEnabled [boolean] java.lang.Boolean
+  field serviceAccountsEnabled [boolean] java.lang.Boolean
+  field authorizationServicesEnabled [boolean] java.lang.Boolean
+  field directGrantsOnly [boolean] java.lang.Boolean
+  field publicClient [boolean] java.lang.Boolean
+  field frontchannelLogout [boolean] java.lang.Boolean
+  field protocol [string] java.lang.String
+  field attributes [object (string, string)] java.util.Map<java.lang.String, java.lang.String>
+  field authenticationFlowBindingOverrides [object (string, string)] java.util.Map<java.lang.String, java.lang.String>
+  field fullScopeAllowed [boolean] java.lang.Boolean
+  field nodeReRegistrationTimeout [int] java.lang.Integer
+  field registeredNodes [object (string, int)] java.util.Map<java.lang.String, java.lang.Integer>
+  field protocolMappers [array (object)] java.util.List<org.keycloak.representations.idm.ProtocolMapperRepresentation>
+  field clientTemplate [string] java.lang.String
+  field useTemplateConfig [boolean] java.lang.Boolean
+  field useTemplateScope [boolean] java.lang.Boolean
+  field useTemplateMappers [boolean] java.lang.Boolean
+  field defaultClientScopes [array (string)] java.util.List<java.lang.String>
+  field optionalClientScopes [array (string)] java.util.List<java.lang.String>
+  field authorizationSettings [object] org.keycloak.representations.idm.authorization.ResourceServerRepresentation
+  field access [object (string, boolean)] java.util.Map<java.lang.String, java.lang.Boolean>
+  field origin [string] java.lang.String
+  ser id id java.lang.String
+  ser clientId clientId java.lang.String
+  ser name name java.lang.String
+  ser description description java.lang.String
+  ser type type java.lang.String
+  ser rootUrl rootUrl java.lang.String
+  ser adminUrl adminUrl java.lang.String
+  ser baseUrl baseUrl java.lang.String
+  ser surrogateAuthRequired surrogateAuthRequired java.lang.Boolean
+  ser enabled enabled java.lang.Boolean
+  ser alwaysDisplayInConsole alwaysDisplayInConsole java.lang.Boolean
+  ser clientAuthenticatorType clientAuthenticatorType java.lang.String
+  ser secret secret java.lang.String
+  ser registrationAccessToken registrationAccessToken java.lang.String
+  ser defaultRoles defaultRoles [Ljava.lang.String;
+  ser redirectUris redirectUris java.util.List<java.lang.String>
+  ser webOrigins webOrigins java.util.List<java.lang.String>
+  ser notBefore notBefore java.lang.Integer
+  ser bearerOnly bearerOnly java.lang.Boolean
+  ser consentRequired consentRequired java.lang.Boolean
+  ser standardFlowEnabled standardFlowEnabled java.lang.Boolean
+  ser implicitFlowEnabled implicitFlowEnabled java.lang.Boolean
+  ser directAccessGrantsEnabled directAccessGrantsEnabled java.lang.Boolean
+  ser serviceAccountsEnabled serviceAccountsEnabled java.lang.Boolean
+  ser authorizationServicesEnabled authorizationServicesEnabled java.lang.Boolean
+  ser directGrantsOnly directGrantsOnly java.lang.Boolean
+  ser publicClient publicClient java.lang.Boolean
+  ser frontchannelLogout frontchannelLogout java.lang.Boolean
+  ser protocol protocol java.lang.String
+  ser attributes attributes java.util.Map<java.lang.String,java.lang.String>
+  ser authenticationFlowBindingOverrides authenticationFlowBindingOverrides java.util.Map<java.lang.String,java.lang.String>
+  ser fullScopeAllowed fullScopeAllowed java.lang.Boolean
+  ser nodeReRegistrationTimeout nodeReRegistrationTimeout java.lang.Integer
+  ser registeredNodes registeredNodes java.util.Map<java.lang.String,java.lang.Integer>
+  ser protocolMappers protocolMappers java.util.List<org.keycloak.representations.idm.ProtocolMapperRepresentation>
+  ser clientTemplate clientTemplate java.lang.String
+  ser useTemplateConfig useTemplateConfig java.lang.Boolean
+  ser useTemplateScope useTemplateScope java.lang.Boolean
+  ser useTemplateMappers useTemplateMappers java.lang.Boolean
+  ser defaultClientScopes defaultClientScopes java.util.List<java.lang.String>
+  ser optionalClientScopes optionalClientScopes java.util.List<java.lang.String>
+  ser authorizationSettings authorizationSettings org.keycloak.representations.idm.authorization.ResourceServerRepresentation
+  ser access access java.util.Map<java.lang.String,java.lang.Boolean>
+  ser origin origin java.lang.String
+  deser access:java.util.Map<java.lang.String,java.lang.Boolean> adminUrl:java.lang.String alwaysDisplayInConsole:java.lang.Boolean attributes:java.util.Map<java.lang.String,java.lang.String> authenticationFlowBindingOverrides:java.util.Map<java.lang.String,java.lang.String> authorizationServicesEnabled:java.lang.Boolean authorizationSettings:org.keycloak.representations.idm.authorization.ResourceServerRepresentation baseUrl:java.lang.String bearerOnly:java.lang.Boolean clientAuthenticatorType:java.lang.String clientId:java.lang.String clientTemplate:java.lang.String consentRequired:java.lang.Boolean defaultClientScopes:java.util.List<java.lang.String> defaultRoles:[Ljava.lang.String; description:java.lang.String directAccessGrantsEnabled:java.lang.Boolean directGrantsOnly:java.lang.Boolean enabled:java.lang.Boolean frontchannelLogout:java.lang.Boolean fullScopeAllowed:java.lang.Boolean id:java.lang.String implicitFlowEnabled:java.lang.Boolean name:java.lang.String nodeReRegistrationTimeout:java.lang.Integer notBefore:java.lang.Integer optionalClientScopes:java.util.List<java.lang.String> origin:java.lang.String protocol:java.lang.String protocolMappers:java.util.List<org.keycloak.representations.idm.ProtocolMapperRepresentation> publicClient:java.lang.Boolean redirectUris:java.util.List<java.lang.String> registeredNodes:java.util.Map<java.lang.String,java.lang.Integer> registrationAccessToken:java.lang.String rootUrl:java.lang.String secret:java.lang.String serviceAccountsEnabled:java.lang.Boolean standardFlowEnabled:java.lang.Boolean surrogateAuthRequired:java.lang.Boolean type:java.lang.String useTemplateConfig:java.lang.Boolean useTemplateMappers:java.lang.Boolean useTemplateScope:java.lang.Boolean webOrigins:java.util.List<java.lang.String>
+  known access,adminUrl,alwaysDisplayInConsole,attributes,authenticationFlowBindingOverrides,authorizationServicesEnabled,authorizationSettings,baseUrl,bearerOnly,clientAuthenticatorType,clientId,clientTemplate,consentRequired,defaultClientScopes,defaultRoles,description,directAccessGrantsEnabled,directGrantsOnly,enabled,frontchannelLogout,fullScopeAllowed,id,implicitFlowEnabled,name,nodeReRegistrationTimeout,notBefore,optionalClientScopes,origin,protocol,protocolMappers,publicClient,redirectUris,registeredNodes,registrationAccessToken,rootUrl,secret,serviceAccountsEnabled,standardFlowEnabled,surrogateAuthRequired,type,useTemplateConfig,useTemplateMappers,useTemplateScope,webOrigins
+  ignoreAllUnknown false anySetter false
+  default {}
+class org.keycloak.representations.oidc.OIDCClientRepresentation
+  field redirect_uris [array (string)] java.util.List<java.lang.String>
+  field token_endpoint_auth_method [string] java.lang.String
+  field token_endpoint_auth_signing_alg [string] java.lang.String
+  field grant_types [array (string)] java.util.List<java.lang.String>
+  field response_types [array (string)] java.util.List<java.lang.String>
+  field application_type [string] java.lang.String
+  field client_id [string] java.lang.String
+  field client_secret [string] java.lang.String
+  field client_name [string] java.lang.String
+  field client_uri [string] java.lang.String
+  field logo_uri [string] java.lang.String
+  field scope [string] java.lang.String
+  field contacts [array (string)] java.util.List<java.lang.String>
+  field tos_uri [string] java.lang.String
+  field policy_uri [string] java.lang.String
+  field jwks_uri [string] java.lang.String
+  field jwks [object] org.keycloak.jose.jwk.JSONWebKeySet
+  field sector_identifier_uri [string] java.lang.String
+  field subject_type [string] java.lang.String
+  field id_token_signed_response_alg [string] java.lang.String
+  field id_token_encrypted_response_alg [string] java.lang.String
+  field id_token_encrypted_response_enc [string] java.lang.String
+  field userinfo_signed_response_alg [string] java.lang.String
+  field userinfo_encrypted_response_alg [string] java.lang.String
+  field userinfo_encrypted_response_enc [string] java.lang.String
+  field request_object_signing_alg [string] java.lang.String
+  field request_object_encryption_alg [string] java.lang.String
+  field request_object_encryption_enc [string] java.lang.String
+  field default_max_age [int] java.lang.Integer
+  field require_auth_time [boolean] java.lang.Boolean
+  field default_acr_values [array (string)] java.util.List<java.lang.String>
+  field initiate_login_uri [string] java.lang.String
+  field request_uris [array (string)] java.util.List<java.lang.String>
+  field tls_client_certificate_bound_access_tokens [boolean] java.lang.Boolean
+  field tls_client_auth_subject_dn [string] java.lang.String
+  field dpop_bound_access_tokens [boolean] java.lang.Boolean
+  field post_logout_redirect_uris [array (string)] java.util.List<java.lang.String>
+  field software_id [string] java.lang.String
+  field software_version [string] java.lang.String
+  field client_id_issued_at [int] java.lang.Integer
+  field client_secret_expires_at [int] java.lang.Integer
+  field registration_client_uri [string] java.lang.String
+  field registration_access_token [string] java.lang.String
+  field backchannel_logout_uri [string] java.lang.String
+  field backchannel_logout_session_required [boolean] java.lang.Boolean
+  field backchannel_logout_revoke_offline_tokens [boolean] java.lang.Boolean
+  field backchannel_token_delivery_mode [string] java.lang.String
+  field backchannel_client_notification_endpoint [string] java.lang.String
+  field backchannel_authentication_request_signing_alg [string] java.lang.String
+  field authorization_signed_response_alg [string] java.lang.String
+  field authorization_encrypted_response_alg [string] java.lang.String
+  field authorization_encrypted_response_enc [string] java.lang.String
+  field require_pushed_authorization_requests [boolean] java.lang.Boolean
+  field frontchannel_logout_uri [string] java.lang.String
+  field frontchannel_logout_session_required [boolean] java.lang.Boolean
+  ser redirect_uris redirect_uris java.util.List<java.lang.String>
+  ser token_endpoint_auth_method token_endpoint_auth_method java.lang.String
+  ser token_endpoint_auth_signing_alg token_endpoint_auth_signing_alg java.lang.String
+  ser grant_types grant_types java.util.List<java.lang.String>
+  ser response_types response_types java.util.List<java.lang.String>
+  ser application_type application_type java.lang.String
+  ser client_id client_id java.lang.String
+  ser client_secret client_secret java.lang.String
+  ser client_name client_name java.lang.String
+  ser client_uri client_uri java.lang.String
+  ser logo_uri logo_uri java.lang.String
+  ser scope scope java.lang.String
+  ser contacts contacts java.util.List<java.lang.String>
+  ser tos_uri tos_uri java.lang.String
+  ser policy_uri policy_uri java.lang.String
+  ser jwks_uri jwks_uri java.lang.String
+  ser jwks jwks org.keycloak.jose.jwk.JSONWebKeySet
+  ser sector_identifier_uri sector_identifier_uri java.lang.String
+  ser subject_type subject_type java.lang.String
+  ser id_token_signed_response_alg id_token_signed_response_alg java.lang.String
+  ser id_token_encrypted_response_alg id_token_encrypted_response_alg java.lang.String
+  ser id_token_encrypted_response_enc id_token_encrypted_response_enc java.lang.String
+  ser userinfo_signed_response_alg userinfo_signed_response_alg java.lang.String
+  ser userinfo_encrypted_response_alg userinfo_encrypted_response_alg java.lang.String
+  ser userinfo_encrypted_response_enc userinfo_encrypted_response_enc java.lang.String
+  ser request_object_signing_alg request_object_signing_alg java.lang.String
+  ser request_object_encryption_alg request_object_encryption_alg java.lang.String
+  ser request_object_encryption_enc request_object_encryption_enc java.lang.String
+  ser default_max_age default_max_age java.lang.Integer
+  ser require_auth_time require_auth_time java.lang.Boolean
+  ser default_acr_values default_acr_values java.util.List<java.lang.String>
+  ser initiate_login_uri initiate_login_uri java.lang.String
+  ser request_uris request_uris java.util.List<java.lang.String>
+  ser tls_client_certificate_bound_access_tokens tls_client_certificate_bound_access_tokens java.lang.Boolean
+  ser tls_client_auth_subject_dn tls_client_auth_subject_dn java.lang.String
+  ser dpop_bound_access_tokens dpop_bound_access_tokens java.lang.Boolean
+  ser post_logout_redirect_uris post_logout_redirect_uris java.util.List<java.lang.String>
+  ser software_id software_id java.lang.String
+  ser software_version software_version java.lang.String
+  ser client_id_issued_at client_id_issued_at java.lang.Integer
+  ser client_secret_expires_at client_secret_expires_at java.lang.Integer
+  ser registration_client_uri registration_client_uri java.lang.String
+  ser registration_access_token registration_access_token java.lang.String
+  ser backchannel_logout_uri backchannel_logout_uri java.lang.String
+  ser backchannel_logout_session_required backchannel_logout_session_required java.lang.Boolean
+  ser backchannel_logout_revoke_offline_tokens backchannel_logout_revoke_offline_tokens java.lang.Boolean
+  ser backchannel_token_delivery_mode backchannel_token_delivery_mode java.lang.String
+  ser backchannel_client_notification_endpoint backchannel_client_notification_endpoint java.lang.String
+  ser backchannel_authentication_request_signing_alg backchannel_authentication_request_signing_alg java.lang.String
+  ser authorization_signed_response_alg authorization_signed_response_alg java.lang.String
+  ser authorization_encrypted_response_alg authorization_encrypted_response_alg java.lang.String
+  ser authorization_encrypted_response_enc authorization_encrypted_response_enc java.lang.String
+  ser require_pushed_authorization_requests require_pushed_authorization_requests java.lang.Boolean
+  ser frontchannel_logout_uri frontchannel_logout_uri java.lang.String
+  ser frontchannel_logout_session_required frontchannel_logout_session_required java.lang.Boolean
+  deser application_type:java.lang.String authorization_encrypted_response_alg:java.lang.String authorization_encrypted_response_enc:java.lang.String authorization_signed_response_alg:java.lang.String backchannel_authentication_request_signing_alg:java.lang.String backchannel_client_notification_endpoint:java.lang.String backchannel_logout_revoke_offline_tokens:java.lang.Boolean backchannel_logout_session_required:java.lang.Boolean backchannel_logout_uri:java.lang.String backchannel_token_delivery_mode:java.lang.String client_id:java.lang.String client_id_issued_at:java.lang.Integer client_name:java.lang.String client_secret:java.lang.String client_secret_expires_at:java.lang.Integer client_uri:java.lang.String contacts:java.util.List<java.lang.String> default_acr_values:java.util.List<java.lang.String> default_max_age:java.lang.Integer dpop_bound_access_tokens:java.lang.Boolean frontchannel_logout_session_required:java.lang.Boolean frontchannel_logout_uri:java.lang.String grant_types:java.util.List<java.lang.String> id_token_encrypted_response_alg:java.lang.String id_token_encrypted_response_enc:java.lang.String id_token_signed_response_alg:java.lang.String initiate_login_uri:java.lang.String jwks:org.keycloak.jose.jwk.JSONWebKeySet jwks_uri:java.lang.String logo_uri:java.lang.String policy_uri:java.lang.String post_logout_redirect_uris:java.util.List<java.lang.String> redirect_uris:java.util.List<java.lang.String> registration_access_token:java.lang.String registration_client_uri:java.lang.String request_object_encryption_alg:java.lang.String request_object_encryption_enc:java.lang.String request_object_signing_alg:java.lang.String request_uris:java.util.List<java.lang.String> require_auth_time:java.lang.Boolean require_pushed_authorization_requests:java.lang.Boolean response_types:java.util.List<java.lang.String> scope:java.lang.String sector_identifier_uri:java.lang.String software_id:java.lang.String software_version:java.lang.String subject_type:java.lang.String tls_client_auth_subject_dn:java.lang.String tls_client_certificate_bound_access_tokens:java.lang.Boolean token_endpoint_auth_method:java.lang.String token_endpoint_auth_signing_alg:java.lang.String tos_uri:java.lang.String userinfo_encrypted_response_alg:java.lang.String userinfo_encrypted_response_enc:java.lang.String userinfo_signed_response_alg:java.lang.String
+  known application_type,authorization_encrypted_response_alg,authorization_encrypted_response_enc,authorization_signed_response_alg,backchannel_authentication_request_signing_alg,backchannel_client_notification_endpoint,backchannel_logout_revoke_offline_tokens,backchannel_logout_session_required,backchannel_logout_uri,backchannel_token_delivery_mode,client_id,client_id_issued_at,client_name,client_secret,client_secret_expires_at,client_uri,contacts,default_acr_values,default_max_age,dpop_bound_access_tokens,frontchannel_logout_session_required,frontchannel_logout_uri,grant_types,id_token_encrypted_response_alg,id_token_encrypted_response_enc,id_token_signed_response_alg,initiate_login_uri,jwks,jwks_uri,logo_uri,policy_uri,post_logout_redirect_uris,redirect_uris,registration_access_token,registration_client_uri,request_object_encryption_alg,request_object_encryption_enc,request_object_signing_alg,request_uris,require_auth_time,require_pushed_authorization_requests,response_types,scope,sector_identifier_uri,software_id,software_version,subject_type,tls_client_auth_subject_dn,tls_client_certificate_bound_access_tokens,token_endpoint_auth_method,token_endpoint_auth_signing_alg,tos_uri,userinfo_encrypted_response_alg,userinfo_encrypted_response_enc,userinfo_signed_response_alg
+  ignoreAllUnknown false anySetter false
+  default {}
+class org.keycloak.representations.adapters.config.AdapterConfig extends org.keycloak.representations.adapters.config.BaseAdapterConfig
+  field allowAnyHostname [boolean] boolean
+  field disableTrustManager [boolean] boolean
+  field truststore [string] java.lang.String
+  field truststorePassword [string] java.lang.String
+  field clientKeystore [string] java.lang.String
+  field clientKeystorePassword [string] java.lang.String
+  field clientKeyPassword [string] java.lang.String
+  field connectionPoolSize [int] int
+  field alwaysRefreshToken [boolean] boolean
+  field registerNodeAtStartup [boolean] boolean
+  field registerNodePeriod [int] int
+  field tokenStore [string] java.lang.String
+  field tokenCookiePath [string] java.lang.String
+  field principalAttribute [string] java.lang.String
+  field turnOffChangeSessionIdOnLogin [boolean] java.lang.Boolean
+  field tokenMinimumTimeToLive [int] int
+  field minTimeBetweenJwksRequests [int] int
+  field publicKeyCacheTtl [int] int
+  field policyEnforcerConfig [object] org.keycloak.representations.adapters.config.PolicyEnforcerConfig
+  field pkce [boolean] boolean
+  field ignoreOAuthQueryParameter [boolean] boolean
+  field verifyTokenAudience [boolean] boolean
+  field socketTimeout [long] long
+  field connectionTimeout [long] long
+  field connectionTTL [long] long
+  field proxyUrl [string] java.lang.String
+  ser realm realm java.lang.String
+  ser realm-public-key realmKey java.lang.String
+  ser auth-server-url authServerUrl java.lang.String
+  ser ssl-required sslRequired java.lang.String
+  ser resource resource java.lang.String
+  ser public-client publicClient boolean
+  ser credentials credentials java.util.Map<java.lang.String,java.lang.Object>
+  ser use-resource-role-mappings useResourceRoleMappings boolean
+  ser enable-cors cors boolean
+  ser cors-max-age corsMaxAge int
+  ser cors-allowed-methods corsAllowedMethods java.lang.String
+  ser cors-exposed-headers corsExposedHeaders java.lang.String
+  ser expose-token exposeToken boolean
+  ser bearer-only bearerOnly boolean
+  ser autodetect-bearer-only autodetectBearerOnly boolean
+  ser connection-pool-size connectionPoolSize int
+  ser socket-timeout-millis socketTimeout long
+  ser connection-ttl-millis connectionTTL long
+  ser connection-timeout-millis connectionTimeout long
+  ser allow-any-hostname allowAnyHostname boolean
+  ser disable-trust-manager disableTrustManager boolean
+  ser truststore truststore java.lang.String
+  ser truststore-password truststorePassword java.lang.String
+  ser client-keystore clientKeystore java.lang.String
+  ser client-keystore-password clientKeystorePassword java.lang.String
+  ser client-key-password clientKeyPassword java.lang.String
+  ser always-refresh-token alwaysRefreshToken boolean
+  ser register-node-at-startup registerNodeAtStartup boolean
+  ser register-node-period registerNodePeriod int
+  ser token-store tokenStore java.lang.String
+  ser adapter-state-cookie-path tokenCookiePath java.lang.String
+  ser principal-attribute principalAttribute java.lang.String
+  ser proxy-url proxyUrl java.lang.String
+  ser turn-off-change-session-id-on-login turnOffChangeSessionIdOnLogin java.lang.Boolean
+  ser token-minimum-time-to-live tokenMinimumTimeToLive int
+  ser min-time-between-jwks-requests minTimeBetweenJwksRequests int
+  ser public-key-cache-ttl publicKeyCacheTtl int
+  ser policy-enforcer policyEnforcerConfig org.keycloak.representations.adapters.config.PolicyEnforcerConfig
+  ser ignore-oauth-query-parameter ignoreOAuthQueryParameter boolean
+  ser verify-token-audience verifyTokenAudience boolean
+  ser confidential-port confidentialPort int
+  ser cors-allowed-headers corsAllowedHeaders java.lang.String
+  ser enable-basic-auth enableBasicAuth boolean
+  ser redirect-rewrite-rules redirectRewriteRules java.util.Map<java.lang.String,java.lang.String>
+  ser enable-pkce pkce boolean
+  deser adapter-state-cookie-path:java.lang.String allow-any-hostname:boolean always-refresh-token:boolean auth-server-url:java.lang.String autodetect-bearer-only:boolean bearer-only:boolean client-key-password:java.lang.String client-keystore-password:java.lang.String client-keystore:java.lang.String confidential-port:int connection-pool-size:int connection-timeout-millis:long connection-ttl-millis:long cors-allowed-headers:java.lang.String cors-allowed-methods:java.lang.String cors-exposed-headers:java.lang.String cors-max-age:int credentials:java.util.Map<java.lang.String,java.lang.Object> disable-trust-manager:boolean enable-basic-auth:boolean enable-cors:boolean enable-pkce:boolean expose-token:boolean ignore-oauth-query-parameter:boolean min-time-between-jwks-requests:int policy-enforcer:org.keycloak.representations.adapters.config.PolicyEnforcerConfig principal-attribute:java.lang.String proxy-url:java.lang.String public-client:boolean public-key-cache-ttl:int realm-public-key:java.lang.String realm:java.lang.String redirect-rewrite-rules:java.util.Map<java.lang.String,java.lang.String> register-node-at-startup:boolean register-node-period:int resource:java.lang.String socket-timeout-millis:long ssl-required:java.lang.String token-minimum-time-to-live:int token-store:java.lang.String truststore-password:java.lang.String truststore:java.lang.String turn-off-change-session-id-on-login:java.lang.Boolean use-resource-role-mappings:boolean verify-token-audience:boolean
+  known adapter-state-cookie-path,allow-any-hostname,always-refresh-token,auth-server-url,autodetect-bearer-only,bearer-only,client-key-password,client-keystore,client-keystore-password,confidential-port,connection-pool-size,connection-timeout-millis,connection-ttl-millis,cors-allowed-headers,cors-allowed-methods,cors-exposed-headers,cors-max-age,credentials,disable-trust-manager,enable-basic-auth,enable-cors,enable-pkce,expose-token,ignore-oauth-query-parameter,min-time-between-jwks-requests,policy-enforcer,principal-attribute,proxy-url,public-client,public-key-cache-ttl,realm,realm-public-key,redirect-rewrite-rules,register-node-at-startup,register-node-period,resource,socket-timeout-millis,ssl-required,token-minimum-time-to-live,token-store,truststore,truststore-password,turn-off-change-session-id-on-login,use-resource-role-mappings,verify-token-audience
+  ignoreAllUnknown false anySetter false
+  default {"public-client":false,"credentials":{},"use-resource-role-mappings":false,"enable-cors":false,"cors-max-age":-1,"expose-token":false,"bearer-only":false,"autodetect-bearer-only":false,"connection-pool-size":20,"socket-timeout-millis":-1,"connection-ttl-millis":-1,"connection-timeout-millis":-1,"allow-any-hostname":false,"disable-trust-manager":false,"always-refresh-token":false,"register-node-at-startup":false,"register-node-period":-1,"token-minimum-time-to-live":0,"min-time-between-jwks-requests":10,"public-key-cache-ttl":86400,"ignore-oauth-query-parameter":false,"verify-token-audience":false,"confidential-port":0,"enable-basic-auth":false,"enable-pkce":false}
+class org.keycloak.representations.idm.ProtocolMapperRepresentation
+  field id [string] java.lang.String
+  field name [string] java.lang.String
+  field protocol [string] java.lang.String
+  field protocolMapper [string] java.lang.String
+  field consentRequired [boolean] boolean
+  field consentText [string] java.lang.String
+  field config [object (string, string)] java.util.Map<java.lang.String, java.lang.String>
+  ser id id java.lang.String
+  ser name name java.lang.String
+  ser protocol protocol java.lang.String
+  ser protocolMapper protocolMapper java.lang.String
+  ser consentRequired consentRequired boolean
+  ser consentText consentText java.lang.String
+  ser config config java.util.Map<java.lang.String,java.lang.String>
+  deser config:java.util.Map<java.lang.String,java.lang.String> consentRequired:boolean consentText:java.lang.String id:java.lang.String name:java.lang.String protocol:java.lang.String protocolMapper:java.lang.String
+  known config,consentRequired,consentText,id,name,protocol,protocolMapper
+  ignoreAllUnknown false anySetter false
+  default {"consentRequired":false,"config":{}}
+class org.keycloak.representations.idm.authorization.ResourceServerRepresentation
+  field id [string] java.lang.String
+  field clientId [string] java.lang.String
+  field name [string] java.lang.String
+  field allowRemoteResourceManagement [boolean] boolean
+  field policyEnforcementMode [object] org.keycloak.representations.idm.authorization.PolicyEnforcementMode
+  field resources [array (object)] java.util.List<org.keycloak.representations.idm.authorization.ResourceRepresentation>
+  field policies [array (object)] java.util.List<org.keycloak.representations.idm.authorization.PolicyRepresentation>
+  field scopes [array (object)] java.util.List<org.keycloak.representations.idm.authorization.ScopeRepresentation>
+  field decisionStrategy [object] org.keycloak.representations.idm.authorization.DecisionStrategy
+  field authorizationSchema [object] org.keycloak.representations.idm.authorization.AuthorizationSchema
+  ser id id java.lang.String
+  ser clientId clientId java.lang.String
+  ser name name java.lang.String
+  ser allowRemoteResourceManagement allowRemoteResourceManagement boolean
+  ser policyEnforcementMode policyEnforcementMode org.keycloak.representations.idm.authorization.PolicyEnforcementMode
+  ser resources resources java.util.List<org.keycloak.representations.idm.authorization.ResourceRepresentation>
+  ser policies policies java.util.List<org.keycloak.representations.idm.authorization.PolicyRepresentation>
+  ser scopes scopes java.util.List<org.keycloak.representations.idm.authorization.ScopeRepresentation>
+  ser decisionStrategy decisionStrategy org.keycloak.representations.idm.authorization.DecisionStrategy
+  ser authorizationSchema authorizationSchema org.keycloak.representations.idm.authorization.AuthorizationSchema
+  deser allowRemoteResourceManagement:boolean authorizationSchema:org.keycloak.representations.idm.authorization.AuthorizationSchema clientId:java.lang.String decisionStrategy:org.keycloak.representations.idm.authorization.DecisionStrategy id:java.lang.String name:java.lang.String policies:java.util.List<org.keycloak.representations.idm.authorization.PolicyRepresentation> policyEnforcementMode:org.keycloak.representations.idm.authorization.PolicyEnforcementMode resources:java.util.List<org.keycloak.representations.idm.authorization.ResourceRepresentation> scopes:java.util.List<org.keycloak.representations.idm.authorization.ScopeRepresentation>
+  known allowRemoteResourceManagement,authorizationSchema,clientId,decisionStrategy,id,name,policies,policyEnforcementMode,resources,scopes
+  ignoreAllUnknown false anySetter false
+  default {"allowRemoteResourceManagement":true,"policyEnforcementMode":"ENFORCING","resources":[],"policies":[],"scopes":[]}
+class org.keycloak.jose.jwk.JSONWebKeySet
+  field keys [array (object)] org.keycloak.jose.jwk.JWK[]
+  ser keys keys [Lorg.keycloak.jose.jwk.JWK;
+  deser keys:[Lorg.keycloak.jose.jwk.JWK;
+  known keys
+  ignoreAllUnknown true anySetter false
+  default {}
+class org.keycloak.representations.adapters.config.BaseAdapterConfig extends org.keycloak.representations.adapters.config.BaseRealmConfig
+  field resource [string] java.lang.String
+  field useResourceRoleMappings [boolean] boolean
+  field cors [boolean] boolean
+  field corsMaxAge [int] int
+  field corsAllowedHeaders [string] java.lang.String
+  field corsAllowedMethods [string] java.lang.String
+  field corsExposedHeaders [string] java.lang.String
+  field exposeToken [boolean] boolean
+  field bearerOnly [boolean] boolean
+  field autodetectBearerOnly [boolean] boolean
+  field enableBasicAuth [boolean] boolean
+  field publicClient [boolean] boolean
+  field credentials [object (string, object)] java.util.Map<java.lang.String, java.lang.Object>
+  field redirectRewriteRules [object (string, string)] java.util.Map<java.lang.String, java.lang.String>
+  ser realm realm java.lang.String
+  ser realm-public-key realmKey java.lang.String
+  ser auth-server-url authServerUrl java.lang.String
+  ser ssl-required sslRequired java.lang.String
+  ser resource resource java.lang.String
+  ser public-client publicClient boolean
+  ser credentials credentials java.util.Map<java.lang.String,java.lang.Object>
+  ser use-resource-role-mappings useResourceRoleMappings boolean
+  ser enable-cors cors boolean
+  ser cors-max-age corsMaxAge int
+  ser cors-allowed-methods corsAllowedMethods java.lang.String
+  ser cors-exposed-headers corsExposedHeaders java.lang.String
+  ser expose-token exposeToken boolean
+  ser bearer-only bearerOnly boolean
+  ser autodetect-bearer-only autodetectBearerOnly boolean
+  ser enable-basic-auth enableBasicAuth boolean
+  ser confidential-port confidentialPort int
+  ser cors-allowed-headers corsAllowedHeaders java.lang.String
+  ser redirect-rewrite-rules redirectRewriteRules java.util.Map<java.lang.String,java.lang.String>
+  deser auth-server-url:java.lang.String autodetect-bearer-only:boolean bearer-only:boolean confidential-port:int cors-allowed-headers:java.lang.String cors-allowed-methods:java.lang.String cors-exposed-headers:java.lang.String cors-max-age:int credentials:java.util.Map<java.lang.String,java.lang.Object> enable-basic-auth:boolean enable-cors:boolean expose-token:boolean public-client:boolean realm-public-key:java.lang.String realm:java.lang.String redirect-rewrite-rules:java.util.Map<java.lang.String,java.lang.String> resource:java.lang.String ssl-required:java.lang.String use-resource-role-mappings:boolean
+  known auth-server-url,autodetect-bearer-only,bearer-only,confidential-port,cors-allowed-headers,cors-allowed-methods,cors-exposed-headers,cors-max-age,credentials,enable-basic-auth,enable-cors,expose-token,public-client,realm,realm-public-key,redirect-rewrite-rules,resource,ssl-required,use-resource-role-mappings
+  ignoreAllUnknown false anySetter false
+  default {"public-client":false,"credentials":{},"use-resource-role-mappings":false,"enable-cors":false,"cors-max-age":-1,"expose-token":false,"bearer-only":false,"autodetect-bearer-only":false,"enable-basic-auth":false,"confidential-port":0}
+class org.keycloak.representations.adapters.config.PolicyEnforcerConfig
+  field enforcementMode [object] org.keycloak.representations.adapters.config.PolicyEnforcerConfig$EnforcementMode
+  field paths [array (object)] java.util.List<org.keycloak.representations.adapters.config.PolicyEnforcerConfig$PathConfig>
+  field pathCacheConfig [object] org.keycloak.representations.adapters.config.PolicyEnforcerConfig$PathCacheConfig
+  field lazyLoadPaths [boolean] java.lang.Boolean
+  field onDenyRedirectTo [string] java.lang.String
+  field userManagedAccess [object] org.keycloak.representations.adapters.config.PolicyEnforcerConfig$UserManagedAccessConfig
+  field claimInformationPointConfig [object (string, object (string, object))] java.util.Map<java.lang.String, java.util.Map<java.lang.String, java.lang.Object>>
+  field httpMethodAsScope [boolean] java.lang.Boolean
+  field realm [string] java.lang.String
+  field authServerUrl [string] java.lang.String
+  field credentials [object (string, object)] java.util.Map<java.lang.String, java.lang.Object>
+  field resource [string] java.lang.String
+  ser realm realm java.lang.String
+  ser enforcement-mode enforcementMode org.keycloak.representations.adapters.config.PolicyEnforcerConfig$EnforcementMode
+  ser paths paths java.util.List<org.keycloak.representations.adapters.config.PolicyEnforcerConfig$PathConfig>
+  ser path-cache pathCacheConfig org.keycloak.representations.adapters.config.PolicyEnforcerConfig$PathCacheConfig
+  ser lazy-load-paths lazyLoadPaths java.lang.Boolean
+  ser on-deny-redirect-to onDenyRedirectTo java.lang.String
+  ser user-managed-access userManagedAccess org.keycloak.representations.adapters.config.PolicyEnforcerConfig$UserManagedAccessConfig
+  ser claim-information-point claimInformationPointConfig java.util.Map<java.lang.String,java.util.Map<java.lang.String,java.lang.Object>>
+  ser http-method-as-scope httpMethodAsScope java.lang.Boolean
+  ser auth-server-url authServerUrl java.lang.String
+  ser credentials credentials java.util.Map<java.lang.String,java.lang.Object>
+  ser resource resource java.lang.String
+  deser auth-server-url:java.lang.String claim-information-point:java.util.Map<java.lang.String,java.util.Map<java.lang.String,java.lang.Object>> credentials:java.util.Map<java.lang.String,java.lang.Object> enforcement-mode:org.keycloak.representations.adapters.config.PolicyEnforcerConfig$EnforcementMode http-method-as-scope:java.lang.Boolean lazy-load-paths:java.lang.Boolean on-deny-redirect-to:java.lang.String path-cache:org.keycloak.representations.adapters.config.PolicyEnforcerConfig$PathCacheConfig paths:java.util.List<org.keycloak.representations.adapters.config.PolicyEnforcerConfig$PathConfig> realm:java.lang.String resource:java.lang.String user-managed-access:org.keycloak.representations.adapters.config.PolicyEnforcerConfig$UserManagedAccessConfig
+  known auth-server-url,claim-information-point,credentials,enforcement-mode,http-method-as-scope,lazy-load-paths,on-deny-redirect-to,path-cache,paths,realm,resource,user-managed-access
+  ignoreAllUnknown false anySetter false
+  default {"enforcement-mode":"ENFORCING","lazy-load-paths":false,"credentials":{}}
+class org.keycloak.representations.idm.authorization.PolicyEnforcementMode enum
+  field ENFORCING static [object] org.keycloak.representations.idm.authorization.PolicyEnforcementMode
+  field PERMISSIVE static [object] org.keycloak.representations.idm.authorization.PolicyEnforcementMode
+  field DISABLED static [object] org.keycloak.representations.idm.authorization.PolicyEnforcementMode
+  field stableIndex [int] int
+  field BY_ID static [object (int, object)] java.util.Map<java.lang.Integer, org.keycloak.representations.idm.authorization.PolicyEnforcementMode>
+  field $VALUES static [array (object)] org.keycloak.representations.idm.authorization.PolicyEnforcementMode[]
+class org.keycloak.representations.idm.authorization.ResourceRepresentation
+  field id [string] java.lang.String
+  field name [string] java.lang.String
+  field uris [object] java.util.Set<java.lang.String>
+  field type [string] java.lang.String
+  field scopes [object] java.util.Set<org.keycloak.representations.idm.authorization.ScopeRepresentation>
+  field iconUri [string] java.lang.String
+  field owner [object] org.keycloak.representations.idm.authorization.ResourceOwnerRepresentation
+  field ownerManagedAccess [boolean] java.lang.Boolean
+  field displayName [string] java.lang.String
+  field attributes [object (string, array (string))] java.util.Map<java.lang.String, java.util.List<java.lang.String>>
+  ser name name java.lang.String
+  ser type type java.lang.String
+  ser owner owner org.keycloak.representations.idm.authorization.ResourceOwnerRepresentation
+  ser ownerManagedAccess ownerManagedAccess java.lang.Boolean
+  ser displayName displayName java.lang.String
+  ser attributes attributes java.util.Map<java.lang.String,java.util.List<java.lang.String>>
+  ser _id id java.lang.String
+  ser uris uris java.util.Set<java.lang.String>
+  ser scopes scopes java.util.Set<org.keycloak.representations.idm.authorization.ScopeRepresentation>
+  ser icon_uri iconUri java.lang.String
+  deser _id:java.lang.String attributes:java.util.Map<java.lang.String,java.util.List<java.lang.String>> displayName:java.lang.String icon_uri:java.lang.String name:java.lang.String owner:org.keycloak.representations.idm.authorization.ResourceOwnerRepresentation ownerManagedAccess:java.lang.Boolean resource_scopes:java.util.Set<org.keycloak.representations.idm.authorization.ScopeRepresentation> scopes:java.util.Set<org.keycloak.representations.idm.authorization.ScopeRepresentation> type:java.lang.String uri:java.lang.String uris:java.util.Set<java.lang.String>
+  known _id,attributes,displayName,icon_uri,name,owner,ownerManagedAccess,resource_scopes,scopes,type,uri,uris
+  ignoreAllUnknown false anySetter false
+  default {}
+class org.keycloak.representations.idm.authorization.PolicyRepresentation extends org.keycloak.representations.idm.authorization.AbstractPolicyRepresentation
+  field config [object (string, string)] java.util.Map<java.lang.String, java.lang.String>
+  ser id id java.lang.String
+  ser name name java.lang.String
+  ser description description java.lang.String
+  ser type type java.lang.String
+  ser policies policies java.util.Set<java.lang.String>
+  ser resources resources java.util.Set<java.lang.String>
+  ser scopes scopes java.util.Set<java.lang.String>
+  ser logic logic org.keycloak.representations.idm.authorization.Logic
+  ser decisionStrategy decisionStrategy org.keycloak.representations.idm.authorization.DecisionStrategy
+  ser owner owner java.lang.String
+  ser resourceType resourceType java.lang.String
+  ser resourcesData resourcesData java.util.Set<org.keycloak.representations.idm.authorization.ResourceRepresentation>
+  ser scopesData scopesData java.util.Set<org.keycloak.representations.idm.authorization.ScopeRepresentation>
+  ser config config java.util.Map<java.lang.String,java.lang.String>
+  deser config:java.util.Map<java.lang.String,java.lang.String> decisionStrategy:org.keycloak.representations.idm.authorization.DecisionStrategy description:java.lang.String id:java.lang.String logic:org.keycloak.representations.idm.authorization.Logic name:java.lang.String owner:java.lang.String policies:java.util.Set<java.lang.String> resourceType:java.lang.String resources:java.util.Set<java.lang.String> resourcesData:java.util.Set<org.keycloak.representations.idm.authorization.ResourceRepresentation> scopes:java.util.Set<java.lang.String> scopesData:java.util.Set<org.keycloak.representations.idm.authorization.ScopeRepresentation> type:java.lang.String
+  known config,decisionStrategy,description,id,logic,name,owner,policies,resourceType,resources,resourcesData,scopes,scopesData,type
+  ignoreAllUnknown false anySetter false
+  default {"logic":"POSITIVE","decisionStrategy":"UNANIMOUS","config":{}}
+class org.keycloak.representations.idm.authorization.ScopeRepresentation
+  field id [string] java.lang.String
+  field name [string] java.lang.String
+  field iconUri [string] java.lang.String
+  field policies [array (object)] java.util.List<org.keycloak.representations.idm.authorization.PolicyRepresentation>
+  field resources [array (object)] java.util.List<org.keycloak.representations.idm.authorization.ResourceRepresentation>
+  field displayName [string] java.lang.String
+  ser id id java.lang.String
+  ser name name java.lang.String
+  ser iconUri iconUri java.lang.String
+  ser policies policies java.util.List<org.keycloak.representations.idm.authorization.PolicyRepresentation>
+  ser resources resources java.util.List<org.keycloak.representations.idm.authorization.ResourceRepresentation>
+  ser displayName displayName java.lang.String
+  deser displayName:java.lang.String iconUri:java.lang.String id:java.lang.String name:java.lang.String policies:java.util.List<org.keycloak.representations.idm.authorization.PolicyRepresentation> resources:java.util.List<org.keycloak.representations.idm.authorization.ResourceRepresentation>
+  known displayName,iconUri,id,name,policies,resources
+  ignoreAllUnknown false anySetter false
+  default {}
+class org.keycloak.representations.idm.authorization.DecisionStrategy enum
+  field AFFIRMATIVE static [object] org.keycloak.representations.idm.authorization.DecisionStrategy
+  field UNANIMOUS static [object] org.keycloak.representations.idm.authorization.DecisionStrategy
+  field CONSENSUS static [object] org.keycloak.representations.idm.authorization.DecisionStrategy
+  field stableIndex [int] int
+  field BY_ID static [object (int, object)] java.util.Map<java.lang.Integer, org.keycloak.representations.idm.authorization.DecisionStrategy>
+  field $VALUES static [array (object)] org.keycloak.representations.idm.authorization.DecisionStrategy[]
+class org.keycloak.representations.idm.authorization.AuthorizationSchema
+  field resourceTypes [object (string, object)] java.util.Map<java.lang.String, org.keycloak.representations.idm.authorization.ResourceType>
+  ser resourceTypes resourceTypes java.util.Map<java.lang.String,org.keycloak.representations.idm.authorization.ResourceType>
+  deser resourceTypes:java.util.Map<java.lang.String,org.keycloak.representations.idm.authorization.ResourceType>
+  known resourceTypes
+  ignoreAllUnknown false anySetter false
+  default !java.lang.NoSuchMethodException: org.keycloak.representations.idm.authorization.AuthorizationSchema.<init>()
+class org.keycloak.jose.jwk.JWK
+  field KEY_ID static [string] java.lang.String
+  field KEY_TYPE static [string] java.lang.String
+  field ALGORITHM static [string] java.lang.String
+  field PUBLIC_KEY_USE static [string] java.lang.String
+  field X5C static [string] java.lang.String
+  field SHA1_509_THUMBPRINT static [string] java.lang.String
+  field SHA256_509_THUMBPRINT static [string] java.lang.String
+  field keyId [string] java.lang.String
+  field keyType [string] java.lang.String
+  field algorithm [string] java.lang.String
+  field publicKeyUse [string] java.lang.String
+  field x509CertificateChain [array (string)] java.lang.String[]
+  field sha1x509Thumbprint [string] java.lang.String
+  field sha256x509Thumbprint [string] java.lang.String
+  field otherClaims [object (string, object)] java.util.Map<java.lang.String, java.lang.Object>
+  ser kid keyId java.lang.String
+  ser kty keyType java.lang.String
+  ser alg algorithm java.lang.String
+  ser use publicKeyUse java.lang.String
+  ser x5c x509CertificateChain [Ljava.lang.String;
+  ser x5t sha1x509Thumbprint java.lang.String
+  ser x5t#S256 sha256x509Thumbprint java.lang.String
+  ser otherClaims otherClaims java.util.Map<java.lang.String,java.lang.Object>
+  deser alg:java.lang.String kid:java.lang.String kty:java.lang.String otherClaims:java.util.Map<java.lang.String,java.lang.Object> use:java.lang.String x5c:[Ljava.lang.String; x5t#S256:java.lang.String x5t:java.lang.String
+  known alg,kid,kty,otherClaims,use,x5c,x5t,x5t#S256
+  ignoreAllUnknown false anySetter true
+  default {}
+class org.keycloak.representations.adapters.config.BaseRealmConfig
+  field realm [string] java.lang.String
+  field realmKey [string] java.lang.String
+  field authServerUrl [string] java.lang.String
+  field sslRequired [string] java.lang.String
+  field confidentialPort [int] int
+  ser realm realm java.lang.String
+  ser realm-public-key realmKey java.lang.String
+  ser auth-server-url authServerUrl java.lang.String
+  ser ssl-required sslRequired java.lang.String
+  ser confidential-port confidentialPort int
+  deser auth-server-url:java.lang.String confidential-port:int realm-public-key:java.lang.String realm:java.lang.String ssl-required:java.lang.String
+  known auth-server-url,confidential-port,realm,realm-public-key,ssl-required
+  ignoreAllUnknown false anySetter false
+  default {"confidential-port":0}
+class org.keycloak.representations.adapters.config.PolicyEnforcerConfig$EnforcementMode enum
+  field PERMISSIVE static [object] org.keycloak.representations.adapters.config.PolicyEnforcerConfig$EnforcementMode
+  field ENFORCING static [object] org.keycloak.representations.adapters.config.PolicyEnforcerConfig$EnforcementMode
+  field DISABLED static [object] org.keycloak.representations.adapters.config.PolicyEnforcerConfig$EnforcementMode
+  field $VALUES static [array (object)] org.keycloak.representations.adapters.config.PolicyEnforcerConfig$EnforcementMode[]
+class org.keycloak.representations.adapters.config.PolicyEnforcerConfig$PathConfig
+  field name [string] java.lang.String
+  field type [string] java.lang.String
+  field path [string] java.lang.String
+  field methods [array (object)] java.util.List<org.keycloak.representations.adapters.config.PolicyEnforcerConfig$MethodConfig>
+  field scopes [array (string)] java.util.List<java.lang.String>
+  field id [string] java.lang.String
+  field enforcementMode [object] org.keycloak.representations.adapters.config.PolicyEnforcerConfig$EnforcementMode
+  field claimInformationPointConfig [object (string, object (string, object))] java.util.Map<java.lang.String, java.util.Map<java.lang.String, java.lang.Object>>
+  field parentConfig [object] org.keycloak.representations.adapters.config.PolicyEnforcerConfig$PathConfig
+  field invalidated [boolean] boolean
+  field staticPath [boolean] boolean
+  ser name name java.lang.String
+  ser type type java.lang.String
+  ser path path java.lang.String
+  ser methods methods java.util.List<org.keycloak.representations.adapters.config.PolicyEnforcerConfig$MethodConfig>
+  ser scopes scopes java.util.List<java.lang.String>
+  ser id id java.lang.String
+  ser invalidated invalidated boolean
+  ser static - boolean
+  ser enforcement-mode enforcementMode org.keycloak.representations.adapters.config.PolicyEnforcerConfig$EnforcementMode
+  ser claim-information-point claimInformationPointConfig java.util.Map<java.lang.String,java.util.Map<java.lang.String,java.lang.Object>>
+  deser claim-information-point:java.util.Map<java.lang.String,java.util.Map<java.lang.String,java.lang.Object>> enforcement-mode:org.keycloak.representations.adapters.config.PolicyEnforcerConfig$EnforcementMode id:java.lang.String invalidated:boolean methods:java.util.List<org.keycloak.representations.adapters.config.PolicyEnforcerConfig$MethodConfig> name:java.lang.String path:java.lang.String scopes:java.util.List<java.lang.String> static:boolean type:java.lang.String
+  known claim-information-point,enforcement-mode,id,invalidated,methods,name,path,scopes,static,type
+  ignoreAllUnknown false anySetter false
+  default {"methods":[],"scopes":[],"invalidated":false,"static":false,"enforcement-mode":"ENFORCING"}
+class org.keycloak.representations.adapters.config.PolicyEnforcerConfig$PathCacheConfig
+  field maxEntries [int] int
+  field lifespan [long] long
+  ser max-entries maxEntries int
+  ser lifespan lifespan long
+  deser lifespan:long max-entries:int
+  known lifespan,max-entries
+  ignoreAllUnknown false anySetter false
+  default {"max-entries":1000,"lifespan":30000}
+class org.keycloak.representations.adapters.config.PolicyEnforcerConfig$UserManagedAccessConfig
+  serializer com.fasterxml.jackson.databind.ser.impl.UnknownSerializer
+  deser 
+  known 
+  ignoreAllUnknown false anySetter false
+  default {}
+class org.keycloak.representations.idm.authorization.ResourceOwnerRepresentation
+  field id [string] java.lang.String
+  field name [string] java.lang.String
+  ser id id java.lang.String
+  ser name name java.lang.String
+  deser id:java.lang.String name:java.lang.String
+  known id,name
+  ignoreAllUnknown false anySetter false
+  default {}
+class org.keycloak.representations.idm.authorization.AbstractPolicyRepresentation
+  field id [string] java.lang.String
+  field name [string] java.lang.String
+  field description [string] java.lang.String
+  field type [string] java.lang.String
+  field policies [object] java.util.Set<java.lang.String>
+  field resources [object] java.util.Set<java.lang.String>
+  field scopes [object] java.util.Set<java.lang.String>
+  field logic [object] org.keycloak.representations.idm.authorization.Logic
+  field decisionStrategy [object] org.keycloak.representations.idm.authorization.DecisionStrategy
+  field owner [string] java.lang.String
+  field resourceType [string] java.lang.String
+  field resourcesData [object] java.util.Set<org.keycloak.representations.idm.authorization.ResourceRepresentation>
+  field scopesData [object] java.util.Set<org.keycloak.representations.idm.authorization.ScopeRepresentation>
+  ser id id java.lang.String
+  ser name name java.lang.String
+  ser description description java.lang.String
+  ser type type java.lang.String
+  ser policies policies java.util.Set<java.lang.String>
+  ser resources resources java.util.Set<java.lang.String>
+  ser scopes scopes java.util.Set<java.lang.String>
+  ser logic logic org.keycloak.representations.idm.authorization.Logic
+  ser decisionStrategy decisionStrategy org.keycloak.representations.idm.authorization.DecisionStrategy
+  ser owner owner java.lang.String
+  ser resourceType resourceType java.lang.String
+  ser resourcesData resourcesData java.util.Set<org.keycloak.representations.idm.authorization.ResourceRepresentation>
+  ser scopesData scopesData java.util.Set<org.keycloak.representations.idm.authorization.ScopeRepresentation>
+  deser decisionStrategy:org.keycloak.representations.idm.authorization.DecisionStrategy description:java.lang.String id:java.lang.String logic:org.keycloak.representations.idm.authorization.Logic name:java.lang.String owner:java.lang.String policies:java.util.Set<java.lang.String> resourceType:java.lang.String resources:java.util.Set<java.lang.String> resourcesData:java.util.Set<org.keycloak.representations.idm.authorization.ResourceRepresentation> scopes:java.util.Set<java.lang.String> scopesData:java.util.Set<org.keycloak.representations.idm.authorization.ScopeRepresentation> type:java.lang.String
+  known decisionStrategy,description,id,logic,name,owner,policies,resourceType,resources,resourcesData,scopes,scopesData,type
+  ignoreAllUnknown false anySetter false
+  default {"logic":"POSITIVE","decisionStrategy":"UNANIMOUS"}
+class org.keycloak.representations.idm.authorization.Logic enum
+  field POSITIVE static [object] org.keycloak.representations.idm.authorization.Logic
+  field NEGATIVE static [object] org.keycloak.representations.idm.authorization.Logic
+  field stableIndex [int] int
+  field BY_ID static [object (int, object)] java.util.Map<java.lang.Integer, org.keycloak.representations.idm.authorization.Logic>
+  field $VALUES static [array (object)] org.keycloak.representations.idm.authorization.Logic[]
+class org.keycloak.representations.idm.authorization.ResourceType
+  field type [string] java.lang.String
+  field scopes [object] java.util.Set<java.lang.String>
+  field scopeAliases [object (string, object (string))] java.util.Map<java.lang.String, java.util.Set<java.lang.String>>
+  field groupType [string] java.lang.String
+  ser type type java.lang.String
+  ser scopes scopes java.util.Set<java.lang.String>
+  ser scopeAliases scopeAliases java.util.Map<java.lang.String,java.util.Set<java.lang.String>>
+  ser groupType groupType java.lang.String
+  deser groupType:java.lang.String scopeAliases:java.util.Map<java.lang.String,java.util.Set<java.lang.String>> scopes:java.util.Set<java.lang.String> type:java.lang.String
+  known groupType,scopeAliases,scopes,type
+  ignoreAllUnknown false anySetter false
+  default !java.lang.NoSuchMethodException: org.keycloak.representations.idm.authorization.ResourceType.<init>()
+class org.keycloak.representations.adapters.config.PolicyEnforcerConfig$MethodConfig
+  field method [string] java.lang.String
+  field scopes [array (string)] java.util.List<java.lang.String>
+  field scopesEnforcementMode [object] org.keycloak.representations.adapters.config.PolicyEnforcerConfig$ScopeEnforcementMode
+  ser method method java.lang.String
+  ser scopes scopes java.util.List<java.lang.String>
+  ser scopes-enforcement-mode scopesEnforcementMode org.keycloak.representations.adapters.config.PolicyEnforcerConfig$ScopeEnforcementMode
+  deser method:java.lang.String scopes-enforcement-mode:org.keycloak.representations.adapters.config.PolicyEnforcerConfig$ScopeEnforcementMode scopes:java.util.List<java.lang.String>
+  known method,scopes,scopes-enforcement-mode
+  ignoreAllUnknown false anySetter false
+  default {"scopes":[],"scopes-enforcement-mode":"ALL"}
+class org.keycloak.representations.adapters.config.PolicyEnforcerConfig$ScopeEnforcementMode enum
+  field ALL static [object] org.keycloak.representations.adapters.config.PolicyEnforcerConfig$ScopeEnforcementMode
+  field ANY static [object] org.keycloak.representations.adapters.config.PolicyEnforcerConfig$ScopeEnforcementMode
+  field DISABLED static [object] org.keycloak.representations.adapters.config.PolicyEnforcerConfig$ScopeEnforcementMode
+  field $VALUES static [array (object)] org.keycloak.representations.adapters.config.PolicyEnforcerConfig$ScopeEnforcementMode[]

@@ -1,0 +1,23 @@
+// Renovate (https://docs.renovatebot.com/), the GitHub app on this repository: pull requests that keep what the
+// repository pins current, the GitHub Actions (by commit, the release in the comment) and the crates.
+//
+// Every commit carries the DCO sign-off (CONTRIBUTING.md). The sign-off below names the hosted app's bot; a
+// self-hosted Renovate signs off as its own git author instead.
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: ['config:recommended', ':disableRateLimiting'],
+  enabledManagers: ['github-actions', 'cargo'],
+  // The upstream submodule is a read-only reference pinned to Keycloak's tag 26.5.3 on purpose.
+  ignorePaths: ['upstream/**'],
+  // A release younger than three days is often replaced by a fix; a pin waits for that.
+  minimumReleaseAge: '3 days',
+  semanticCommits: 'enabled',
+  commitBody: 'Signed-off-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>',
+  rebaseWhen: 'behind-base-branch',
+  lockFileMaintenance: {
+    enabled: true,
+    schedule: ['* 0-6 1 * *'],
+  },
+  // A dependency's licence must stay on deny.toml's allowlist; cargo-deny in CI decides, Renovate only proposes.
+  // The CI's rust image is moved by hand, with .gitriver/workflows/ci.yml and .gitlab-ci.yml in one commit.
+}

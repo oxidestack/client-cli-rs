@@ -1,0 +1,6 @@
+{
+  "clientId": "reg1145-b",
+  "publicClient": true,
+  "redirectUris": ["http://localhost/b/*"],
+  "attributes": {"pkce.code.challenge.method": "S256"}
+}

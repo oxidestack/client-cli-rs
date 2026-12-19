@@ -1,0 +1,23 @@
+exit=0
+out: 
+err: Logging into http://localhost:8080 as user admin of realm master
+exit=0
+out: Logged in (server: http://localhost:8080, realm: master, expired: false, timeToExpiry: 59s from now)
+err: 
+exit=1
+out: 
+err: Logging into http://localhost:8080 as user admin of realm master
+Invalid user credentials [invalid_grant]
+exit=1
+out: 
+err: Logging into http://localhost:8080 as user admin of realm nosuch
+null [Realm does not exist]
+exit=0
+out: 
+err: Logging into http://localhost:8080 as user admin of realm master
+exit=0
+out: Logged in (server: http://localhost:8080, realm: master, expired: false, timeToExpiry: 59s from now)
+err: 
+exit=0
+out: You are not logged in
+err: 

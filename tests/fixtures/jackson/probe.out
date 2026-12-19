@@ -1,0 +1,73 @@
+@@ merged-content
+{"realm":"nurealm","notBefore":0,"revokeRefreshToken":true,"accessTokenLifespan":900,"defaultRoles":["offline_access","uma_authorization"],"smtpServer":{"host":"localhost"},"attributes":{"_browser_header.contentSecurityPolicy":"frame-src 'self'"},"enabled":true,"extra":{"key1":"somevalue","key2":["somevalue"],"key3":[null,"second item"],"key4":"true","key5":"1000"}}
+@@ merged-local
+{
+  "realm" : "nurealm",
+  "notBefore" : 0,
+  "revokeRefreshToken" : true,
+  "accessTokenLifespan" : 900,
+  "defaultRoles" : [ "offline_access", "uma_authorization" ],
+  "smtpServer" : {
+    "host" : "localhost"
+  },
+  "attributes" : {
+    "_browser_header.contentSecurityPolicy" : "frame-src 'self'"
+  },
+  "enabled" : true,
+  "extra" : {
+    "key1" : "somevalue",
+    "key2" : [ "somevalue" ],
+    "key3" : [ null, "second item" ],
+    "key4" : "true",
+    "key5" : "1000"
+  }
+}
+@@ merged-remote
+{
+  "id" : "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "realm" : "nurealm",
+  "notBefore" : 0,
+  "revokeRefreshToken" : true,
+  "accessTokenLifespan" : 900,
+  "defaultRoles" : [ "offline_access", "uma_authorization" ],
+  "remote" : "value",
+  "attributes" : {
+    "_browser_header.xFrameOptions" : "SAMEORIGIN",
+    "_browser_header.x" : "ORIGIN",
+    "_browser_header.contentSecurityPolicy" : "frame-src 'self'"
+  },
+  "smtpServer" : {
+    "host" : "localhost"
+  },
+  "enabled" : true,
+  "extra" : {
+    "key1" : "somevalue",
+    "key2" : [ "somevalue" ],
+    "key3" : [ null, "second item" ],
+    "key4" : "true",
+    "key5" : "1000"
+  }
+}
+@@ pretty
+{
+  "a" : [ ],
+  "b" : { },
+  "c" : [ [ ], [ 1, { } ] ],
+  "d" : 1.5,
+  "e" : 1.0E20,
+  "f" : -0.0,
+  "g" : "\u0001\u001F\té /</",
+  "h" : 12345678901234567890123,
+  "i" : null,
+  "j" : true,
+  "k" : [ {
+    "x" : 1
+  } ]
+}
+@@ csv
+"a\"b",1,2,true
+,null,
+a"b,1,2,true
+,null,
+"a","p","q"
+@@ end

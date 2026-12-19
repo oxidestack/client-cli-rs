@@ -1,0 +1,31 @@
+Usage: kcreg.sh config initial-token --server SERVER --realm REALM [--delete | TOKEN] [ARGUMENTS]
+
+Command to configure an initial access token to be used with 'kcreg.sh create' command. Even if an 
+authenticated session exists as a result of 'kcreg.sh config credentials' its access token will not
+be used - initial access token will be used instead. By default, current server, and realm will
+be set to the new values thus subsequent commands will use these values as default.
+
+Arguments:
+
+  Global options:
+    -x                      Print full stack trace when exiting with error
+    --config                Path to the config file (~/.keycloak/kcreg.config by default)
+
+  Command specific options:
+    --server SERVER         Server endpoint url (e.g. 'http://localhost:8080')
+    --realm REALM           Realm name to use
+    -k, --keep-domain       Don't overwrite default server and realm
+    -d, --delete            Indicates that initial access token should be removed
+    TOKEN                   Initial access token (prompted for if not specified, unless -d is used)
+
+
+Examples:
+
+Specify initial access token for server, and realm. Token is passed via env variable:
+  $ kcreg.sh config initial-token --server http://localhost:9080 --realm master $TOKEN
+
+Remove initial access token:
+  $ kcreg.sh config initial-token --server http://localhost:9080 --realm master --delete
+
+
+Use 'kcreg.sh help' for general information and a list of commands

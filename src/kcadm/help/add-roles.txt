@@ -1,0 +1,60 @@
+Usage: kcadm.sh add-roles (--uusername USERNAME | --uid ID) [--cclientid CLIENT_ID | --cid ID] (--rolename NAME | --roleid ID)+ [ARGUMENTS]
+       kcadm.sh add-roles (--gname NAME | --gpath PATH | --gid ID) [--cclientid CLIENT_ID | --cid ID] (--rolename NAME | --roleid ID)+ [ARGUMENTS]
+       kcadm.sh add-roles (--rname ROLE_NAME | --rid ROLE_ID) [--cclientid CLIENT_ID | --cid ID] (--rolename NAME | --roleid ID)+ [ARGUMENTS]
+
+Command to add realm or client roles to a user, a group or a composite role.
+
+Use `kcadm.sh config credentials` to establish an authenticated session, or use CREDENTIALS OPTIONS
+to perform one time authentication.
+
+If client is specified using --cclientid or --cid then roles to add are client roles, otherwise they are realm roles.
+Either a user, or a group needs to be specified. If user is specified using --uusername or --uid then roles are added
+to a specific user. If group is specified using --gname, --gpath or --gid then roles are added to a specific group.
+If composite role is specified using --rname or --rid then roles are added to a specific composite role.
+One or more roles have to be specified using --rolename or --roleid so that they are added to a group, a user or a composite role.
+
+Arguments:
+
+  Global options:
+    -x                    Print full stack trace when exiting with error
+    --config              Path to the config file ({DEFAULT_CONFIG} by default)
+    --no-config           Don't use config file - no authentication info is loaded or saved
+    --token               Token to use to invoke on Keycloak.  Other credential may be ignored if this flag is set.
+    --truststore PATH     Path to a truststore containing trusted certificates
+    --trustpass PASSWORD  Truststore password (prompted for if not specified, --truststore is used, and the KC_CLI_TRUSTSTORE_PASSWORD env property is not defined)
+    CREDENTIALS OPTIONS   Same set of options as accepted by 'kcadm.sh config credentials' in order to establish
+                          an authenticated sessions. In combination with --no-config option this allows transient
+                          (on-the-fly) authentication to be performed which leaves no tokens in config file.
+
+    --uusername           User's 'username'. If more than one user exists with the same username
+                          you'll have to use --uid to specify the target user
+    --uid                 User's 'id' attribute
+    --gname               Group's 'name'. If more than one group exists with the same name you'll have
+                          to use --gid, or --gpath to specify the target group
+    --gpath               Group's 'path' attribute
+    --gid                 Group's 'id' attribute
+    --rname               Composite role's 'name' attribute
+    --rid                 Composite role's 'id' attribute
+    --cclientid           Client's 'clientId' attribute
+    --cid                 Client's 'id' attribute
+    --rolename            Role's 'name' attribute
+    --roleid              Role's 'id' attribute
+    -a, --admin-root URL      URL of Admin REST endpoint root if not default - e.g. http://localhost:8080/admin
+    -r, --target-realm REALM  Target realm to issue requests against if not the one authenticated against
+
+Examples:
+
+Add 'offline_access' realm role to a user:
+  $ kcadm.sh add-roles -r demorealm --uusername testuser --rolename offline_access
+
+Add 'realm-management' client roles 'view-users', 'view-clients' and 'view-realm' to a user:
+  $ kcadm.sh add-roles -r demorealm --uusername testuser --cclientid realm-management --rolename view-users --rolename view-clients --rolename view-realm
+
+Add 'uma_authorization' realm role to a group:
+  $ kcadm.sh add-roles -r demorealm --gname PowerUsers --rolename uma_authorization
+
+Add 'realm-management' client roles 'realm-admin' to a group:
+  $ kcadm.sh add-roles -r demorealm --gname PowerUsers --cclientid realm-management --rolename realm-admin
+
+
+Use 'kcadm.sh help' for general information and a list of commands

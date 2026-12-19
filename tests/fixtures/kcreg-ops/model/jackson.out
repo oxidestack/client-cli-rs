@@ -1,0 +1,21 @@
+{}
+ERR com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException
+{"clientId":"c","enabled":true,"secret":"7","notBefore":12,"publicClient":true,"nodeReRegistrationTimeout":1}
+{"id":"i","clientId":"c","defaultRoles":["a"],"registeredNodes":{"n":3},"access":{"view":true},"origin":"o"}
+ERR com.fasterxml.jackson.databind.exc.MismatchedInputException
+ERR com.fasterxml.jackson.databind.exc.InvalidFormatException
+{"authorizationServicesEnabled":true,"protocolMappers":[{"name":"m","consentRequired":false,"config":{"k":"v"}}],"authorizationSettings":{"allowRemoteResourceManagement":true,"policyEnforcementMode":"ENFORCING","resources":[{"name":"r","_id":"i","uris":["/x"]}],"policies":[],"scopes":[]}}
+{"authorizationServicesEnabled":true,"authorizationSettings":{"allowRemoteResourceManagement":true,"policyEnforcementMode":"PERMISSIVE","resources":[],"policies":[{"name":"p","logic":"NEGATIVE","decisionStrategy":"UNANIMOUS","config":{}}],"scopes":[],"decisionStrategy":"UNANIMOUS"}}
+ERR com.fasterxml.jackson.databind.exc.InvalidFormatException
+{}
+{"protocolMappers":[{"name":"m","consentRequired":false,"config":{}}]}
+ERR com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException
+ERR com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException
+{}
+{"redirect_uris":["http://a"],"grant_types":["authorization_code"],"client_id":"c","client_name":"n","default_max_age":7,"require_auth_time":true}
+{"jwks":{"keys":[{"kid":"k1","kty":"RSA","e":"AQAB","n":"abc"}]}}
+ERR com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException
+ERR com.fasterxml.jackson.databind.exc.MismatchedInputException
+{"realm":"r","auth-server-url":"http://a/","ssl-required":"external","resource":"c","public-client":true,"credentials":{},"use-resource-role-mappings":false,"enable-cors":false,"cors-max-age":-1,"expose-token":false,"bearer-only":false,"autodetect-bearer-only":false,"connection-pool-size":20,"socket-timeout-millis":-1,"connection-ttl-millis":-1,"connection-timeout-millis":-1,"allow-any-hostname":false,"disable-trust-manager":false,"always-refresh-token":false,"register-node-at-startup":false,"register-node-period":-1,"token-minimum-time-to-live":0,"min-time-between-jwks-requests":10,"public-key-cache-ttl":86400,"ignore-oauth-query-parameter":false,"verify-token-audience":false,"confidential-port":0,"enable-basic-auth":false,"enable-pkce":false}
+{"realm":"r","resource":"c","public-client":false,"credentials":{"secret":"s"},"use-resource-role-mappings":false,"enable-cors":false,"cors-max-age":-1,"expose-token":false,"bearer-only":false,"autodetect-bearer-only":false,"connection-pool-size":20,"socket-timeout-millis":-1,"connection-ttl-millis":-1,"connection-timeout-millis":-1,"allow-any-hostname":false,"disable-trust-manager":false,"always-refresh-token":false,"register-node-at-startup":false,"register-node-period":-1,"token-minimum-time-to-live":0,"min-time-between-jwks-requests":10,"public-key-cache-ttl":86400,"policy-enforcer":{"enforcement-mode":"ENFORCING","lazy-load-paths":false,"credentials":{}},"ignore-oauth-query-parameter":false,"verify-token-audience":false,"confidential-port":0,"enable-basic-auth":false,"enable-pkce":false}
+ERR com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException

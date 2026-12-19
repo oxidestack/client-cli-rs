@@ -1,0 +1,48 @@
+Usage: kcadm.sh delete ENDPOINT_URI [ARGUMENTS]
+
+Command to delete resources on the server.
+
+Use 'kcadm.sh config credentials' to establish an authenticated sessions, or use CREDENTIALS OPTIONS
+to perform one time authentication.
+
+Arguments:
+
+  Global options:
+    -x                    Print full stack trace when exiting with error
+    --config              Path to the config file ({DEFAULT_CONFIG} by default)
+    --no-config           Don't use config file - no authentication info is loaded or saved
+    --token               Token to use to invoke on Keycloak.  Other credential may be ignored if this flag is set.
+    --truststore PATH     Path to a truststore containing trusted certificates
+    --trustpass PASSWORD  Truststore password (prompted for if not specified, --truststore is used, and the KC_CLI_TRUSTSTORE_PASSWORD env property is not defined)
+    CREDENTIALS OPTIONS   Same set of options as accepted by 'kcadm.sh config credentials' in order to establish
+                          an authenticated sessions. In combination with --no-config option this allows transient
+                          (on-the-fly) authentication to be performed which leaves no tokens in config file.
+
+    ENDPOINT_URI              URI used to compose a target resource url. Commonly used values start with:
+                              realms/, users/, roles/, groups/, clients/, keys/, components/ ...
+                              If it starts with 'http://' then it will be used as target resource url
+    -r, --target-realm REALM  Target realm to issue requests against if not the one authenticated against
+    -s, --set NAME=VALUE      Send a body with request - set a specific attribute NAME to a specified value VALUE
+    -d, --delete NAME         Remove a specific attribute NAME from JSON request body
+    -f, --file FILENAME       Send a body with request - read object from file or standard input if FILENAME is set to '-'
+    -b, --body CONTENT        Content to be sent as-is or used as a JSON object template
+    -q, --query NAME=VALUE    Add to request URI a NAME query parameter with value VALUE, for example --query q=username:admin
+    -h, --header NAME=VALUE   Set request header NAME to VALUE
+
+    -H, --print-headers       Print response headers
+    -o, --output              After delete output any response to standard output
+    -F, --fields FILTER       A filter pattern to specify which fields of a JSON response to output
+                              Use 'kcadm.sh get --help' for more info on FILTER syntax.
+    -c, --compressed          Don't pretty print the output
+    -a, --admin-root URL      URL of Admin REST endpoint root if not default - e.g. http://localhost:8080/admin
+
+Examples:
+
+Delete a realm role:
+  $ kcadm.sh delete roles/manage-all -r demorealm
+
+Delete a user (replace USER_ID with the value of user's 'id' attribute):
+  $ kcadm.sh delete users/USER_ID -r demorealm
+
+
+Use 'kcadm.sh help' for general information and a list of commands

@@ -1,0 +1,10 @@
+HTTP/1.1 401 Unauthorized
+content-length: 33
+Content-Type: application/json
+Referrer-Policy: no-referrer
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-Robots-Tag: none
+
+{"error":"HTTP 401 Unauthorized"}

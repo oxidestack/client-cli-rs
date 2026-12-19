@@ -1,0 +1,251 @@
+command kcreg.sh (KcRegCmd)
+  option --help arity=0 type=boolean aux=boolean label=<help> required=false group=false default=null longest=--help
+  option -x arity=0 type=boolean aux=boolean label=<dumpTrace> required=false group=false default=null longest=-x
+  optionsMap --help -x
+  subcommands help config create get update delete attrs update-token
+command kcreg.sh help (HelpCmd)
+  positional index=0..* arity=0..1 type=List label=<args>
+  optionsMap 
+  subcommands 
+command kcreg.sh config (ConfigCmd)
+  option --help arity=0 type=boolean aux=boolean label=<help> required=false group=false default=null longest=--help
+  option -x arity=0 type=boolean aux=boolean label=<dumpTrace> required=false group=false default=null longest=-x
+  option --config arity=1 type=String aux=String label=<config> required=false group=false default=null longest=--config
+  option --no-config arity=0 type=boolean aux=boolean label=<noconfig> required=false group=false default=null longest=--no-config
+  option --server arity=1 type=String aux=String label=<server> required=false group=false default=null longest=--server
+  option --realm arity=1 type=String aux=String label=<realm> required=false group=false default=null longest=--realm
+  option --client arity=1 type=String aux=String label=<clientId> required=false group=false default=null longest=--client
+  option --user arity=1 type=String aux=String label=<user> required=false group=false default=null longest=--user
+  option --password arity=1 type=String aux=String label=<password> required=false group=false default=null longest=--password
+  option --secret arity=1 type=String aux=String label=<secret> required=false group=false default=null longest=--secret
+  option --keystore arity=1 type=String aux=String label=<keystore> required=false group=false default=null longest=--keystore
+  option --storepass arity=1 type=String aux=String label=<storePass> required=false group=false default=null longest=--storepass
+  option --keypass arity=1 type=String aux=String label=<keyPass> required=false group=false default=null longest=--keypass
+  option --alias arity=1 type=String aux=String label=<alias> required=false group=false default=null longest=--alias
+  option --truststore arity=1 type=String aux=String label=<trustStore> required=false group=false default=null longest=--truststore
+  option --trustpass arity=1 type=String aux=String label=<trustPass> required=false group=false default=null longest=--trustpass
+  option --insecure arity=0 type=boolean aux=boolean label=<insecure> required=false group=false default=null longest=--insecure
+  option -t,--token arity=1 type=String aux=String label=<token> required=false group=false default=null longest=--token
+  optionsMap --help -x --config --no-config --server --realm --client --user --password --secret --keystore --storepass --keypass --alias --truststore --trustpass --insecure -t --token
+  subcommands credentials initial-token registration-token truststore
+command kcreg.sh config credentials (ConfigCredentialsCmd)
+  option --help arity=0 type=boolean aux=boolean label=<help> required=false group=false default=null longest=--help
+  option -x arity=0 type=boolean aux=boolean label=<dumpTrace> required=false group=false default=null longest=-x
+  option --config arity=1 type=String aux=String label=<config> required=false group=false default=null longest=--config
+  option --no-config arity=0 type=boolean aux=boolean label=<noconfig> required=false group=false default=null longest=--no-config
+  option --server arity=1 type=String aux=String label=<server> required=false group=false default=null longest=--server
+  option --realm arity=1 type=String aux=String label=<realm> required=false group=false default=null longest=--realm
+  option --client arity=1 type=String aux=String label=<clientId> required=false group=false default=null longest=--client
+  option --user arity=1 type=String aux=String label=<user> required=false group=false default=null longest=--user
+  option --password arity=1 type=String aux=String label=<password> required=false group=false default=null longest=--password
+  option --secret arity=1 type=String aux=String label=<secret> required=false group=false default=null longest=--secret
+  option --keystore arity=1 type=String aux=String label=<keystore> required=false group=false default=null longest=--keystore
+  option --storepass arity=1 type=String aux=String label=<storePass> required=false group=false default=null longest=--storepass
+  option --keypass arity=1 type=String aux=String label=<keyPass> required=false group=false default=null longest=--keypass
+  option --alias arity=1 type=String aux=String label=<alias> required=false group=false default=null longest=--alias
+  option --truststore arity=1 type=String aux=String label=<trustStore> required=false group=false default=null longest=--truststore
+  option --trustpass arity=1 type=String aux=String label=<trustPass> required=false group=false default=null longest=--trustpass
+  option --insecure arity=0 type=boolean aux=boolean label=<insecure> required=false group=false default=null longest=--insecure
+  optionsMap --help -x --config --no-config --server --realm --client --user --password --secret --keystore --storepass --keypass --alias --truststore --trustpass --insecure
+  subcommands 
+command kcreg.sh config initial-token (ConfigInitialTokenCmd)
+  option --help arity=0 type=boolean aux=boolean label=<help> required=false group=false default=null longest=--help
+  option -x arity=0 type=boolean aux=boolean label=<dumpTrace> required=false group=false default=null longest=-x
+  option --config arity=1 type=String aux=String label=<config> required=false group=false default=null longest=--config
+  option --no-config arity=0 type=boolean aux=boolean label=<noconfig> required=false group=false default=null longest=--no-config
+  option --server arity=1 type=String aux=String label=<server> required=false group=false default=null longest=--server
+  option --realm arity=1 type=String aux=String label=<realm> required=false group=false default=null longest=--realm
+  option --client arity=1 type=String aux=String label=<clientId> required=false group=false default=null longest=--client
+  option --user arity=1 type=String aux=String label=<user> required=false group=false default=null longest=--user
+  option --password arity=1 type=String aux=String label=<password> required=false group=false default=null longest=--password
+  option --secret arity=1 type=String aux=String label=<secret> required=false group=false default=null longest=--secret
+  option --keystore arity=1 type=String aux=String label=<keystore> required=false group=false default=null longest=--keystore
+  option --storepass arity=1 type=String aux=String label=<storePass> required=false group=false default=null longest=--storepass
+  option --keypass arity=1 type=String aux=String label=<keyPass> required=false group=false default=null longest=--keypass
+  option --alias arity=1 type=String aux=String label=<alias> required=false group=false default=null longest=--alias
+  option --truststore arity=1 type=String aux=String label=<trustStore> required=false group=false default=null longest=--truststore
+  option --trustpass arity=1 type=String aux=String label=<trustPass> required=false group=false default=null longest=--trustpass
+  option --insecure arity=0 type=boolean aux=boolean label=<insecure> required=false group=false default=null longest=--insecure
+  option -t,--token arity=1 type=String aux=String label=<token> required=false group=false default=null longest=--token
+  option -d,--delete arity=0 type=boolean aux=boolean label=<delete> required=false group=false default=null longest=--delete
+  option -k,--keep-domain arity=0 type=boolean aux=boolean label=<keepDomain> required=false group=false default=null longest=--keep-domain
+  positional index=0 arity=0..1 type=String label=<token>
+  optionsMap --help -x --config --no-config --server --realm --client --user --password --secret --keystore --storepass --keypass --alias --truststore --trustpass --insecure -t --token -d --delete -k --keep-domain
+  subcommands 
+command kcreg.sh config registration-token (ConfigRegistrationTokenCmd)
+  option --help arity=0 type=boolean aux=boolean label=<help> required=false group=false default=null longest=--help
+  option -x arity=0 type=boolean aux=boolean label=<dumpTrace> required=false group=false default=null longest=-x
+  option --config arity=1 type=String aux=String label=<config> required=false group=false default=null longest=--config
+  option --no-config arity=0 type=boolean aux=boolean label=<noconfig> required=false group=false default=null longest=--no-config
+  option --server arity=1 type=String aux=String label=<server> required=false group=false default=null longest=--server
+  option --realm arity=1 type=String aux=String label=<realm> required=false group=false default=null longest=--realm
+  option --client arity=1 type=String aux=String label=<clientId> required=false group=false default=null longest=--client
+  option --user arity=1 type=String aux=String label=<user> required=false group=false default=null longest=--user
+  option --password arity=1 type=String aux=String label=<password> required=false group=false default=null longest=--password
+  option --secret arity=1 type=String aux=String label=<secret> required=false group=false default=null longest=--secret
+  option --keystore arity=1 type=String aux=String label=<keystore> required=false group=false default=null longest=--keystore
+  option --storepass arity=1 type=String aux=String label=<storePass> required=false group=false default=null longest=--storepass
+  option --keypass arity=1 type=String aux=String label=<keyPass> required=false group=false default=null longest=--keypass
+  option --alias arity=1 type=String aux=String label=<alias> required=false group=false default=null longest=--alias
+  option --truststore arity=1 type=String aux=String label=<trustStore> required=false group=false default=null longest=--truststore
+  option --trustpass arity=1 type=String aux=String label=<trustPass> required=false group=false default=null longest=--trustpass
+  option --insecure arity=0 type=boolean aux=boolean label=<insecure> required=false group=false default=null longest=--insecure
+  option -t,--token arity=1 type=String aux=String label=<token> required=false group=false default=null longest=--token
+  option -d,--delete arity=0 type=boolean aux=boolean label=<delete> required=false group=false default=null longest=--delete
+  positional index=0 arity=0..1 type=String label=<token>
+  optionsMap --help -x --config --no-config --server --realm --client --user --password --secret --keystore --storepass --keypass --alias --truststore --trustpass --insecure -t --token -d --delete
+  subcommands 
+command kcreg.sh config truststore (ConfigTruststoreCmd)
+  option --help arity=0 type=boolean aux=boolean label=<help> required=false group=false default=null longest=--help
+  option -x arity=0 type=boolean aux=boolean label=<dumpTrace> required=false group=false default=null longest=-x
+  option --config arity=1 type=String aux=String label=<config> required=false group=false default=null longest=--config
+  option --no-config arity=0 type=boolean aux=boolean label=<noconfig> required=false group=false default=null longest=--no-config
+  option --server arity=1 type=String aux=String label=<server> required=false group=false default=null longest=--server
+  option --realm arity=1 type=String aux=String label=<realm> required=false group=false default=null longest=--realm
+  option --client arity=1 type=String aux=String label=<clientId> required=false group=false default=null longest=--client
+  option --user arity=1 type=String aux=String label=<user> required=false group=false default=null longest=--user
+  option --password arity=1 type=String aux=String label=<password> required=false group=false default=null longest=--password
+  option --secret arity=1 type=String aux=String label=<secret> required=false group=false default=null longest=--secret
+  option --keystore arity=1 type=String aux=String label=<keystore> required=false group=false default=null longest=--keystore
+  option --storepass arity=1 type=String aux=String label=<storePass> required=false group=false default=null longest=--storepass
+  option --keypass arity=1 type=String aux=String label=<keyPass> required=false group=false default=null longest=--keypass
+  option --alias arity=1 type=String aux=String label=<alias> required=false group=false default=null longest=--alias
+  option --truststore arity=1 type=String aux=String label=<trustStore> required=false group=false default=null longest=--truststore
+  option --trustpass arity=1 type=String aux=String label=<trustPass> required=false group=false default=null longest=--trustpass
+  option --insecure arity=0 type=boolean aux=boolean label=<insecure> required=false group=false default=null longest=--insecure
+  option -d,--delete arity=0 type=boolean aux=boolean label=<delete> required=false group=false default=null longest=--delete
+  positional index=0 arity=0..1 type=String label=<store>
+  optionsMap --help -x --config --no-config --server --realm --client --user --password --secret --keystore --storepass --keypass --alias --truststore --trustpass --insecure -d --delete
+  subcommands 
+command kcreg.sh create (CreateCmd)
+  option --help arity=0 type=boolean aux=boolean label=<help> required=false group=false default=null longest=--help
+  option -x arity=0 type=boolean aux=boolean label=<dumpTrace> required=false group=false default=null longest=-x
+  option --config arity=1 type=String aux=String label=<config> required=false group=false default=null longest=--config
+  option --no-config arity=0 type=boolean aux=boolean label=<noconfig> required=false group=false default=null longest=--no-config
+  option --server arity=1 type=String aux=String label=<server> required=false group=false default=null longest=--server
+  option --realm arity=1 type=String aux=String label=<realm> required=false group=false default=null longest=--realm
+  option --client arity=1 type=String aux=String label=<clientId> required=false group=false default=null longest=--client
+  option --user arity=1 type=String aux=String label=<user> required=false group=false default=null longest=--user
+  option --password arity=1 type=String aux=String label=<password> required=false group=false default=null longest=--password
+  option --secret arity=1 type=String aux=String label=<secret> required=false group=false default=null longest=--secret
+  option --keystore arity=1 type=String aux=String label=<keystore> required=false group=false default=null longest=--keystore
+  option --storepass arity=1 type=String aux=String label=<storePass> required=false group=false default=null longest=--storepass
+  option --keypass arity=1 type=String aux=String label=<keyPass> required=false group=false default=null longest=--keypass
+  option --alias arity=1 type=String aux=String label=<alias> required=false group=false default=null longest=--alias
+  option --truststore arity=1 type=String aux=String label=<trustStore> required=false group=false default=null longest=--truststore
+  option --trustpass arity=1 type=String aux=String label=<trustPass> required=false group=false default=null longest=--trustpass
+  option --insecure arity=0 type=boolean aux=boolean label=<insecure> required=false group=false default=null longest=--insecure
+  option -t,--token arity=1 type=String aux=String label=<token> required=false group=false default=null longest=--token
+  option -i,--clientId arity=0 type=boolean aux=boolean label=<returnClientId> required=false group=false default=null longest=--clientId
+  option -e,--endpoint arity=1 type=EndpointType aux=EndpointType label=<regType> required=false group=false default=null longest=--endpoint
+  option -f,--file arity=1 type=String aux=String label=<file> required=false group=false default=null longest=--file
+  option -o,--output arity=0 type=boolean aux=boolean label=<outputClient> required=false group=false default=null longest=--output
+  option -c,--compressed arity=0 type=boolean aux=boolean label=<compressed> required=false group=false default=null longest=--compressed
+  option -s,--set arity=1 type=List aux=String label=<rawSets> required=false group=false default=null longest=--set
+  optionsMap --help -x --config --no-config --server --realm --client --user --password --secret --keystore --storepass --keypass --alias --truststore --trustpass --insecure -t --token -i --clientId -e --endpoint -f --file -o --output -c --compressed -s --set
+  subcommands 
+command kcreg.sh get (GetCmd)
+  option --help arity=0 type=boolean aux=boolean label=<help> required=false group=false default=null longest=--help
+  option -x arity=0 type=boolean aux=boolean label=<dumpTrace> required=false group=false default=null longest=-x
+  option --config arity=1 type=String aux=String label=<config> required=false group=false default=null longest=--config
+  option --no-config arity=0 type=boolean aux=boolean label=<noconfig> required=false group=false default=null longest=--no-config
+  option --server arity=1 type=String aux=String label=<server> required=false group=false default=null longest=--server
+  option --realm arity=1 type=String aux=String label=<realm> required=false group=false default=null longest=--realm
+  option --client arity=1 type=String aux=String label=<clientId> required=false group=false default=null longest=--client
+  option --user arity=1 type=String aux=String label=<user> required=false group=false default=null longest=--user
+  option --password arity=1 type=String aux=String label=<password> required=false group=false default=null longest=--password
+  option --secret arity=1 type=String aux=String label=<secret> required=false group=false default=null longest=--secret
+  option --keystore arity=1 type=String aux=String label=<keystore> required=false group=false default=null longest=--keystore
+  option --storepass arity=1 type=String aux=String label=<storePass> required=false group=false default=null longest=--storepass
+  option --keypass arity=1 type=String aux=String label=<keyPass> required=false group=false default=null longest=--keypass
+  option --alias arity=1 type=String aux=String label=<alias> required=false group=false default=null longest=--alias
+  option --truststore arity=1 type=String aux=String label=<trustStore> required=false group=false default=null longest=--truststore
+  option --trustpass arity=1 type=String aux=String label=<trustPass> required=false group=false default=null longest=--trustpass
+  option --insecure arity=0 type=boolean aux=boolean label=<insecure> required=false group=false default=null longest=--insecure
+  option -t,--token arity=1 type=String aux=String label=<token> required=false group=false default=null longest=--token
+  option -c,--compressed arity=0 type=boolean aux=boolean label=<compressed> required=false group=false default=null longest=--compressed
+  option -e,--endpoint arity=1 type=String aux=String label=<endpoint> required=false group=false default=null longest=--endpoint
+  positional index=0 arity=0..1 type=String label=<clientId>
+  optionsMap --help -x --config --no-config --server --realm --client --user --password --secret --keystore --storepass --keypass --alias --truststore --trustpass --insecure -t --token -c --compressed -e --endpoint
+  subcommands 
+command kcreg.sh update (UpdateCmd)
+  option --help arity=0 type=boolean aux=boolean label=<help> required=false group=false default=null longest=--help
+  option -x arity=0 type=boolean aux=boolean label=<dumpTrace> required=false group=false default=null longest=-x
+  option --config arity=1 type=String aux=String label=<config> required=false group=false default=null longest=--config
+  option --no-config arity=0 type=boolean aux=boolean label=<noconfig> required=false group=false default=null longest=--no-config
+  option --server arity=1 type=String aux=String label=<server> required=false group=false default=null longest=--server
+  option --realm arity=1 type=String aux=String label=<realm> required=false group=false default=null longest=--realm
+  option --client arity=1 type=String aux=String label=<clientId> required=false group=false default=null longest=--client
+  option --user arity=1 type=String aux=String label=<user> required=false group=false default=null longest=--user
+  option --password arity=1 type=String aux=String label=<password> required=false group=false default=null longest=--password
+  option --secret arity=1 type=String aux=String label=<secret> required=false group=false default=null longest=--secret
+  option --keystore arity=1 type=String aux=String label=<keystore> required=false group=false default=null longest=--keystore
+  option --storepass arity=1 type=String aux=String label=<storePass> required=false group=false default=null longest=--storepass
+  option --keypass arity=1 type=String aux=String label=<keyPass> required=false group=false default=null longest=--keypass
+  option --alias arity=1 type=String aux=String label=<alias> required=false group=false default=null longest=--alias
+  option --truststore arity=1 type=String aux=String label=<trustStore> required=false group=false default=null longest=--truststore
+  option --trustpass arity=1 type=String aux=String label=<trustPass> required=false group=false default=null longest=--trustpass
+  option --insecure arity=0 type=boolean aux=boolean label=<insecure> required=false group=false default=null longest=--insecure
+  option -t,--token arity=1 type=String aux=String label=<token> required=false group=false default=null longest=--token
+  option -e,--endpoint arity=1 type=EndpointType aux=EndpointType label=<regType> required=false group=false default=null longest=--endpoint
+  option -f,--file arity=1 type=String aux=String label=<file> required=false group=false default=null longest=--file
+  option -m,--merge arity=0 type=boolean aux=boolean label=<mergeMode> required=false group=false default=null longest=--merge
+  option -o,--output arity=0 type=boolean aux=boolean label=<outputClient> required=false group=false default=null longest=--output
+  option -c,--compressed arity=0 type=boolean aux=boolean label=<compressed> required=false group=false default=null longest=--compressed
+  option -s,--set arity=1 type=String aux=String label=<set> required=true group=true default=null longest=--set
+  option -d,--delete arity=1 type=String aux=String label=<delete> required=true group=true default=null longest=--delete
+  positional index=0 arity=0..1 type=String label=<clientId>
+  group exclusive=true multiplicity=0..* synopsis=[-s=<set> | -d=<delete>]...
+  optionsMap --help -x --config --no-config --server --realm --client --user --password --secret --keystore --storepass --keypass --alias --truststore --trustpass --insecure -t --token -e --endpoint -f --file -m --merge -o --output -c --compressed -s --set -d --delete
+  subcommands 
+command kcreg.sh delete (DeleteCmd)
+  option --help arity=0 type=boolean aux=boolean label=<help> required=false group=false default=null longest=--help
+  option -x arity=0 type=boolean aux=boolean label=<dumpTrace> required=false group=false default=null longest=-x
+  option --config arity=1 type=String aux=String label=<config> required=false group=false default=null longest=--config
+  option --no-config arity=0 type=boolean aux=boolean label=<noconfig> required=false group=false default=null longest=--no-config
+  option --server arity=1 type=String aux=String label=<server> required=false group=false default=null longest=--server
+  option --realm arity=1 type=String aux=String label=<realm> required=false group=false default=null longest=--realm
+  option --client arity=1 type=String aux=String label=<clientId> required=false group=false default=null longest=--client
+  option --user arity=1 type=String aux=String label=<user> required=false group=false default=null longest=--user
+  option --password arity=1 type=String aux=String label=<password> required=false group=false default=null longest=--password
+  option --secret arity=1 type=String aux=String label=<secret> required=false group=false default=null longest=--secret
+  option --keystore arity=1 type=String aux=String label=<keystore> required=false group=false default=null longest=--keystore
+  option --storepass arity=1 type=String aux=String label=<storePass> required=false group=false default=null longest=--storepass
+  option --keypass arity=1 type=String aux=String label=<keyPass> required=false group=false default=null longest=--keypass
+  option --alias arity=1 type=String aux=String label=<alias> required=false group=false default=null longest=--alias
+  option --truststore arity=1 type=String aux=String label=<trustStore> required=false group=false default=null longest=--truststore
+  option --trustpass arity=1 type=String aux=String label=<trustPass> required=false group=false default=null longest=--trustpass
+  option --insecure arity=0 type=boolean aux=boolean label=<insecure> required=false group=false default=null longest=--insecure
+  option -t,--token arity=1 type=String aux=String label=<token> required=false group=false default=null longest=--token
+  positional index=0 arity=0..1 type=String label=<clientId>
+  optionsMap --help -x --config --no-config --server --realm --client --user --password --secret --keystore --storepass --keypass --alias --truststore --trustpass --insecure -t --token
+  subcommands 
+command kcreg.sh attrs (AttrsCmd)
+  option --help arity=0 type=boolean aux=boolean label=<help> required=false group=false default=null longest=--help
+  option -x arity=0 type=boolean aux=boolean label=<dumpTrace> required=false group=false default=null longest=-x
+  option -e,--endpoint arity=1 type=String aux=String label=<endpoint> required=false group=false default=null longest=--endpoint
+  positional index=0 arity=0..1 type=String label=<attr>
+  optionsMap --help -x -e --endpoint
+  subcommands 
+command kcreg.sh update-token (UpdateTokenCmd)
+  option --help arity=0 type=boolean aux=boolean label=<help> required=false group=false default=null longest=--help
+  option -x arity=0 type=boolean aux=boolean label=<dumpTrace> required=false group=false default=null longest=-x
+  option --config arity=1 type=String aux=String label=<config> required=false group=false default=null longest=--config
+  option --no-config arity=0 type=boolean aux=boolean label=<noconfig> required=false group=false default=null longest=--no-config
+  option --server arity=1 type=String aux=String label=<server> required=false group=false default=null longest=--server
+  option --realm arity=1 type=String aux=String label=<realm> required=false group=false default=null longest=--realm
+  option --client arity=1 type=String aux=String label=<clientId> required=false group=false default=null longest=--client
+  option --user arity=1 type=String aux=String label=<user> required=false group=false default=null longest=--user
+  option --password arity=1 type=String aux=String label=<password> required=false group=false default=null longest=--password
+  option --secret arity=1 type=String aux=String label=<secret> required=false group=false default=null longest=--secret
+  option --keystore arity=1 type=String aux=String label=<keystore> required=false group=false default=null longest=--keystore
+  option --storepass arity=1 type=String aux=String label=<storePass> required=false group=false default=null longest=--storepass
+  option --keypass arity=1 type=String aux=String label=<keyPass> required=false group=false default=null longest=--keypass
+  option --alias arity=1 type=String aux=String label=<alias> required=false group=false default=null longest=--alias
+  option --truststore arity=1 type=String aux=String label=<trustStore> required=false group=false default=null longest=--truststore
+  option --trustpass arity=1 type=String aux=String label=<trustPass> required=false group=false default=null longest=--trustpass
+  option --insecure arity=0 type=boolean aux=boolean label=<insecure> required=false group=false default=null longest=--insecure
+  option -t,--token arity=1 type=String aux=String label=<token> required=false group=false default=null longest=--token
+  positional index=0 arity=0..1 type=String label=<clientId>
+  optionsMap --help -x --config --no-config --server --realm --client --user --password --secret --keystore --storepass --keypass --alias --truststore --trustpass --insecure -t --token
+  subcommands 

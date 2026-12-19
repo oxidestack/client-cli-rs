@@ -1,0 +1,89 @@
+Usage: kcadm.sh get ENDPOINT_URI [ARGUMENTS]
+
+Command to retrieve existing resources from the server.
+
+Use 'kcadm.sh config credentials' to establish an authenticated session, or use CREDENTIALS OPTIONS
+to perform one time authentication.
+
+Arguments:
+
+  Global options:
+    -x                    Print full stack trace when exiting with error
+    --config              Path to the config file ({DEFAULT_CONFIG} by default)
+    --no-config           Don't use config file - no authentication info is loaded or saved
+    --token               Token to use to invoke on Keycloak.  Other credential may be ignored if this flag is set.
+    --truststore PATH     Path to a truststore containing trusted certificates
+    --trustpass PASSWORD  Truststore password (prompted for if not specified, --truststore is used, and the KC_CLI_TRUSTSTORE_PASSWORD env property is not defined)
+    CREDENTIALS OPTIONS   Same set of options as accepted by 'kcadm.sh config credentials' in order to establish
+                          an authenticated sessions. In combination with --no-config option this allows transient
+                          (on-the-fly) authentication to be performed which leaves no tokens in config file.
+
+    ENDPOINT_URI              URI used to compose a target resource url. Commonly used values are:
+                              realms, users, roles, groups, clients, keys, serverinfo, components ...
+                              If it starts with 'http://' then it will be used as target resource url
+    -r, --target-realm REALM  Target realm to issue requests against if not the one authenticated against
+    -q, --query NAME=VALUE    Add to request URI a NAME query parameter with value VALUE, for example --query q=username:admin
+    -h, --header NAME=VALUE   Set request header NAME to VALUE
+    -o, --offset OFFSET       Set paging offset - adds a query parameter 'first' which some endpoints recognize
+    -l, --limit LIMIT         Set limit to number of items in result - adds a query parameter 'max' 
+                              which some endpoints recognize
+
+    -H, --print-headers       Print response headers
+    -F, --fields FILTER       A filter pattern to specify which fields of a JSON response to output
+    -c, --compressed          Don't pretty print the output
+    --format FORMAT           Set output format to comma-separated-values by using 'csv'. Default format is 'json'
+    --noquotes                Don't quote strings when output format is 'csv'
+    -a, --admin-root URL      URL of Admin REST endpoint root if not default - e.g. http://localhost:8080/admin
+
+Output results can be filtered by using '--fields' and a filter pattern. Filtering is performed by processing each item in a result set
+and applying filter on it. A pattern is defined as a comma separated list of attribute specifiers. Use '*' in a specifier to include all 
+attributes. Use attribute name, to include individual attributes. Use '-' prefix to exclude individual attributes.
+Use brackets after attribute specifier to specify a pattern for child attributes. For example: 
+
+   'protocolMappers(id,config)'          only return attributes 'id' and 'config' of protocolMapper top level attribute
+   '*(*(*))'                             return all attributes three levels deep
+   '*(*),-id,-protocolMappers'           return all attributes two levels deep, excluding 'id', and 'protocolMappers' top level attributes
+
+If attribute of object type is included, but its children are not specified by using brackets, then an empty object will be returned - '{}'.
+Usually you will want to specify object attributes with brackets to display them fully - e.g. 'protocolMappers(*(*))'
+
+Examples:
+
+Get all realms, displaying only some of the attributes:
+  $ kcadm.sh get realms --fields id,realm,enabled
+
+Get 'demorealm':
+  $ kcadm.sh get realms/demorealm
+
+Get all configured identity providers in demorealm, displaying only some of the attributes:
+  $ kcadm.sh get identity-provider/instances -r demorealm --fields alias,providerId,enabled
+
+Get all clients in demorealm, displaying only some of the attributes:
+  $ kcadm.sh get clients -r demorealm --fields 'id,clientId,protocolMappers(id,name,protocol,protocolMapper)'
+
+Get specific client in demorealm, and remove 'id', and 'protocolMappers' attributes in order to use
+it as a template (replace ID with client's 'id'):
+  $ kcadm.sh get clients/ID -r demorealm --fields '*(*),-id,-protocolMappers' > realm-template.json
+
+Display first level attributes available on 'serverinfo' resource:
+  $ kcadm.sh get serverinfo -r demorealm --fields '*'
+
+Display system info and memory info:
+  $ kcadm.sh get serverinfo -r demorealm --fields 'systemInfo(*),memoryInfo(*)'
+
+Get adapter configuration for the client (replace ID with client's 'id'):
+  $ kcadm.sh get clients/ID/installation/providers/keycloak-oidc-keycloak-json -r demorealm
+
+Get first 100 users at the most:
+  $ kcadm.sh get users -r demorealm --offset 0 --limit 100
+
+Note: 'users' endpoint knows how to handle --offset and --limit. Most other endpoints don't.
+
+Get all users whose 'username' matches '*test*' pattern, and 'email' matches '*@google.com*':
+  $ kcadm.sh get users -r demorealm -q q="username:test email:@google.com"
+
+Note: it is the 'users' endpoint that interprets query parameters 'username', and 'email' in such a way that
+it results in the described semantics. Another endpoint may provide a different semantics.
+
+
+Use 'kcadm.sh help' for general information and a list of commands

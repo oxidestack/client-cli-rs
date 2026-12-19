@@ -1,0 +1,130 @@
+noargs
+root-help	--help
+root-help-twice	--help	--help
+root-x	-x
+root-x-help	-x	--help
+root-x-eq-true	-x=true
+root-x-eq-bad	-x=yes
+root-help-eq-false	--help=false
+root-unknown-long	--foo
+root-unknown-short	-z
+root-unknown-two	--foo	--bar
+root-config-option	--config	x	get
+root-unknown-cmd	foo
+root-similar-gte	gte
+root-similar-crate	crate
+root-similar-rolse	get-rolse
+root-upper-get	GET
+root-at-file	@args
+root-negative	-1
+root-dashdash	--	get
+root-dash	-
+root-color	env:CLICOLOR_FORCE=1	--foo
+root-color-nocolor	env:CLICOLOR_FORCE=1	env:NO_COLOR=1	--foo
+root-help-get	--help	get
+root-help-config-credentials	--help	config	credentials
+help	help
+help-config	help	config
+help-config-credentials	help	config	credentials
+help-config-truststore	help	config	truststore
+help-config-foo	help	config	foo
+help-create	help	create
+help-get	help	get
+help-update	help	update
+help-delete	help	delete
+help-get-roles	help	get-roles
+help-add-roles	help	add-roles
+help-remove-roles	help	remove-roles
+help-set-password	help	set-password
+help-new-object	help	new-object
+help-foo	help	foo
+help-unknown-option	help	--foo
+help-x	help	-x
+help-two	help	get	extra
+help-help	help	help
+help-dashdash	help	--	--foo
+config	config
+config-help	config	--help
+config-server	config	--server	http://localhost:1
+config-foo	config	foo
+config-crede	config	crede
+config-unknown	config	--foo
+config-credentials-help	config	credentials	--help
+config-truststore-help	config	truststore	--help
+create-help	create	--help
+get-help	get	--help
+update-help	update	--help
+delete-help	delete	--help
+get-roles-help	get-roles	--help
+add-roles-help	add-roles	--help
+remove-roles-help	remove-roles	--help
+set-password-help	set-password	--help
+new-object-help	new-object	--help
+config-credentials	config	credentials
+config-truststore	config	truststore
+create	create
+get	get
+update	update
+delete	delete
+add-roles	add-roles
+remove-roles	remove-roles
+set-password	set-password
+new-object	new-object
+get-help-then-unknown	get	--help	--foo
+get-unknown	get	--foo
+get-unknown-se	get	--se
+get-unknown-short	get	-z
+get-clustered	get	-cH
+get-attached-short	get	-Fid
+get-offset-bad	get	-o	abc
+get-limit-eq-bad	get	--limit=x
+get-limit-missing	get	-l
+get-format-missing	get	--format
+get-set-missing	get	-s
+get-server-then-option	get	--server	--realm	master
+get-server-then-unknown	get	--server	--bogus
+get-two-positionals	get	realms	extra
+get-server-twice	get	--server=a	--server=b
+get-compressed-twice	get	-c	-c
+get-boolean-eq-bad	get	--compressed=yes
+get-no-config-eq	get	--no-config=false
+get-at-file	get	@file
+get-dashdash-option	get	--	--foo
+get-dashdash-two	get	--	a	b
+get-header-missing	get	-h
+get-roles-unknown	get-roles	--rol
+add-roles-unknown	add-roles	--rolenames	x
+set-password-unknown	set-password	--new-pass	x
+new-object-unknown	new-object	--sett
+config-credentials-unknown	config	credentials	--stat
+config-credentials-unknown2	config	credentials	--foo
+config-credentials-positional	config	credentials	foo
+config-truststore-two	config	truststore	a	b
+config-truststore-unknown	config	truststore	--del
+cc-server-invalid	config	credentials	--server	x	--realm	master
+cc-at-file	config	credentials	--user	user	--password	@@password	--server	server
+cc-no-realm	config	credentials	--server	http://localhost:1
+cc-no-server	config	credentials	--realm	master
+cc-realm-missing	config	credentials	--server	http://localhost:1	--realm
+cc-no-config	config	credentials	--no-config	--server	http://localhost:1	--realm	master
+cc-config-and-no-config	config	credentials	--config	c.config	--no-config
+cc-server-realm	config	credentials	--server	http://localhost:1	--realm	master	--config	c.config
+cc-server-realm-help	config	credentials	--server	http://localhost:1	--realm	master	--help
+cc-keystore-missing	config	credentials	--server	http://localhost:1	--realm	master	--client	c1	--keystore	nosuch.p12	--config	c.config
+cc-keystore-and-secret	config	credentials	--server	http://localhost:1	--realm	master	--client	c1	--keystore	ts.jks	--secret	s	--config	c.config
+cc-user-no-password	config	credentials	--server	http://localhost:1	--realm	master	--user	admin	--config	c.config
+cc-client-no-secret	config	credentials	--server	http://localhost:1	--realm	master	--client	c1	--config	c.config
+cc-status-no-file	config	credentials	--status	--config	c.config
+cc-status-server-realm	pre:cc-server-realm	config	credentials	--status	--config	c.config
+cc-status-extra	config	credentials	--status	--server	x	--config	c.config
+cc-default-config	config	credentials	--server	http://localhost:1	--realm	master
+ct-missing-file	config	truststore	nosuch.jks	--config	c.config
+ct-delete-and-file	config	truststore	--delete	ts.jks	--config	c.config
+ct-delete-trustpass	config	truststore	-d	--trustpass	p	--config	c.config
+ct-delete	config	truststore	-d	--config	c.config
+ct-set	config	truststore	ts.jks	--trustpass	secret1	--config	c.config
+ct-set-no-pass	config	truststore	ts.jks	--config	c.config
+ct-server	config	truststore	--server	x	ts.jks	--config	c.config
+ct-no-config	config	truststore	--no-config	ts.jks
+ct-trustpass-only	config	truststore	--trustpass	p	--config	c.config
+ct-set-then-delete	pre:ct-set	config	truststore	--delete	--config	c.config

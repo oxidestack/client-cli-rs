@@ -1,0 +1,70 @@
+login	config	credentials	--server	{{server}}	--realm	master	--user	admin	--password	admin	--config	m.config
+create-set-map-null	create	-s	clientId=reg1145-a	-s	attributes.x=y	--config	m.config
+create-set	create	-s	clientId=reg1145-a	-s	redirectUris=["http://localhost/a/*"]	-s	description=A	-s	attributes={"x":"y"}	--config	m.config
+get	get	reg1145-a	--config	m.config
+get-compressed	get	reg1145-a	-c	--config	m.config
+get-oidc	get	reg1145-a	-e	oidc	--config	m.config
+get-oidc-compressed	get	reg1145-a	--endpoint	openid-connect	--compressed	--config	m.config
+get-install	get	reg1145-a	-e	install	--config	m.config
+get-install-compressed	get	reg1145-a	-e	adapter	-c	--config	m.config
+update-set	update	reg1145-a	-s	description=B	-s	attributes.foo=bar	--config	m.config
+update-set-delete	update	reg1145-a	-s	name=AName	-d	description	-o	--config	m.config
+update-set-list	update	reg1145-a	-s	webOrigins=["http://localhost"]	-s	defaultClientScopes+=microprofile-jwt	-o	-c	--config	m.config
+update-file	update	reg1145-a	-f	a-update.json	-o	-c	--config	m.config
+update-merge-file	update	reg1145-a	--merge	-f	a-patch.json	-o	--config	m.config
+update-merge-file-set	update	reg1145-a	-m	-f	a-patch.json	-s	rootUrl=http://localhost/root	-o	-c	--config	m.config
+update-file-set	update	reg1145-a	-f	a-update.json	-s	description=from file	-o	-c	--config	m.config
+update-token-no-config	capture:NEWTOKEN	update-token	reg1145-a	--no-config	--server	{{server}}	--realm	master	--user	admin	--password	admin
+get-with-token	get	reg1145-a	-t	${NEWTOKEN}	-c	--no-config	--server	{{server}}	--realm	master
+update-token	update-token	reg1145-a	--config	m.config
+create-file-output	create	-f	b.json	-o	--config	m.config
+create-stdin-clientid	stdin:c.json	create	-f	-	-i	--config	m.config
+create-oidc-set	capture:DID	create	-e	oidc	-s	client_name=reg1145-d	-s	redirect_uris=["http://localhost/d"]	-i	--config	m.config
+get-oidc-created	get	${DID}	-e	oidc	--config	m.config
+update-oidc-set	update	${DID}	-e	oidc	-s	client_name=reg1145-d2	-o	--config	m.config
+create-oidc-file-detected	capture:EID	create	-f	oidc.json	-i	--config	m.config
+create-saml-file	create	-f	saml.xml	--config	m.config
+create-saml-file-output	create	-f	saml2.xml	-e	saml2	-o	-c	--config	m.config
+create-nothing	create	--config	m.config
+create-o-and-i	create	-s	clientId=reg1145-z	-o	-i	--config	m.config
+create-missing-file	create	-f	missing.json	--config	m.config
+create-empty-file	create	-f	empty.json	--config	m.config
+create-bare-word	create	-f	bad.json	--config	m.config
+create-bare-word-default	create	-f	bad.json	-e	default	--config	m.config
+create-broken-json	create	-f	broken.json	--config	m.config
+create-array-default	create	-f	array.json	-e	default	--config	m.config
+create-unknown-attr	create	-f	unknown-attr.json	--config	m.config
+create-unknown-attr-default	create	-f	unknown-attr.json	-e	default	--config	m.config
+create-default-as-oidc	create	-f	b.json	-e	oidc	--config	m.config
+create-incompatible	create	-f	saml.xml	-e	oidc	--config	m.config
+create-install-set	create	-e	install	-s	clientId=reg1145-z	--config	m.config
+create-install-file	create	-e	install	-f	c.json	--config	m.config
+create-unknown-set	create	-s	foo=bar	--config	m.config
+create-bad-bool	create	-s	clientId=reg1145-z	-s	notBefore=abc	--config	m.config
+create-array-field	create	-s	clientId=reg1145-z	-s	defaultRoles=["a"]	--config	m.config
+create-conflict	create	-s	clientId=reg1145-a	--config	m.config
+get-no-client	get	--config	m.config
+get-bad-endpoint	get	reg1145-a	-e	foo	--config	m.config
+get-missing	get	reg1145-nope	--config	m.config
+update-no-client	update	-s	x=y	--config	m.config
+update-no-change	update	reg1145-a	--config	m.config
+update-saml	update	reg1145-a	-e	saml2	-s	description=x	--config	m.config
+update-unknown-set	update	reg1145-a	-s	foo=bar	--config	m.config
+update-bad-token	update	reg1145-a	-s	registrationAccessToken=bogus	-s	description=x	--config	m.config
+delete-no-client	delete	--config	m.config
+update-token-missing	update-token	reg1145-nope	--config	m.config
+initial-token	config	initial-token	--server	{{server}}	--realm	reg1145	${IAT}	--config	r.config
+create-initial-token	create	-s	clientId=reg1145-r	-s	redirectUris=["http://localhost/r/*"]	--config	r.config
+get-registration-token	get	reg1145-r	--config	r.config
+update-registration-token	update	reg1145-r	-s	description=R	-o	-c	--config	r.config
+create-token-option	capture:R2	create	-t	${IAT}	-s	clientId=reg1145-r2	--no-config	--server	{{server}}	--realm	reg1145	-i
+delete-registration-token	delete	reg1145-r	--config	r.config
+get-deleted	get	reg1145-r	--config	r.config
+delete-a	delete	reg1145-a	--config	m.config
+delete-b	delete	reg1145-b	--config	m.config
+delete-c	delete	reg1145-c	--config	m.config
+delete-d	delete	${DID}	--config	m.config
+delete-e	delete	${EID}	--config	m.config
+delete-saml	delete	reg1145-saml	--config	m.config
+delete-saml2	delete	reg1145-saml2	--config	m.config
+get-after-delete	get	reg1145-a	--config	m.config

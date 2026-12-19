@@ -1,0 +1,73 @@
+Usage: kcadm.sh update ENDPOINT_URI [ARGUMENTS]
+
+Command to update existing resources on the server.
+
+Use 'kcadm.sh config credentials' to establish an authenticated sessions, or use CREDENTIALS OPTIONS
+to perform one time authentication.
+
+Arguments:
+
+  Global options:
+    -x                    Print full stack trace when exiting with error
+    --config              Path to the config file ({DEFAULT_CONFIG} by default)
+    --no-config           Don't use config file - no authentication info is loaded or saved
+    --token               Token to use to invoke on Keycloak.  Other credential may be ignored if this flag is set.
+    --truststore PATH     Path to a truststore containing trusted certificates
+    --trustpass PASSWORD  Truststore password (prompted for if not specified, --truststore is used, and the KC_CLI_TRUSTSTORE_PASSWORD env property is not defined)
+    CREDENTIALS OPTIONS   Same set of options as accepted by 'kcadm.sh config credentials' in order to establish
+                          an authenticated sessions. In combination with --no-config option this allows transient
+                          (on-the-fly) authentication to be performed which leaves no tokens in config file.
+
+    ENDPOINT_URI              URI used to compose a target resource url. Commonly used values start with:
+                              realms/, users/, roles/, groups/, clients/, keys/, components/ ...
+                              If it starts with 'http://' then it will be used as target resource url
+    -r, --target-realm REALM  Target realm to issue requests against if not the one authenticated against
+    -s, --set NAME=VALUE      Set a specific attribute NAME to a specified value VALUE
+              NAME+=VALUE     Add item VALUE to list attribute NAME
+    -d, --delete NAME         Remove a specific attribute NAME from JSON request body
+    -f, --file FILENAME       Read object from file or standard input if FILENAME is set to '-'
+    -b, --body CONTENT        Content to be sent as-is or used as a JSON object template
+    -q, --query NAME=VALUE    Add to request URI a NAME query parameter with value VALUE, for example --query q=username:admin
+    -h, --header NAME=VALUE   Set request header NAME to VALUE
+    -m, --merge               Merge new values with existing configuration on the server
+                              Merge is automatically enabled unless --file is specified
+    -n, --no-merge            Suppress merge mode
+
+    -H, --print-headers       Print response headers
+    -o, --output              After update output the new resource to standard output
+    -F, --fields FILTER       A filter pattern to specify which fields of a JSON response to output
+                              Use 'kcadm.sh get --help' for more info on FILTER syntax.
+    -c, --compressed          Don't pretty print the output
+    -a, --admin-root URL      URL of Admin REST endpoint root if not default - e.g. http://localhost:8080/admin
+
+
+Nested attributes are supported by using '.' to separate components of a KEY. Optionally, the KEY components 
+can be quoted with double quotes - e.g. my_client.attributes."external.user.id". If VALUE starts with [ and 
+ends with ] the attribute will be set as a JSON array. If VALUE starts with { and ends with } the attribute 
+will be set as a JSON object. If KEY ends with an array index - e.g. clients[3]=VALUE - then the specified item
+of the array is updated. If KEY+=VALUE syntax is used, then KEY is assumed to be an array, and another item is
+added to it.
+
+Attributes can also be deleted. If KEY ends with an array index, then the targeted item of an array is removed
+and the following items are shifted.
+
+Merged mode fetches target resource item from the server, applies attribute changes to it, and sends it
+back to the server.
+
+
+Examples:
+
+Update a target realm by fetching current configuration from the server, and applying specified changes
+  $ kcadm.sh update realms/demorealm -s registrationAllowed=true
+
+Update a client by overwriting existing configuration using local file as a template (replace ID with client's 'id'):
+  $ kcadm.sh update clients/ID -f new_my_client.json -s 'redirectUris=["http://localhost:8080/myapp/*"]'
+
+Update client by fetching current configuration from server and merging with specified changes (replace ID with client's 'id'):
+  $ kcadm.sh update clients/ID -f new_my_client.json -s enabled=true --merge
+
+Reset user's password (replace ID with user's 'id'):
+  $ kcadm.sh update users/ID/reset-password -r demorealm -s type=password -s value=NEWPASSWORD -s temporary=true -n
+
+
+Use 'kcadm.sh help' for general information and a list of commands

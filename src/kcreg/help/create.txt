@@ -1,0 +1,56 @@
+Usage: kcreg.sh create [ARGUMENTS]
+
+Command to create new client configurations on the server. If Initial Access Token is specified (-t TOKEN)
+or has previously been set for the server, and realm in the configuration ('kcreg.sh config initial-token'),
+then that will be used, otherwise session access / refresh tokens will be used.
+
+Arguments:
+
+  Global options:
+    -x                    Print full stack trace when exiting with error
+    --config              Path to the config file ({DEFAULT_CONFIG} by default)
+    --no-config           Don't use config file - no authentication info is loaded or saved
+    --truststore PATH     Path to a truststore containing trusted certificates
+    --trustpass PASSWORD  Truststore password (prompted for if not specified, --truststore is used, and the KC_CLI_TRUSTSTORE_PASSWORD env property is not defined)
+    CREDENTIALS OPTIONS   Same set of options as accepted by 'kcreg.sh config credentials' in order to establish
+                          an authenticated sessions. In combination with --no-config option this allows transient
+                          (on-the-fly) authentication to be performed which leaves no tokens in config file.
+
+    -t, --token TOKEN     Use the specified Initial Access Token for authorization or read it from standard input 
+                          if '-' is specified. This overrides any token set by 'kcreg.sh config initial-token'.
+                          If not specified, session credentials are used - see: CREDENTIALS OPTIONS.
+    -e, --endpoint TYPE   Endpoint type / document format to use - one of: 'default', 'oidc', 'saml2'.
+                          If not specified, the format is deduced from input file or falls back to 'default'.
+    -s, --set NAME=VALUE  Set a specific attribute NAME to a specified value VALUE
+    -f, --file FILENAME   Read object from file or standard input if FILENAME is set to '-'
+    -o, --output          After creation output the new client configuration to standard output
+    -c, --compressed      Don't pretty print the output
+    -i, --clientId        After creation only print clientId to standard output
+
+Examples:
+
+Create a new client using configuration read from standard input:
+  $ kcreg.sh create -f - << EOF
+  {
+    "clientId": "my_client"
+  }
+  EOF
+
+Since we didn't specify an endpoint type it will be deduced from configuration format.
+Supported formats include Keycloak default format, OIDC format, and SAML SP Metadata.
+
+Creating a client using file as a template, and overriding some attributes:
+  $ kcreg.sh create -f my_client.json -s clientId=my_client2 -s 'redirectUris=["http://localhost:8980/myapp/*"]'
+
+Creating a client using an Initial Access Token - you'll be prompted for a token:
+  $ kcreg.sh create -s clientId=my_client2 -s 'redirectUris=["http://localhost:8980/myapp/*"]' -t -
+
+Creating a client using 'oidc' endpoint. Without setting endpoint type here it would be 'default':
+  $ kcreg.sh create -e oidc -s 'redirect_uris=["http://localhost:8980/myapp/*"]'
+
+Creating a client using 'saml2' endpoint. In this case setting endpoint type is redundant since it is deduced 
+from file content:
+  $ kcreg.sh create -e saml2 -f saml-sp-metadata.xml
+
+
+Use 'kcreg.sh help' for general information and a list of commands

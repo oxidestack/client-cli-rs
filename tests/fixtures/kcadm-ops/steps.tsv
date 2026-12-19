@@ -1,0 +1,111 @@
+login	config	credentials	--server	{{server}}	--realm	master	--user	admin	--password	admin	--config	c.config
+create-realm	create	realms	-s	realm=ops0580	-s	enabled=true	--config	c.config
+get-realm-fields	get	realms/ops0580	-F	realm,enabled,sslRequired	--config	c.config
+create-user-id	capture:UID	create	users	-r	ops0580	-s	username=alice	-s	enabled=true	-s	email=alice@example.com	-i	--config	c.config
+create-user-file	create	users	-r	ops0580	-f	bob.json	--config	c.config
+create-user-stdin-output	stdin:carol.json	create	users	-r	ops0580	-f	-	-o	-F	username,email,enabled	--config	c.config
+create-user-conflict	create	users	-r	ops0580	-s	username=alice	--config	c.config
+get-users-fields	get	users	-r	ops0580	-F	username,email	--config	c.config
+get-users-csv	get	users	-r	ops0580	--fields	username,email	--format	csv	--config	c.config
+get-users-csv-noquotes	get	users	-r	ops0580	--format	csv	--noquotes	-F	username,enabled	--config	c.config
+get-users-query	get	users	-r	ops0580	-q	username=alice	-q	exact=true	-F	username,enabled	--config	c.config
+get-users-offset-limit	get	users	-r	ops0580	-o	1	-l	1	-F	username	--config	c.config
+get-user-compressed	get	users/${UID}	-r	ops0580	-c	-F	username	--config	c.config
+get-user-compressed-plain	get	realms/ops0580/users/count	-c	--config	c.config
+get-users-count	get	users/count	-r	ops0580	--config	c.config
+get-user-headers	get	users/count	-r	ops0580	-H	--config	c.config
+update-user-set	update	users/${UID}	-r	ops0580	-s	firstName=Alice	-s	attributes.color=["blue"]	--config	c.config
+get-user-after-set	get	users/${UID}	-r	ops0580	-F	username,firstName,attributes	--config	c.config
+update-user-file	update	users/${UID}	-r	ops0580	-f	alice-patch.json	--config	c.config
+update-user-file-merge-set	update	users/${UID}	-r	ops0580	-f	alice-patch.json	-m	-s	firstName=Al	--config	c.config
+update-user-delete-attr	update	users/${UID}	-r	ops0580	-d	attributes	-o	-F	username,firstName,lastName,attributes	--config	c.config
+update-user-body	update	users/${UID}	-r	ops0580	-b	{"email":"alice2@example.com"}	-o	-F	email	--config	c.config
+update-user-no-merge	update	users/${UID}	-r	ops0580	-n	-s	username=alice	-s	enabled=true	-o	-F	username,enabled,email	--config	c.config
+create-roles-reader	create	roles	-r	ops0580	-s	name=reader	--config	c.config
+create-roles-writer	create	roles	-r	ops0580	-s	name=writer	-s	description=Writes	--config	c.config
+create-roles-both	create	roles	-r	ops0580	-s	name=both	--config	c.config
+create-client	capture:CID	create	clients	-r	ops0580	-s	clientId=app	-s	publicClient=true	-i	--config	c.config
+create-client-role	create	clients/${CID}/roles	-r	ops0580	-s	name=app-role	--config	c.config
+create-group	capture:GID	create	groups	-r	ops0580	-s	name=team	-i	--config	c.config
+create-group-file-headers	create	groups	-r	ops0580	-f	group.json	-H	-h	X-Test=1	--config	c.config
+add-roles-user	add-roles	-r	ops0580	--uusername	alice	--rolename	reader	--rolename	writer	--config	c.config
+get-roles-user	get-roles	-r	ops0580	--uusername	alice	-F	name	--config	c.config
+get-roles-user-effective	get-roles	-r	ops0580	--uid	${UID}	--effective	-F	name	--config	c.config
+get-roles-user-available	get-roles	-r	ops0580	--uusername	alice	--available	-F	name	--config	c.config
+add-roles-user-client	add-roles	-r	ops0580	--uusername	alice	--cclientid	app	--rolename	app-role	--config	c.config
+get-roles-user-client	get-roles	-r	ops0580	--uusername	alice	--cclientid	app	-F	name	--config	c.config
+get-roles-user-client-available	get-roles	-r	ops0580	--uid	${UID}	--cid	${CID}	--available	-F	name	--config	c.config
+get-roles-user-all	get-roles	-r	ops0580	--uusername	alice	--all	-F	realmMappings(name)	--config	c.config
+add-roles-group	add-roles	-r	ops0580	--gname	team	--rolename	reader	--roleid	nosuch-id-ignored	--config	c.config
+add-roles-group-ok	add-roles	-r	ops0580	--gname	team	--rolename	reader	--config	c.config
+get-roles-group-name	get-roles	-r	ops0580	--gname	team	-F	name	--config	c.config
+get-roles-group-path	get-roles	-r	ops0580	--gpath	/team	--effective	-F	name	--config	c.config
+get-roles-group-id-csv	get-roles	-r	ops0580	--gid	${GID}	--format	csv	-F	name	--config	c.config
+add-roles-composite	add-roles	-r	ops0580	--rname	both	--rolename	reader	--rolename	writer	--config	c.config
+get-roles-composite	get-roles	-r	ops0580	--rname	both	-F	name	--config	c.config
+get-roles-composite-all	get-roles	-r	ops0580	--rname	both	--all	-F	name	--config	c.config
+add-roles-composite-client	add-roles	-r	ops0580	--rname	both	--cclientid	app	--rolename	app-role	--config	c.config
+get-roles-composite-client	get-roles	-r	ops0580	--rname	both	--cclientid	app	-F	name	--config	c.config
+get-roles-composite-available	get-roles	-r	ops0580	--rname	both	--available	--config	c.config
+remove-roles-composite	remove-roles	-r	ops0580	--rname	both	--rolename	writer	--config	c.config
+get-roles-composite-after	get-roles	-r	ops0580	--rname	both	-F	name	--config	c.config
+get-roles-realm	get-roles	-r	ops0580	-F	name,composite	--config	c.config
+get-roles-realm-one	get-roles	-r	ops0580	--rolename	writer	-F	name,description	--config	c.config
+get-roles-client	get-roles	-r	ops0580	--cclientid	app	-F	name	--config	c.config
+get-roles-client-one	get-roles	-r	ops0580	--cid	${CID}	--rolename	app-role	-F	name,clientRole	--config	c.config
+remove-roles-user	remove-roles	-r	ops0580	--uusername	alice	--rolename	writer	--config	c.config
+remove-roles-user-client	remove-roles	-r	ops0580	--uusername	alice	--cclientid	app	--rolename	app-role	--config	c.config
+remove-roles-group	remove-roles	-r	ops0580	--gpath	/team	--rolename	reader	--config	c.config
+get-roles-user-after	get-roles	-r	ops0580	--uusername	alice	--all	-F	realmMappings(name),clientMappings	--config	c.config
+set-password-username	set-password	-r	ops0580	--username	alice	--new-password	s3cret	--config	c.config
+login-alice	config	credentials	--server	{{server}}	--realm	ops0580	--user	alice	--password	s3cret	--config	alice.config
+set-password-userid	set-password	-r	ops0580	--userid	${UID}	-p	tmp	--config	c.config
+set-password-temporary	set-password	-r	ops0580	--userid	${UID}	--new-password	tmp2	-t	--config	c.config
+login-alice-temporary	config	credentials	--server	{{server}}	--realm	ops0580	--user	alice	--password	tmp2	--config	alice2.config
+set-password-env	env:KC_CLI_PASSWORD=fromenv	set-password	-r	ops0580	--username	bob	--temporary	--config	c.config
+set-password-no-user	set-password	-r	ops0580	--new-password	x	--config	c.config
+set-password-both	set-password	-r	ops0580	--username	a	--userid	b	--new-password	x	--config	c.config
+set-password-unknown	set-password	-r	ops0580	--username	nosuch	--new-password	x	--config	c.config
+err-not-found	get	users/nosuch	-r	ops0580	--config	c.config
+err-role-not-found	add-roles	-r	ops0580	--uusername	alice	--rolename	nosuch	--config	c.config
+err-user-not-found	get-roles	-r	ops0580	--uusername	nosuch	--config	c.config
+err-client-not-found	get-roles	-r	ops0580	--cclientid	nosuch	--config	c.config
+err-group-not-found	get-roles	-r	ops0580	--gname	nosuch	--config	c.config
+err-composite-available-client	get-roles	-r	ops0580	--rname	both	--cclientid	app	--available	--config	c.config
+err-composite-effective	get-roles	-r	ops0580	--rid	x	--effective	--config	c.config
+err-format	get	users	-r	ops0580	--format	xml	--config	c.config
+err-keyval	create	users	-r	ops0580	-s	foo	--config	c.config
+err-keyval-eq	create	users	-r	ops0580	-s	=foo	--config	c.config
+err-header	get	users	-r	ops0580	-h	X	--config	c.config
+err-query	get	users	-r	ops0580	-q	x	--config	c.config
+err-no-uri	get	-F	id	--config	c.config
+err-o-i	create	users	-r	ops0580	-o	-i	-s	username=x	--config	c.config
+err-merge-no-merge	update	users/x	-r	ops0580	-m	-n	--config	c.config
+err-body-file	create	users	-r	ops0580	-b	{}	-f	bob.json	--config	c.config
+err-body-set	create	users	-r	ops0580	-b	{}	-s	username=x	--config	c.config
+err-file-missing	create	users	-r	ops0580	-f	nosuch.json	--config	c.config
+err-file-empty	create	users	-r	ops0580	-f	empty.json	--config	c.config
+create-file-set-server-error	stdin:trailing.json	create	users	-r	ops0580	-f	-	-s	a=1	--config	c.config
+err-fields	get	users	-r	ops0580	-F	a(	--config	c.config
+err-roles-none	add-roles	-r	ops0580	--uusername	alice	--config	c.config
+err-roles-no-target	remove-roles	-r	ops0580	--rolename	x	--config	c.config
+err-roles-user-group	add-roles	-r	ops0580	--uid	a	--gid	b	--rolename	x	--config	c.config
+err-roles-uid-uusername	get-roles	-r	ops0580	--uid	a	--uusername	b	--config	c.config
+err-roles-all-effective	get-roles	-r	ops0580	--all	--effective	--config	c.config
+err-conflict-json	create	roles	-r	ops0580	-s	name=reader	--config	c.config
+create-raw-content-type	create	users	-r	ops0580	-f	bad.json	-h	Content-Type=text/plain	--config	c.config
+create-trailing-file	create	users	-r	ops0580	-f	trailing.json	--config	c.config
+no-config-transient	get	realms/ops0580	--no-config	--server	{{server}}	--realm	master	--user	admin	--password	admin	-F	realm
+t5-bootstrap-client	get	clients	--server	{{server}}	--realm	master	--client	admin	--secret	admin123	--config	t5.config	-F	clientId
+target-realm-admin-root	get	users	--target-realm	ops0580	--admin-root	{{server}}/admin	-F	username	--config	c.config
+absolute-url	get	{{server}}/admin/realms/ops0580/roles/reader	-F	name	--config	c.config
+new-object-set	new-object	-s	name=x	-s	attrs.a=1	-s	list=[1,"two"]
+new-object-file-compressed	new-object	-f	bob.json	-c
+new-object-stdin-set	stdin:carol.json	new-object	-f	-	-s	extra=true
+new-object-bad-file	new-object	-f	bad.json
+new-object-bad-keyval	new-object	-s	oops
+delete-user	delete	users/${UID}	-r	ops0580	--config	c.config
+get-users-after-delete	get	users	-r	ops0580	-F	username	--config	c.config
+delete-group-output	delete	groups/${GID}	-r	ops0580	-o	--config	c.config
+delete-realm	delete	realms/ops0580	--config	c.config
+get-realm-deleted	get	realms/ops0580	--config	c.config

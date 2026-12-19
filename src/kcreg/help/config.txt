@@ -1,0 +1,7 @@
+Usage: kcreg.sh config SUB_COMMAND [ARGUMENTS]
+
+Where SUB_COMMAND is one of: 'credentials', 'truststore', 'initial-token', 'registration-token'
+
+
+Use 'kcreg.sh help config SUB_COMMAND' for more info.
+Use 'kcreg.sh help' for general information and a list of commands.

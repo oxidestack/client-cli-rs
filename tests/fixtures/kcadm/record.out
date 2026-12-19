@@ -1,0 +1,297 @@
+@@ login-password.cmd
+/opt/keycloak/bin/kcadm.sh config credentials --server http://localhost:8080 --realm master --user admin --password admin --config /tmp/p.config
+@@ login-password.exit
+0
+@@ login-password.stdout
+@@ login-password.stderr
+Logging into http://localhost:8080 as user admin of realm master
+@@ login-password.file
+{
+  "serverUrl" : "http://localhost:8080",
+  "realm" : "master",
+  "endpoints" : {
+    "http://localhost:8080" : {
+      "master" : {
+        "clientId" : "admin-cli",
+        "token" : "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJTc3VNaGZiQlJ0b2F3bURHR2w2TGl4aFkzaEVhLUUwTlFUa2gtTTI4TGJBIn0.eyJleHAiOjE3OTQ2MjM2NjksImlhdCI6MTc5NDYyMzYwOSwianRpIjoib25sdHJvOjBmZTEzYmUzLWJhMTUtMGVlMi1iNjQ5LTE1YTc5ZjExN2QwMyIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MC9yZWFsbXMvbWFzdGVyIiwidHlwIjoiQmVhcmVyIiwiYXpwIjoiYWRtaW4tY2xpIiwic2lkIjoiWFZmd2t0Tm5MSEhOc3djODNiN1RwQV9DIiwic2NvcGUiOiJlbWFpbCBwcm9maWxlIn0.qwr3s9vmOG31FTfnhe-y1ZzXgfhWP1Tb5DwAnW71Ohfleqs-8APTS7M2DgXsz_APSXynmZGV9KrePGrV1ch_37MuvJrqWrHtSi105aXv3T2Earre_fexfdCzLWaD2wtVmvDFIbJ3PlT65nYx75kM8ibm3ZWXUvcM2PUjf_1Dgpu0ifrIHYJhoh4ILf7aWApw4T_aBLH2u2Y-x4kd5-WElcp2fQCJUEIPKkn4C-y7bjccfEYkFjQO-tQ02EdVHZfsreXyjAwFM7kKOpMwiL_CYJ75A9ULCGAkqGCU7QOvWFsvulpeMJrmX1U_MFeMzHHuDwSrRydrkDWt8s-KagIMag",
+        "refreshToken" : "eyJhbGciOiJIUzUxMiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJhZjA0YzUxZS1jMGNhLTQ4NDMtYjM1YS1iNTEwODExMWVmNjcifQ.eyJleHAiOjE3OTQ2MjU0MDksImlhdCI6MTc5NDYyMzYwOSwianRpIjoiNmQ0ZWI0NjUtYjQ0My1iOTg5LTAxMWItZjMwMTY3Mzg4NjMzIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgwL3JlYWxtcy9tYXN0ZXIiLCJhdWQiOiJodHRwOi8vbG9jYWxob3N0OjgwODAvcmVhbG1zL21hc3RlciIsInR5cCI6IlJlZnJlc2giLCJhenAiOiJhZG1pbi1jbGkiLCJzaWQiOiJYVmZ3a3RObkxISE5zd2M4M2I3VHBBX0MiLCJzY29wZSI6ImVtYWlsIHJvbGVzIGFjciB3ZWItb3JpZ2lucyBiYXNpYyBwcm9maWxlIn0.KehcNTLlj3k8ZHk8IdDr8ZWXtMjNUZxcNSRZ2jQFWFhcGdgamyKWH1rxps4oX3IVofzc2JrwhxhwhvqWLtsaAA",
+        "grantTypeForAuthentication" : "password",
+        "expiresAt" : 1794623670247,
+        "refreshExpiresAt" : 1794625410247
+      }
+    }
+  }
+}
+@@ login-secret.cmd
+/opt/keycloak/bin/kcadm.sh config credentials --server http://localhost:8080 --realm master --client svc1121 --secret svcsecret1121 --config /tmp/c.config
+@@ login-secret.exit
+0
+@@ login-secret.stdout
+@@ login-secret.stderr
+Logging into http://localhost:8080 as service-account-svc1121 of realm master
+@@ login-secret.file
+{
+  "serverUrl" : "http://localhost:8080",
+  "realm" : "master",
+  "endpoints" : {
+    "http://localhost:8080" : {
+      "master" : {
+        "clientId" : "svc1121",
+        "token" : "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJTc3VNaGZiQlJ0b2F3bURHR2w2TGl4aFkzaEVhLUUwTlFUa2gtTTI4TGJBIn0.eyJleHAiOjE3OTQ2MjM2NzEsImlhdCI6MTc5NDYyMzYxMSwianRpIjoidHJydGNjOjU0MmNhNDljLWM0ZjItMmY1MC05MGE5LTFmNjkyM2FiZDI4MSIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MC9yZWFsbXMvbWFzdGVyIiwiYXVkIjoiYWNjb3VudCIsInN1YiI6Ijg4MDc2MjM5LWZhMGMtNGYxMi1iNTQ5LTgwMzEzNTdlYTY5NiIsInR5cCI6IkJlYXJlciIsImF6cCI6InN2YzExMjEiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbImRlZmF1bHQtcm9sZXMtbWFzdGVyIiwib2ZmbGluZV9hY2Nlc3MiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxMjcuMC4wLjEiLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsInByZWZlcnJlZF91c2VybmFtZSI6InNlcnZpY2UtYWNjb3VudC1zdmMxMTIxIiwiY2xpZW50QWRkcmVzcyI6IjEyNy4wLjAuMSIsImNsaWVudF9pZCI6InN2YzExMjEifQ.g2CGw_4eHbbGTyiUW8NjBmUCJDEWGNvWIQvK9-VMwa2B9F9A_cmgOVulsaigzQnBvgTm222-AEmAM5PvOqqE--ghw1KocWSWDIy_OjB_pX-NbVeOIzJP-ra85fqpYLZH_8PPCNE0OkbnIIrdbeXnmD0E1IGVAJQFrn2Hy2jV8XG0V5XWQPjZv73R3_Y2Ldf_aUydsD3ejbnmrvO6xug4hsGkmXtAMkxK_TvbDs29pZGSDLkfBJKVqaxZccAW4BjmrRXvcMjhIpPjN7Df32uhoX1Im5Wm9Yl_NnCcdN6nDMD3-Lv6CCBhCxW_IskRWab2BFLQqncVQogaFdE3lOBU1A",
+        "secret" : "svcsecret1121",
+        "grantTypeForAuthentication" : "client_credentials",
+        "expiresAt" : 1794623671838
+      }
+    }
+  }
+}
+@@ login-jwt.cmd
+/opt/keycloak/bin/kcadm.sh config credentials --server http://localhost:8080 --realm master --client jwt1121 --keystore /tmp/jwt1121.p12 --storepass storepass1121 --config /tmp/j.config
+@@ login-jwt.exit
+0
+@@ login-jwt.stdout
+@@ login-jwt.stderr
+Logging into http://localhost:8080 as service-account-jwt1121 of realm master
+@@ login-jwt.file
+{
+  "serverUrl" : "http://localhost:8080",
+  "realm" : "master",
+  "endpoints" : {
+    "http://localhost:8080" : {
+      "master" : {
+        "clientId" : "jwt1121",
+        "token" : "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJTc3VNaGZiQlJ0b2F3bURHR2w2TGl4aFkzaEVhLUUwTlFUa2gtTTI4TGJBIn0.eyJleHAiOjE3OTQ2MjM2NzMsImlhdCI6MTc5NDYyMzYxMywianRpIjoidHJydGNjOmY0MmUyODE3LWQxODQtNWVkOC00MTI0LTJkNjE2YzJkYjgzOCIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MC9yZWFsbXMvbWFzdGVyIiwiYXVkIjoiYWNjb3VudCIsInN1YiI6ImI5NTMxMzRiLTcyYTAtNDAzZS1iMmU4LWYxZjg3MjM5NzZkYyIsInR5cCI6IkJlYXJlciIsImF6cCI6Imp3dDExMjEiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbImRlZmF1bHQtcm9sZXMtbWFzdGVyIiwib2ZmbGluZV9hY2Nlc3MiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxMjcuMC4wLjEiLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsInByZWZlcnJlZF91c2VybmFtZSI6InNlcnZpY2UtYWNjb3VudC1qd3QxMTIxIiwiY2xpZW50QWRkcmVzcyI6IjEyNy4wLjAuMSIsImNsaWVudF9pZCI6Imp3dDExMjEifQ.CQn53q8C0-HWUcbuM9DIIAl4-Xlw4i5rEmknRb55PhxGtV96UwlD9JsSSopodKYdfotg2r5ZA7MrFb6ebLH90nLL5QRFj25rAfQ_f4vfRs3WIIOhIG44XtDq8BJWwwhWxK4YVi2qcEf8faqfu6-Iaa9Qz7j4KTxPFZsVFBMiMVaNjT_IS5cx72N4bz3Y3QKK-eUPPA1iE3lCkuzcqAmQTIxWLfZ4KUE6272QM1SDAZRZEh-Sn6wskhhMePeKz-8ToIupeMl7btpmvE8wI5CzqJuZcDvkFD8XJrjbLr6494jWSY2OIFQn3NTtrfxOlpX6_CdyK81AIIDGHQ8lG_yRAw",
+        "signingToken" : "eyJhbGciOiJSUzI1NiJ9.eyJleHAiOjE3OTQ2MjQyMTIsIm5iZiI6MTc5NDYyMzYxMiwiaWF0IjoxNzk0NjIzNjEyLCJqdGkiOiI1ZDNkMDcxYi1lZmExLTkwMzYtYmU1ZS1mMDRhMWQ3NmM4ODIiLCJpc3MiOiJqd3QxMTIxIiwiYXVkIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgwL3JlYWxtcy9tYXN0ZXIiLCJzdWIiOiJqd3QxMTIxIn0.gP5zkmxz7zwKn2qq3zjFFX8ThZMTGR2NOjg2dRz7hu9_DFLd8C5KH-1mqcwnnZZ1XN2xmUfDjQmKC-vJSqyuEmXlnkT_vPtZ2jBC4HM3NkrQURt7M_6xniz78Oig_PbgVfiz9sXHRA1iMxGyI8CxUtyEduAxboKGDH4PeBmSKa8aKhm58buKOmaQN876qQ7r3m8cJpX8NJ9PxqYL8O36DXq4_FZ7WlnjhYtfJ2bs5wJHqbbsBUXGX1oLSJdQRMMeCX3AcVmA7C5ivjxxEyo-NXbXCzNOnAW9S0-rYOibAAJzYAi4B9s_LbY1yip3r-qVvum0mTz1C1Rj76WCdIfRlA",
+        "grantTypeForAuthentication" : "client_credentials",
+        "expiresAt" : 1794623673213,
+        "sigExpiresAt" : 1794624213211
+      }
+    }
+  }
+}
+@@ login-jwt-jks.cmd
+/opt/keycloak/bin/kcadm.sh config credentials --server http://localhost:8080 --realm master --client jwt1121 --keystore /tmp/jwt1121.jks --storepass storepass1121 --keypass keypass1121 --alias jwt1121 --config /tmp/jj.config
+@@ login-jwt-jks.exit
+0
+@@ login-jwt-jks.stdout
+@@ login-jwt-jks.stderr
+Logging into http://localhost:8080 as service-account-jwt1121 of realm master
+@@ login-jwt-jks.file
+{
+  "serverUrl" : "http://localhost:8080",
+  "realm" : "master",
+  "endpoints" : {
+    "http://localhost:8080" : {
+      "master" : {
+        "clientId" : "jwt1121",
+        "token" : "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJTc3VNaGZiQlJ0b2F3bURHR2w2TGl4aFkzaEVhLUUwTlFUa2gtTTI4TGJBIn0.eyJleHAiOjE3OTQ2MjM2NzQsImlhdCI6MTc5NDYyMzYxNCwianRpIjoidHJydGNjOmY5MTE5ZDI1LTE3ZTUtNzYyOC04ZjllLWM3YmNiNGYzYjk2NCIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MC9yZWFsbXMvbWFzdGVyIiwiYXVkIjoiYWNjb3VudCIsInN1YiI6ImI5NTMxMzRiLTcyYTAtNDAzZS1iMmU4LWYxZjg3MjM5NzZkYyIsInR5cCI6IkJlYXJlciIsImF6cCI6Imp3dDExMjEiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbImRlZmF1bHQtcm9sZXMtbWFzdGVyIiwib2ZmbGluZV9hY2Nlc3MiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxMjcuMC4wLjEiLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsInByZWZlcnJlZF91c2VybmFtZSI6InNlcnZpY2UtYWNjb3VudC1qd3QxMTIxIiwiY2xpZW50QWRkcmVzcyI6IjEyNy4wLjAuMSIsImNsaWVudF9pZCI6Imp3dDExMjEifQ.fdZtYK2eHaX250J9o6cEXcYGRgR3G-JAbnlBKtukl2w9BblH0-izooEUchZQIR8tZv5qGavRpFZw9nKGZEeUZl39s4Qsoh-tvdv6GrXUythN-HHZcWplSn2_Cwnj3trKicQLrXD-h3uYgzeeyvd52g0YXNriDAtHLRCsPmmXx4OAIng6UzozNjJZBjooEBD33U3iu_Dvuf8dcqSdUW6N_QI1bEXs_xHwvn3R9lhWTgFBAQTA8RqxRZoXYaNw1lLfpgiG7SMAQ6ifbRNKU5cnVQsOo8A7Ii-bdrfyW45HfH5TuDFNpTVnsQCxl93cMPN0u7r2dowqRuUy_EsSosg5kw",
+        "signingToken" : "eyJhbGciOiJSUzI1NiJ9.eyJleHAiOjE3OTQ2MjQyMTMsIm5iZiI6MTc5NDYyMzYxMywiaWF0IjoxNzk0NjIzNjEzLCJqdGkiOiIwODVjZDBkZS0wMDU1LTZkYzUtZjNlYS05YmE1OGM0NzcwYjYiLCJpc3MiOiJqd3QxMTIxIiwiYXVkIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgwL3JlYWxtcy9tYXN0ZXIiLCJzdWIiOiJqd3QxMTIxIn0.iToaJqBHB3siwrvHA0JVfiujYSGp7phjZssCIzmC7pQK1HBB_vw1r2Y0XLQt4gevVYvhoBmYNcuiD7GlVSVDoKAACoWBpb28lcQSTNH3r4tUSlbrpuZf7LaSPe_8526HJNPrCk8tLGhP5hWL5rLBKphtxridabYy8quoWtgt8bhRtgKmNPtOjq1zBhXT2YQU4cf_rb7ch3hgwz44HPdsBrb92yeJSZhZu4DbG7mn4VMCEUpYntnhcak293XQgjx4lMpEN1hbOupm-xNvEcXDalPvAAurliyLBUX-jZvdBDcxoXu301BbIrdvqEZBl_LlNDMovxUYJIlgQaPDI6ymvg",
+        "grantTypeForAuthentication" : "client_credentials",
+        "expiresAt" : 1794623674367,
+        "sigExpiresAt" : 1794624214366
+      }
+    }
+  }
+}
+@@ refresh-p-before.file
+{
+  "serverUrl" : "http://localhost:8080",
+  "realm" : "master",
+  "endpoints" : {
+    "http://localhost:8080" : {
+      "master" : {
+        "clientId" : "admin-cli",
+        "token" : "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJTc3VNaGZiQlJ0b2F3bURHR2w2TGl4aFkzaEVhLUUwTlFUa2gtTTI4TGJBIn0.eyJleHAiOjE3OTQ2MjM2NjksImlhdCI6MTc5NDYyMzYwOSwianRpIjoib25sdHJvOjBmZTEzYmUzLWJhMTUtMGVlMi1iNjQ5LTE1YTc5ZjExN2QwMyIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MC9yZWFsbXMvbWFzdGVyIiwidHlwIjoiQmVhcmVyIiwiYXpwIjoiYWRtaW4tY2xpIiwic2lkIjoiWFZmd2t0Tm5MSEhOc3djODNiN1RwQV9DIiwic2NvcGUiOiJlbWFpbCBwcm9maWxlIn0.qwr3s9vmOG31FTfnhe-y1ZzXgfhWP1Tb5DwAnW71Ohfleqs-8APTS7M2DgXsz_APSXynmZGV9KrePGrV1ch_37MuvJrqWrHtSi105aXv3T2Earre_fexfdCzLWaD2wtVmvDFIbJ3PlT65nYx75kM8ibm3ZWXUvcM2PUjf_1Dgpu0ifrIHYJhoh4ILf7aWApw4T_aBLH2u2Y-x4kd5-WElcp2fQCJUEIPKkn4C-y7bjccfEYkFjQO-tQ02EdVHZfsreXyjAwFM7kKOpMwiL_CYJ75A9ULCGAkqGCU7QOvWFsvulpeMJrmX1U_MFeMzHHuDwSrRydrkDWt8s-KagIMag",
+        "refreshToken" : "eyJhbGciOiJIUzUxMiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJhZjA0YzUxZS1jMGNhLTQ4NDMtYjM1YS1iNTEwODExMWVmNjcifQ.eyJleHAiOjE3OTQ2MjU0MDksImlhdCI6MTc5NDYyMzYwOSwianRpIjoiNmQ0ZWI0NjUtYjQ0My1iOTg5LTAxMWItZjMwMTY3Mzg4NjMzIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgwL3JlYWxtcy9tYXN0ZXIiLCJhdWQiOiJodHRwOi8vbG9jYWxob3N0OjgwODAvcmVhbG1zL21hc3RlciIsInR5cCI6IlJlZnJlc2giLCJhenAiOiJhZG1pbi1jbGkiLCJzaWQiOiJYVmZ3a3RObkxISE5zd2M4M2I3VHBBX0MiLCJzY29wZSI6ImVtYWlsIHJvbGVzIGFjciB3ZWItb3JpZ2lucyBiYXNpYyBwcm9maWxlIn0.KehcNTLlj3k8ZHk8IdDr8ZWXtMjNUZxcNSRZ2jQFWFhcGdgamyKWH1rxps4oX3IVofzc2JrwhxhwhvqWLtsaAA",
+        "grantTypeForAuthentication" : "password",
+        "expiresAt" : 0,
+        "refreshExpiresAt" : 1794625410247
+      }
+    }
+  }
+}
+@@ refresh-p.cmd
+/opt/keycloak/bin/kcadm.sh get realms/master --fields realm --config /tmp/rp.config
+@@ refresh-p.exit
+0
+@@ refresh-p.stdout
+{
+  "realm" : "master"
+}@@ refresh-p.stderr
+
+@@ refresh-p-after.file
+{
+  "serverUrl" : "http://localhost:8080",
+  "realm" : "master",
+  "endpoints" : {
+    "http://localhost:8080" : {
+      "master" : {
+        "clientId" : "admin-cli",
+        "token" : "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJTc3VNaGZiQlJ0b2F3bURHR2w2TGl4aFkzaEVhLUUwTlFUa2gtTTI4TGJBIn0.eyJleHAiOjE3OTQ2MjM2NzUsImlhdCI6MTc5NDYyMzYxNSwianRpIjoib25sdHJ0OjMyYTRkOTliLTYzODktY2IyMi1mOGM0LTAxN2NhOTBkOGE1NSIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MC9yZWFsbXMvbWFzdGVyIiwidHlwIjoiQmVhcmVyIiwiYXpwIjoiYWRtaW4tY2xpIiwic2lkIjoiWFZmd2t0Tm5MSEhOc3djODNiN1RwQV9DIiwic2NvcGUiOiJlbWFpbCBwcm9maWxlIn0.g9b7I_bl7uXSY5m-RaUMp7Eb3jaB1AwXOlktz1Csnr4RB6rf7WRxzdxYxiFLtMVOIEy2C1jBX8M_z80G3rh_AcSlrkS9YzwMgcFg_EUB4Av9okmkpWzhkdkCosJCl0bB8eaBTdW9EwwVqt5qMX-1AhHa04dbdM7hsMtcZAB93uaY42PlvRDTE18af3QXMoKyLZnwUEJX8pX4KiRtuHFyQVUDsEuJInwC5uuNFpsEh7h7xcm3fCtnLhx1TrtzNPha0jMz2YVVhxWf20ZImgSAxZKc9dZwW5edM7_fqE9ZbmMzAUu6FKGeq01fbXvOb1xmqA0uttqT32dqBaW_2E4oWA",
+        "refreshToken" : "eyJhbGciOiJIUzUxMiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJhZjA0YzUxZS1jMGNhLTQ4NDMtYjM1YS1iNTEwODExMWVmNjcifQ.eyJleHAiOjE3OTQ2MjU0MTUsImlhdCI6MTc5NDYyMzYxNSwianRpIjoiNTU2OWMzZmQtODJhMy0zMGE3LWYyMzAtOWU4MGJlNDhkYzIwIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgwL3JlYWxtcy9tYXN0ZXIiLCJhdWQiOiJodHRwOi8vbG9jYWxob3N0OjgwODAvcmVhbG1zL21hc3RlciIsInR5cCI6IlJlZnJlc2giLCJhenAiOiJhZG1pbi1jbGkiLCJzaWQiOiJYVmZ3a3RObkxISE5zd2M4M2I3VHBBX0MiLCJzY29wZSI6ImVtYWlsIHJvbGVzIGFjciB3ZWItb3JpZ2lucyBiYXNpYyBwcm9maWxlIn0.b1p6-cULrsGpkSoG1gErKTJNvLfUOqQxPhJqSLqPnpVxZ9GoP2n3s-uztuc7SV8AuNxah0IjaJLvvRtK8h89Tw",
+        "grantTypeForAuthentication" : "password",
+        "expiresAt" : 1794623675742,
+        "refreshExpiresAt" : 1794625415742
+      }
+    }
+  }
+}
+@@ refresh-c-before.file
+{
+  "serverUrl" : "http://localhost:8080",
+  "realm" : "master",
+  "endpoints" : {
+    "http://localhost:8080" : {
+      "master" : {
+        "clientId" : "svc1121",
+        "token" : "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJTc3VNaGZiQlJ0b2F3bURHR2w2TGl4aFkzaEVhLUUwTlFUa2gtTTI4TGJBIn0.eyJleHAiOjE3OTQ2MjM2NzEsImlhdCI6MTc5NDYyMzYxMSwianRpIjoidHJydGNjOjU0MmNhNDljLWM0ZjItMmY1MC05MGE5LTFmNjkyM2FiZDI4MSIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MC9yZWFsbXMvbWFzdGVyIiwiYXVkIjoiYWNjb3VudCIsInN1YiI6Ijg4MDc2MjM5LWZhMGMtNGYxMi1iNTQ5LTgwMzEzNTdlYTY5NiIsInR5cCI6IkJlYXJlciIsImF6cCI6InN2YzExMjEiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbImRlZmF1bHQtcm9sZXMtbWFzdGVyIiwib2ZmbGluZV9hY2Nlc3MiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxMjcuMC4wLjEiLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsInByZWZlcnJlZF91c2VybmFtZSI6InNlcnZpY2UtYWNjb3VudC1zdmMxMTIxIiwiY2xpZW50QWRkcmVzcyI6IjEyNy4wLjAuMSIsImNsaWVudF9pZCI6InN2YzExMjEifQ.g2CGw_4eHbbGTyiUW8NjBmUCJDEWGNvWIQvK9-VMwa2B9F9A_cmgOVulsaigzQnBvgTm222-AEmAM5PvOqqE--ghw1KocWSWDIy_OjB_pX-NbVeOIzJP-ra85fqpYLZH_8PPCNE0OkbnIIrdbeXnmD0E1IGVAJQFrn2Hy2jV8XG0V5XWQPjZv73R3_Y2Ldf_aUydsD3ejbnmrvO6xug4hsGkmXtAMkxK_TvbDs29pZGSDLkfBJKVqaxZccAW4BjmrRXvcMjhIpPjN7Df32uhoX1Im5Wm9Yl_NnCcdN6nDMD3-Lv6CCBhCxW_IskRWab2BFLQqncVQogaFdE3lOBU1A",
+        "secret" : "svcsecret1121",
+        "grantTypeForAuthentication" : "client_credentials",
+        "expiresAt" : 0
+      }
+    }
+  }
+}
+@@ refresh-c.cmd
+/opt/keycloak/bin/kcadm.sh get realms/master --fields realm --config /tmp/rc.config
+@@ refresh-c.exit
+1
+@@ refresh-c.stdout
+@@ refresh-c.stderr
+null [HTTP 403 Forbidden]
+@@ refresh-c-after.file
+{
+  "serverUrl" : "http://localhost:8080",
+  "realm" : "master",
+  "endpoints" : {
+    "http://localhost:8080" : {
+      "master" : {
+        "clientId" : "svc1121",
+        "token" : "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJTc3VNaGZiQlJ0b2F3bURHR2w2TGl4aFkzaEVhLUUwTlFUa2gtTTI4TGJBIn0.eyJleHAiOjE3OTQ2MjM2NzcsImlhdCI6MTc5NDYyMzYxNywianRpIjoidHJydGNjOjFmMzViMWVkLWY2YzItYWNkOS02YjlkLThjYTM2MzE3ZWU4MSIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MC9yZWFsbXMvbWFzdGVyIiwiYXVkIjoiYWNjb3VudCIsInN1YiI6Ijg4MDc2MjM5LWZhMGMtNGYxMi1iNTQ5LTgwMzEzNTdlYTY5NiIsInR5cCI6IkJlYXJlciIsImF6cCI6InN2YzExMjEiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbImRlZmF1bHQtcm9sZXMtbWFzdGVyIiwib2ZmbGluZV9hY2Nlc3MiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxMjcuMC4wLjEiLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsInByZWZlcnJlZF91c2VybmFtZSI6InNlcnZpY2UtYWNjb3VudC1zdmMxMTIxIiwiY2xpZW50QWRkcmVzcyI6IjEyNy4wLjAuMSIsImNsaWVudF9pZCI6InN2YzExMjEifQ.SgOVxKSGDC5KSZyZKhjzhU1j3IU7QvGS9_5HXmEIQyY_pmL1tFmP66Y1D8LHCez7I_Y5UFYfOK5MxJ-UagBdyQt-xJYJLsixw3Ai6p4mtBglpepmu8-ZmP4kY1O40euoMwKyTd6eIyW10MWWQglMENKvLbmSgJczGYLb5xVx_ohUBKuW8ovlagcd0nVhNSTnYk7Ua5XEQYwtiyoriUx8zBzICCa_PZ_hySXop3PszOG0qaaU0p0Wcz1MWP7WunvBck5sM2K44XzLun774Jaqto5bNiaZje8bjgq7KCdgFLkTRYFXHD-GvQGk4GelpJ6r9b4Lpm0flA1tR3KGbzlW_w",
+        "secret" : "svcsecret1121",
+        "grantTypeForAuthentication" : "client_credentials",
+        "expiresAt" : 1794623677367
+      }
+    }
+  }
+}
+@@ refresh-j-before.file
+{
+  "serverUrl" : "http://localhost:8080",
+  "realm" : "master",
+  "endpoints" : {
+    "http://localhost:8080" : {
+      "master" : {
+        "clientId" : "jwt1121",
+        "token" : "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJTc3VNaGZiQlJ0b2F3bURHR2w2TGl4aFkzaEVhLUUwTlFUa2gtTTI4TGJBIn0.eyJleHAiOjE3OTQ2MjM2NzMsImlhdCI6MTc5NDYyMzYxMywianRpIjoidHJydGNjOmY0MmUyODE3LWQxODQtNWVkOC00MTI0LTJkNjE2YzJkYjgzOCIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MC9yZWFsbXMvbWFzdGVyIiwiYXVkIjoiYWNjb3VudCIsInN1YiI6ImI5NTMxMzRiLTcyYTAtNDAzZS1iMmU4LWYxZjg3MjM5NzZkYyIsInR5cCI6IkJlYXJlciIsImF6cCI6Imp3dDExMjEiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbImRlZmF1bHQtcm9sZXMtbWFzdGVyIiwib2ZmbGluZV9hY2Nlc3MiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxMjcuMC4wLjEiLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsInByZWZlcnJlZF91c2VybmFtZSI6InNlcnZpY2UtYWNjb3VudC1qd3QxMTIxIiwiY2xpZW50QWRkcmVzcyI6IjEyNy4wLjAuMSIsImNsaWVudF9pZCI6Imp3dDExMjEifQ.CQn53q8C0-HWUcbuM9DIIAl4-Xlw4i5rEmknRb55PhxGtV96UwlD9JsSSopodKYdfotg2r5ZA7MrFb6ebLH90nLL5QRFj25rAfQ_f4vfRs3WIIOhIG44XtDq8BJWwwhWxK4YVi2qcEf8faqfu6-Iaa9Qz7j4KTxPFZsVFBMiMVaNjT_IS5cx72N4bz3Y3QKK-eUPPA1iE3lCkuzcqAmQTIxWLfZ4KUE6272QM1SDAZRZEh-Sn6wskhhMePeKz-8ToIupeMl7btpmvE8wI5CzqJuZcDvkFD8XJrjbLr6494jWSY2OIFQn3NTtrfxOlpX6_CdyK81AIIDGHQ8lG_yRAw",
+        "signingToken" : "eyJhbGciOiJSUzI1NiJ9.eyJleHAiOjE3OTQ2MjQyMTIsIm5iZiI6MTc5NDYyMzYxMiwiaWF0IjoxNzk0NjIzNjEyLCJqdGkiOiI1ZDNkMDcxYi1lZmExLTkwMzYtYmU1ZS1mMDRhMWQ3NmM4ODIiLCJpc3MiOiJqd3QxMTIxIiwiYXVkIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgwL3JlYWxtcy9tYXN0ZXIiLCJzdWIiOiJqd3QxMTIxIn0.gP5zkmxz7zwKn2qq3zjFFX8ThZMTGR2NOjg2dRz7hu9_DFLd8C5KH-1mqcwnnZZ1XN2xmUfDjQmKC-vJSqyuEmXlnkT_vPtZ2jBC4HM3NkrQURt7M_6xniz78Oig_PbgVfiz9sXHRA1iMxGyI8CxUtyEduAxboKGDH4PeBmSKa8aKhm58buKOmaQN876qQ7r3m8cJpX8NJ9PxqYL8O36DXq4_FZ7WlnjhYtfJ2bs5wJHqbbsBUXGX1oLSJdQRMMeCX3AcVmA7C5ivjxxEyo-NXbXCzNOnAW9S0-rYOibAAJzYAi4B9s_LbY1yip3r-qVvum0mTz1C1Rj76WCdIfRlA",
+        "grantTypeForAuthentication" : "client_credentials",
+        "expiresAt" : 0,
+        "sigExpiresAt" : 1794624213211
+      }
+    }
+  }
+}
+@@ refresh-j.cmd
+/opt/keycloak/bin/kcadm.sh get realms/master --fields realm --config /tmp/rj.config
+@@ refresh-j.exit
+1
+@@ refresh-j.stdout
+@@ refresh-j.stderr
+Failed to refresh access token - Token reuse detected [invalid_client]
+@@ refresh-j-after.file
+{
+  "serverUrl" : "http://localhost:8080",
+  "realm" : "master",
+  "endpoints" : {
+    "http://localhost:8080" : {
+      "master" : {
+        "clientId" : "jwt1121",
+        "token" : "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJTc3VNaGZiQlJ0b2F3bURHR2w2TGl4aFkzaEVhLUUwTlFUa2gtTTI4TGJBIn0.eyJleHAiOjE3OTQ2MjM2NzMsImlhdCI6MTc5NDYyMzYxMywianRpIjoidHJydGNjOmY0MmUyODE3LWQxODQtNWVkOC00MTI0LTJkNjE2YzJkYjgzOCIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MC9yZWFsbXMvbWFzdGVyIiwiYXVkIjoiYWNjb3VudCIsInN1YiI6ImI5NTMxMzRiLTcyYTAtNDAzZS1iMmU4LWYxZjg3MjM5NzZkYyIsInR5cCI6IkJlYXJlciIsImF6cCI6Imp3dDExMjEiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbImRlZmF1bHQtcm9sZXMtbWFzdGVyIiwib2ZmbGluZV9hY2Nlc3MiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxMjcuMC4wLjEiLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsInByZWZlcnJlZF91c2VybmFtZSI6InNlcnZpY2UtYWNjb3VudC1qd3QxMTIxIiwiY2xpZW50QWRkcmVzcyI6IjEyNy4wLjAuMSIsImNsaWVudF9pZCI6Imp3dDExMjEifQ.CQn53q8C0-HWUcbuM9DIIAl4-Xlw4i5rEmknRb55PhxGtV96UwlD9JsSSopodKYdfotg2r5ZA7MrFb6ebLH90nLL5QRFj25rAfQ_f4vfRs3WIIOhIG44XtDq8BJWwwhWxK4YVi2qcEf8faqfu6-Iaa9Qz7j4KTxPFZsVFBMiMVaNjT_IS5cx72N4bz3Y3QKK-eUPPA1iE3lCkuzcqAmQTIxWLfZ4KUE6272QM1SDAZRZEh-Sn6wskhhMePeKz-8ToIupeMl7btpmvE8wI5CzqJuZcDvkFD8XJrjbLr6494jWSY2OIFQn3NTtrfxOlpX6_CdyK81AIIDGHQ8lG_yRAw",
+        "signingToken" : "eyJhbGciOiJSUzI1NiJ9.eyJleHAiOjE3OTQ2MjQyMTIsIm5iZiI6MTc5NDYyMzYxMiwiaWF0IjoxNzk0NjIzNjEyLCJqdGkiOiI1ZDNkMDcxYi1lZmExLTkwMzYtYmU1ZS1mMDRhMWQ3NmM4ODIiLCJpc3MiOiJqd3QxMTIxIiwiYXVkIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgwL3JlYWxtcy9tYXN0ZXIiLCJzdWIiOiJqd3QxMTIxIn0.gP5zkmxz7zwKn2qq3zjFFX8ThZMTGR2NOjg2dRz7hu9_DFLd8C5KH-1mqcwnnZZ1XN2xmUfDjQmKC-vJSqyuEmXlnkT_vPtZ2jBC4HM3NkrQURt7M_6xniz78Oig_PbgVfiz9sXHRA1iMxGyI8CxUtyEduAxboKGDH4PeBmSKa8aKhm58buKOmaQN876qQ7r3m8cJpX8NJ9PxqYL8O36DXq4_FZ7WlnjhYtfJ2bs5wJHqbbsBUXGX1oLSJdQRMMeCX3AcVmA7C5ivjxxEyo-NXbXCzNOnAW9S0-rYOibAAJzYAi4B9s_LbY1yip3r-qVvum0mTz1C1Rj76WCdIfRlA",
+        "grantTypeForAuthentication" : "client_credentials",
+        "expiresAt" : 0,
+        "sigExpiresAt" : 1794624213211
+      }
+    }
+  }
+}
+@@ session-expired.cmd
+/opt/keycloak/bin/kcadm.sh get realms/master --fields realm --config /tmp/x.config
+@@ session-expired.exit
+1
+@@ session-expired.stdout
+@@ session-expired.stderr
+Session has expired. Login again with 'kcadm.sh config credentials'
+@@ login-bad-password.cmd
+/opt/keycloak/bin/kcadm.sh config credentials --server http://localhost:8080 --realm master --user admin --password wrong --config /tmp/e1.config
+@@ login-bad-password.exit
+1
+@@ login-bad-password.stdout
+@@ login-bad-password.stderr
+Logging into http://localhost:8080 as user admin of realm master
+Invalid user credentials [invalid_grant]
+@@ login-bad-secret.cmd
+/opt/keycloak/bin/kcadm.sh config credentials --server http://localhost:8080 --realm master --client svc1121 --secret wrong --config /tmp/e2.config
+@@ login-bad-secret.exit
+1
+@@ login-bad-secret.stdout
+@@ login-bad-secret.stderr
+Logging into http://localhost:8080 as service-account-svc1121 of realm master
+Invalid client or Invalid client credentials [unauthorized_client]
+@@ login-bad-realm.cmd
+/opt/keycloak/bin/kcadm.sh config credentials --server http://localhost:8080 --realm nosuch1121 --user admin --password admin --config /tmp/e3.config
+@@ login-bad-realm.exit
+1
+@@ login-bad-realm.stdout
+@@ login-bad-realm.stderr
+Logging into http://localhost:8080 as user admin of realm nosuch1121
+null [Realm does not exist]
+@@ get-401.cmd
+/opt/keycloak/bin/kcadm.sh get realms --no-config --server http://localhost:8080 --realm master --token bogus
+@@ get-401.exit
+1
+@@ get-401.stdout
+@@ get-401.stderr
+null [HTTP 401 Unauthorized]
+@@ get-403.cmd
+/opt/keycloak/bin/kcadm.sh get users --config /tmp/l.config
+@@ get-403.exit
+1
+@@ get-403.stdout
+@@ get-403.stderr
+null [HTTP 403 Forbidden]
+@@ get-404.cmd
+/opt/keycloak/bin/kcadm.sh get realms/nosuch1121 --config /tmp/admin.config
+@@ get-404.exit
+1
+@@ get-404.stdout
+@@ get-404.stderr
+Resource not found for url: http://localhost:8080/admin/realms/nosuch1121
+@@ get-404-sub.cmd
+/opt/keycloak/bin/kcadm.sh get clients/nosuch1121 --config /tmp/admin.config
+@@ get-404-sub.exit
+1
+@@ get-404-sub.stdout
+@@ get-404-sub.stderr
+Resource not found for url: http://localhost:8080/admin/realms/master/clients/nosuch1121
+@@ refresh-failed.cmd
+sh -c sed -e 's/"expiresAt" : [0-9]*/"expiresAt" : 0/' -e 's/"refreshToken" : "[^"]*"/"refreshToken" : "bogus"/' /tmp/p.config > /tmp/y.config; /opt/keycloak/bin/kcadm.sh get realms/master --fields realm --config /tmp/y.config
+@@ refresh-failed.exit
+1
+@@ refresh-failed.stdout
+@@ refresh-failed.stderr
+Failed to refresh access token - Invalid refresh token [invalid_grant]
+@@ login-server-realm.cmd
+/opt/keycloak/bin/kcadm.sh config credentials --server http://localhost:8080 --realm master --config /tmp/s.config
+@@ login-server-realm.exit
+0
+@@ login-server-realm.stdout
+@@ login-server-realm.stderr
+@@ login-server-realm.file
+{
+  "serverUrl" : "http://localhost:8080",
+  "realm" : "master",
+  "endpoints" : { }
+}
+@@ end

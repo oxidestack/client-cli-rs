@@ -1,0 +1,35 @@
+Usage: kcreg.sh get CLIENT [ARGUMENTS]
+
+Command to retrieve a client configuration description for a specified client. If registration access token
+is specified or is available in configuration file, then it is used. Otherwise, current active session is used.
+
+Arguments:
+
+  Global options:
+    -x                    Print full stack trace when exiting with error
+    --config              Path to the config file ({DEFAULT_CONFIG} by default)
+    --no-config           Don't use config file - no authentication info is loaded or saved
+    --truststore PATH     Path to a truststore containing trusted certificates
+    --trustpass PASSWORD  Truststore password (prompted for if not specified, --truststore is used, and the KC_CLI_TRUSTSTORE_PASSWORD env property is not defined)
+    CREDENTIALS OPTIONS   Same set of options as accepted by 'kcreg.sh config credentials' in order to establish
+                          an authenticated sessions. In combination with --no-config option this allows transient
+                          (on-the-fly) authentication to be performed which leaves no tokens in config file.
+
+    CLIENT                ClientId of the client to display
+    -t, --token TOKEN     Use the specified Registration Access Token for authorization
+    -c, --compressed      Don't pretty print the output
+    -e, --endpoint TYPE   Endpoint type to use - one of: 'default', 'oidc', 'install'
+
+Examples:
+
+Get configuration in default format:
+  $ kcreg.sh get my_client
+
+Get configuration in OIDC format:
+  $ kcreg.sh get my_client -e oidc
+
+Get adapter configuration for the client:
+  $ kcreg.sh get my_client -e install
+
+
+Use 'kcreg.sh help' for general information and a list of commands

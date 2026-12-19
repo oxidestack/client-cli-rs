@@ -1,0 +1,30 @@
+Usage: kcreg.sh config registration-token --server SERVER --realm REALM --client CLIENT [--delete | TOKEN] [ARGUMENTS]
+
+Command to configure a registration access token to be used with 'kcreg get / update / delete' commands. Even if an 
+authenticated session exists as a result of 'kcreg.sh config credentials' its access token will not be used - registration
+access token will be used instead.
+
+Arguments:
+
+  Global options:
+    -x                      Print full stack trace when exiting with error
+    --config                Path to the config file (~/.keycloak/kcreg.config by default)
+
+  Command specific options:
+    --server SERVER         Server endpoint url (e.g. 'http://localhost:8080')
+    --realm REALM           Realm name to use
+    --client CLIENT         ClientId of client whose token to set
+    -d, --delete            Indicates that registration access token should be removed
+    TOKEN                   Registration access token (prompted for if not specified, unless -d is used)
+
+
+Examples:
+
+Specify registration access token for server, and realm. Token is passed via env variable:
+  $ kcreg.sh config registration-token --server http://localhost:9080 --realm master --client my_client $TOKEN
+
+Remove registration access token:
+  $ kcreg.sh config registration-token --server http://localhost:9080 --realm master --client my_client --delete
+
+
+Use 'kcreg.sh help' for general information and a list of commands

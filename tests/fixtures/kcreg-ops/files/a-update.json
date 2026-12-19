@@ -1,0 +1,5 @@
+{
+  "clientId" : "reg1145-a",
+  "redirectUris" : [ "http://localhost/a2/*" ],
+  "publicClient" : true
+}

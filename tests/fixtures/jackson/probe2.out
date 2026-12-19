@@ -1,0 +1,23 @@
+[] -> MissingNode {"v":null}
+[ ] -> MissingNode {"v":null}
+[1.0] -> DoubleNode {"v":1.0}
+[-0] -> IntNode {"v":0}
+[1e5] -> DoubleNode {"v":100000.0}
+[nul] -> TextNode {"v":"nul"}
+[[1,] -> TextNode {"v":"[1,"}
+['x] -> EXC RuntimeException: Invalid string value: 'x
+["x] -> EXC RuntimeException: Invalid string value: "x
+[x'] -> TextNode {"v":"x'"}
+['x"] -> TextNode {"v":"x"}
+[ 12 ] -> IntNode {"v":12}
+[true] -> BooleanNode {"v":true}
+[null] -> NullNode {"v":null}
+[{"a":1}] -> ObjectNode {"v":{"a":1}}
+[""] -> TextNode {"v":""}
+['] -> EXC StringIndexOutOfBoundsException: Range [1, 0) out of bounds for length 1
+["] -> EXC StringIndexOutOfBoundsException: Range [1, 0) out of bounds for length 1
+[0123] -> TextNode {"v":"0123"}
+[1 2] -> TextNode {"v":"1 2"}
+[12345678901234567890] -> BigIntegerNode {"v":12345678901234567890}
+[-] -> TextNode {"v":"-"}
+[NaN] -> TextNode {"v":"NaN"}

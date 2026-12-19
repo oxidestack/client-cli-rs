@@ -1,0 +1,60 @@
+[package]
+name = "client-cli"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "A Rust port of Keycloak 26.5.3's integration/client-cli: the kcadm and kcreg command line clients"
+publish = false
+
+[[bin]]
+name = "kcadm"
+path = "src/bin/kcadm.rs"
+
+[[bin]]
+name = "kcreg"
+path = "src/bin/kcreg.rs"
+
+[dependencies]
+base64 = "0.22.1"
+bytes = "1.12.1"
+# Java's URLEncoder.encode: the same form encoding (alphanumerics and `.-*_` kept, space as `+`).
+form_urlencoded = "1.2.2"
+http = "1.5.0"
+http-body-util = "0.1.5"
+hyper = { version = "1.11.1", features = ["client", "http1"] }
+hyper-rustls = { version = "0.27.10", default-features = false, features = ["http1", "ring", "tls12"] }
+hyper-util = { version = "0.1.21", features = ["client-legacy", "http1", "tokio"] }
+indexmap = { version = "2.14.2", features = ["serde"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = { version = "1.0.154", features = ["preserve_order", "arbitrary_precision"] }
+thiserror = "2.0.21"
+# Truststores and keystores: jks reads JKS (keycloak-rs's JKS crate too), p12-keystore PKCS12 (jks's own PKCS12
+# feature does not build against p12-keystore 0.3.2).
+jks = { version = "0.3.3", default-features = false, features = ["rand"] }
+p12-keystore = "0.3.2"
+ring = "0.17.14"
+rustls = { version = "0.23.45", default-features = false, features = ["ring", "std", "tls12"] }
+# The JVM's default trust (cacerts) when no truststore is given: the platform's roots.
+rustls-native-certs = "0.8.4"
+rustls-pki-types = "1.15.1"
+rustls-webpki = { version = "0.103.15", default-features = false, features = ["ring", "std"] }
+tokio = { version = "1.53.1", features = ["rt", "net", "time"] }
+# Apache's DefaultHostnameVerifier falls back on the subject's common name, which webpki does not expose; already in
+# the graph through p12-keystore.
+x509-parser = "0.18.1"
+# SecretGenerator.generateSecureID: 16 random bytes printed as a UUID (no version bits set).
+uuid = "1.28.0"
+
+# Java's FileChannel.tryLock() is an fcntl (POSIX record) lock on Unix; the port takes the same kind, so it and the
+# Java kcadm exclude each other on one config file.
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1.1.6", features = ["fs"] }
+# `user.home` from the password database as the JVM reads it; `Console.readPassword`'s echo switch (termios).
+nix = { version = "0.30.1", default-features = false, features = ["user", "term"] }
+
+[dev-dependencies]
+# Blanking generated ids and timestamps in the live kcadm scenarios (tests/kcadm_ops.rs).
+regex = "1.13.1"
+# Certificates for the TLS tests (tests/tls.rs).
+rcgen = "0.14.10"
+tempfile = "3.27.0"

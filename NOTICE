@@ -1,0 +1,4 @@
+This crate is a Rust port of the client tools (kcadm, kcreg) of Keycloak 26.5.3
+(https://github.com/keycloak/keycloak, integration/client-cli),
+Copyright the Keycloak authors, Apache-2.0.
+The ported behaviour and any test inputs taken from it remain under that license.

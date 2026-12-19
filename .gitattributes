@@ -1,0 +1,2 @@
+# Recorded raw HTTP responses: CRLF line ends are part of the fixture.
+tests/fixtures/http/*.http -text

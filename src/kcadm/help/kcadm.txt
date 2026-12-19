@@ -1,0 +1,34 @@
+Keycloak Admin CLI
+
+Use 'kcadm.sh config credentials' command with username and password to start a session against a specific
+server and realm.
+
+For example:
+
+  $ kcadm.sh config credentials --server http://localhost:8080 --realm master --user admin
+  Enter password: 
+  Logging into http://localhost:8080 as user admin of realm master
+
+Any configured username can be used for login, but to perform admin operations the user
+needs proper roles, otherwise operations will fail.
+
+Usage: kcadm.sh COMMAND [ARGUMENTS]
+
+Global options:
+  -x            Print full stack trace when exiting with error
+  --help        Print help for specific command
+  --config      Path to the config file (~/.keycloak/kcadm.config by default)
+
+Commands: 
+  config        Set up credentials, and other configuration settings using the config file
+  create        Create new resource
+  get           Get a resource
+  update        Update a resource
+  delete        Delete a resource
+  get-roles     List roles for a user or a group
+  add-roles     Add role to a user or a group
+  remove-roles  Remove role from a user or a group
+  set-password  Re-set password for a user
+  help          This help
+
+Use 'kcadm.sh help <command>' for more information about a given command.

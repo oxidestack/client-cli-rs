@@ -1,0 +1,24 @@
+Usage: kcreg.sh attrs [ATTRIBUTE] [ARGUMENTS]
+
+List available configuration attributes.
+
+Arguments:
+
+  Global options:
+    -x                   Print full stack trace when exiting with error
+
+  Command specific options:
+    ATTRIBUTE            Attribute key (if omitted all attributes for the endpoint type are listed)
+                         Dot notation can be used to target sub-attributes.
+    -e, --endpoint TYPE  Endpoint type to use - one of: 'default', 'oidc' (if omitted 'default' is used)
+
+Examples:
+
+List all attributes for default endpoint:
+  $ kcreg.sh attrs
+
+List (sub)attributes of 'protocolMappers' attribute for default endpoint:
+  $ kcreg.sh attrs protocolMappers
+
+
+Use 'kcreg.sh help' for general information and a list of commands
